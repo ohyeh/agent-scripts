@@ -68,11 +68,12 @@ PASS or BLOCK. PROTO → none.
 - **DIR-WEB style pick** (overrides the member's step 4 "take the first" and "run from
   the project folder"; keeps its deal and its re-deal rules): a new web page whose brief
   names no palette, type pairing, reference, brand colours or DESIGN.md, with the user in
-  the conversation → from a scratchpad folder run `start.mjs deal --history
-  {project}/.taste-skill/history.json` once; show its three palettes as hero-only style
-  previews, each in its own `<iframe srcdoc>` on one scratchpad mockup page, all set in
-  the first pairing that passes §Web craft overlay (on a place page, pairing #1). Write
-  the picked `--palette` and `--type` into DESIGN.md; the builder uses them in place of
+  the conversation → from a scratchpad folder, run the member's deal command once with the
+  applicable `--page` or `--trade` and `--history {project}/.taste-skill/history.json`;
+  show its three palettes as hero-only style previews, each in its own `<iframe srcdoc>` on
+  one scratchpad mockup page. Use the first dealt pairing whose fonts §Web craft overlay permits,
+  including on place pages, and apply the overlay's letter-spacing rule to the previews.
+  Write the picked `--palette` and `--type` into DESIGN.md; the builder uses them in place of
   its own deal. Inline, no fanout; the mockup has no Gate 0 and no round, so the shared
   cap of three stays as it is.
 - **Dispatch**: worker dispatch (built-in mod path, else hc, else tmux) goes through `using-tmux-agent-tools`; worker
@@ -186,6 +187,9 @@ user's call; the reviewer checks the accepted direction. One round, not a loop.
 
 The only place a design member is chosen. Edit rules: trunk §Changing the
 tree. `recheck` = the fact that makes the row stale, not a new winner.
+When comparing a DIR-WEB candidate with the current member, run both in fresh sessions on
+the same frozen brief, assets, model and DESIGN.md, and compare the same pages on desktop
+and mobile against the slop test. A REV-WEB candidate audits the same frozen build.
 
 | id | question | when | choice | evidence | date | recheck | class |
 |---|---|---|---|---|---|---|---|

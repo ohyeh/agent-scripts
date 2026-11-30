@@ -1,5 +1,16 @@
 # Changelog
 
+## W49 concept cards: four strengthenings
+
+- Owner, 2026-11-30: 「這些看需不需要加強吧」, then 「改，和 flash + sol + advisor 共識 審完直接 commit」 and 「改到好才 PUSH 部署更新」.
+- Source: 203 cards (收錄 2026-11-27..29, `agent_automation` origin/main `c490d97`); run dir `.workflow/202611301930-w49-cards/`.
+- `maintenance.md` §4 (`pretest-kill-conditions-placebo`): a rule A/B writes its pass condition before the run and adds a same-length neutral arm the rule must also beat.
+- `using-decision-tree` §Changing the tree (`skill-handoff-graph-test`): adding or merging a flow station updates `chain.tsv` in the same change.
+- `design.md` member table (`design-guide-prompt-ab`): a DIR-WEB candidate is compared with the current member in fresh sessions on the same frozen brief, assets, model and DESIGN.md; a REV-WEB candidate audits the same frozen build.
+- `map.md` New feature row (`adr-after-implementation`): the closing report names any decision first made during implementation that meets all three `domain-modeling` ADR criteria.
+- Fix to the DIR-WEB style pick: the deal takes `--page` or `--trade`, and the previews use the first pairing whose fonts the overlay permits, also on place pages (a cafe deal printed banned Bricolage Grotesque first).
+- Review: agy-flash and sol over three rounds, then advisor, on the same patch.
+
 ## using-decision-tree: DIR-WEB style pick before the build
 
 - Owner, 2026-11-30: integrate a Claude Design tips video ("十個做法") into `using-decision-tree`. Its source is likely the Anthropic post by Nate Parrott (tips "Ask for ten options, then remix" and "Tell Claude what it should look like").

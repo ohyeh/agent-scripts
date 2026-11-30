@@ -57,3 +57,6 @@ Each member row carries `class`:
 
 The trunk, the index, and a branch's questions or contracts change only with
 the owner's approval. Edit the repo source, never an installed copy.
+When a change adds or merges a flow station, update `references/chain.tsv` in
+the same change. Record the next station and its input, or use `none` as the
+next station when the flow ends there.

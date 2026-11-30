@@ -102,6 +102,8 @@
 - In that review, close all open rows with the user, turn confirmed friction into gates or fixes,
   prune rules that no longer help, and propose a `Version:` bump under §1.
 - Before changing a costly rule, compare the same task, snapshot, and model with and without it.
+  Write the pass condition before the run. Add a third arm with neutral text of the same length;
+  the rule wins only if it also beats that arm.
   Record cost and acceptance differences; never experiment on deployed config.
 - A temporary rule states its removal condition in the same sentence.
 - On the first session each quarter, recheck model-dispatch §1 and run any outstanding review.
