@@ -144,10 +144,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "skillFolderHash": "235e068f9d3fc2402691a14e3e0f4b8ca4b070cb",
+      "skillFolderHash": "5bfd574e6bc344bde0bb7d30bcbf3e0590a877e3",
       "installedAt": "2026-07-18T20:48:31.460Z",
-      "updatedAt": "2026-11-26T01:29:45.460Z",
-      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf"
+      "updatedAt": "2026-11-29T07:03:47.790Z",
+      "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -254,7 +254,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-decision-tree/SKILL.md",
-      "skillFolderHash": "2df96b8a452b4a674b8507658c437f4f6f0d2049",
+      "skillFolderHash": "4789f2c627658e2dd9fe17d7efc15e44e3fa166f",
       "installedAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-26T18:40:00.000Z"
     },
