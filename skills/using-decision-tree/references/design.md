@@ -65,6 +65,16 @@ PASS or BLOCK. PROTO → none.
 
 - **DESIGN.md**: the direction stage writes it with plain Read/Write; every
   later stage and every worker prompt reads it. Workers have no chat memory.
+- **DIR-WEB style pick** (overrides the member's step 4 "take the first" and "run from
+  the project folder"; keeps its deal and its re-deal rules): a new web page whose brief
+  names no palette, type pairing, reference, brand colours or DESIGN.md, with the user in
+  the conversation → from a scratchpad folder run `start.mjs deal --history
+  {project}/.taste-skill/history.json` once; show its three palettes as hero-only style
+  previews, each in its own `<iframe srcdoc>` on one scratchpad mockup page, all set in
+  the first pairing that passes §Web craft overlay (on a place page, pairing #1). Write
+  the picked `--palette` and `--type` into DESIGN.md; the builder uses them in place of
+  its own deal. Inline, no fanout; the mockup has no Gate 0 and no round, so the shared
+  cap of three stays as it is.
 - **Dispatch**: worker dispatch (built-in mod path, else hc, else tmux) goes through `using-tmux-agent-tools`; worker
   prompts come from `delegation-templates`; tiers per rule `model-dispatch`
   §4–§5, reviewer independence §6. Fanout and dialogue need the user's exact

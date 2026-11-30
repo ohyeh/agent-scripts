@@ -1,5 +1,13 @@
 # Changelog
 
+## using-decision-tree: DIR-WEB style pick before the build
+
+- Owner, 2026-11-30: integrate a Claude Design tips video ("十個做法") into `using-decision-tree`. Its source is likely the Anthropic post by Nate Parrott (tips "Ask for ten options, then remix" and "Tell Claude what it should look like").
+- Gap: DIR-WEB (`design-taste-frontend`) deals three palettes and takes the first, so the user never sees a style before the build. `impeccable` already lets the user pick a direction.
+- `references/design.md` §Contracts: for a new web page whose brief names no look, deal once from a scratchpad against the project's history, show the three palettes as isolated hero-only previews, and write the pick into DESIGN.md for the builder. No fanout, no Gate 0, no new round.
+- Not added: a "let it ask" line for DIR-WEB. Its `copy-voice.md` says a thin brief is no reason to stop, and unclear acceptance already routes to `unknowns-discovery`.
+- Review: agy (`gemini-4-hydrogen-high`) BLOCK then PASS over two rounds; advisor post-review fixed the pairing, brand, history and precedence holes.
+
 ## Ecosystem cleanup: fake-based tests removed in all three repos
 
 - Owner, 2026-11-28: 「我針對的不是只有 TAT 而是體系內這些 ｍｏｄ 跟 skill 衍生的腳本、測試都是」.
