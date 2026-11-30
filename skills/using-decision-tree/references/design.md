@@ -73,6 +73,8 @@ PASS or BLOCK. PROTO → none.
   show its three palettes as hero-only style previews, each in its own `<iframe srcdoc>` on
   one scratchpad mockup page. Use the first dealt pairing whose fonts §Web craft overlay permits,
   including on place pages, and apply the overlay's letter-spacing rule to the previews.
+  Run each preview's `start.mjs css` with `--history` set to a scratchpad file, so the
+  project history records only the builder's run of the pick.
   Write the picked `--palette` and `--type` into DESIGN.md; the builder uses them in place of
   its own deal. Inline, no fanout; the mockup has no Gate 0 and no round, so the shared
   cap of three stays as it is.
@@ -214,7 +216,12 @@ existing direction and review authority.
 
 - Never use Instrument Serif, Space Grotesk, or Bricolage Grotesque, even when
   the authority's library deals one. Use one only when the user names it.
-  No negative letter-spacing on body text or headings.
+  No negative letter-spacing on body text or headings. Under DIR-WEB, set the printed
+  `--display-tracking` and, if present, `--display-tracking-xl` to 0. Keep the rest of
+  the `:root` block as printed. Override any remaining negative letter-spacing on body
+  text or headings in the page CSS, an exception to the member's page-CSS limit; never
+  edit the kit's files. The direction stage writes this rule into DESIGN.md, because a
+  delegated builder reads only the member and DESIGN.md.
 - Remove labels, italics, separators, borders, shadows, and explanatory copy
   that carry no information. Keep real data labels, units, and control hints.
 - Use consistent border weights. For rounded nested surfaces, use

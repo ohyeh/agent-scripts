@@ -1,5 +1,13 @@
 # Changelog
 
+## DIR-WEB: overlay tracking wins; previews keep project history clean
+
+- Owner, 2026-11-30: 「處理乾淨啊」 for backlog row `20261130T123911Z-overlay-tracking-vs-taste`.
+- `design.md` §Web craft overlay: under DIR-WEB, zero the printed `--display-tracking` (and `--display-tracking-xl` when printed), keep the rest of `:root`, override other negative heading or body tracking in page CSS (an exception to the member's page-CSS limit, never a kit edit), and the direction stage writes this into DESIGN.md.
+- `design.md` style pick: preview `start.mjs css` runs use a scratchpad `--history`; live check kept the project history sha unchanged (a955c9dd6d8c).
+- Builder probes (haiku dry runs): without the rule in DESIGN.md the builder kept the printed tracking and added no page CSS; with it, it ships 0 and a page-CSS override.
+- Review: agy-flash and sol over four rounds, then advisor, on patch 7297bce132c6.
+
 ## W49 concept cards: four strengthenings
 
 - Owner, 2026-11-30: 「這些看需不需要加強吧」, then 「改，和 flash + sol + advisor 共識 審完直接 commit」 and 「改到好才 PUSH 部署更新」.
