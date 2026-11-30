@@ -24,10 +24,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/callstackincubator/agent-device.git",
       "skillPath": "skills/agent-device/SKILL.md",
-      "skillFolderHash": "790c9cc78abd85764ee09421df8da9155b970f56",
+      "skillFolderHash": "6bb367725fcc1a4756dc616a40d3f36ac6e96679",
       "installedAt": "2026-07-18T20:47:33.875Z",
-      "updatedAt": "2026-11-26T01:29:41.483Z",
-      "commit": "24f8181c31e875cd0b143b02ee389e4f99671da2"
+      "updatedAt": "2026-11-30T12:33:17.420Z"
     },
     "apple-design": {
       "source": "emilkowalski/skills",
@@ -125,10 +124,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "skillFolderHash": "db8ef024fb9a7b2022d57289359ae96cff0d8483",
+      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
       "installedAt": "2026-07-18T20:49:31.166Z",
-      "updatedAt": "2026-11-26T01:29:41.556Z",
-      "commit": "6f7f7831a625f040a8e06a0e7954826b87ce775a"
+      "updatedAt": "2026-11-30T12:33:19.437Z"
     },
     "grilling": {
       "source": "mattpocock/skills",
