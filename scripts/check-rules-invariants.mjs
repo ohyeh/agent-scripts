@@ -20,13 +20,15 @@ const agentsMd = read('global/AGENTS.md');
 check('global-identical', claudeMd === agentsMd,
   'global/CLAUDE.md vs global/AGENTS.md');
 
-// 2. size: no cap. The line cap was retired 2026-08-25 (line counts measure
+// 2. size: no automated cap. The line check was retired 2026-08-25 (line counts measure
 // wrapping, not content, and were passed by reflowing prose); the byte budget
 // baseline was retired 2026-09-01 for the same class of reason — it counted
 // bytes as a proxy for context cost while the runtime already reports real
 // token usage (/context, statusline), and rulesBytes counted routed files
 // that are read on demand and cost nothing per session. Growth is governed by
-// review, not by a number.
+// review, not by a number. The kernel's 200-line limit (global/CLAUDE.md
+// §Editing this file, maintenance.md §4) still holds: review enforces it, this
+// script does not check it.
 const ruleFiles = readdirSync(join(ROOT, '.agents/rules'))
   .filter((f) => f.endsWith('.md'));
 

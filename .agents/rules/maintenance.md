@@ -92,7 +92,8 @@
 
 ## §4 Size limits and pruning
 
-- Govern growth of rule files by review, without a byte budget; the kernel keeps its 200-line limit.
+- Govern growth of rule files by review, without a byte budget; the kernel keeps its 200-line limit
+  (kernel §Editing this file), which review enforces and no script checks.
 - Do not trim unrelated rules to fit additions or reflow text to evade review.
 - Keep `~/.claude/CLAUDE.md` to an index and hard rules; route detail through one line.
 - Treat `Version:` as a policy edition, not a drift signal.
