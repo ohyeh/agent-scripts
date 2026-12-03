@@ -9,6 +9,14 @@ Fill every `{blank}`. Delete a line only if truly inapplicable — never skip th
 MODEL, ACCEPTANCE or REPORT sections. A delegation without objective acceptance
 criteria is a guess you outsourced.
 
+Before sending any brief, the delegator checks six items:
+1. Open and verify every cited path, line number, tool capability, and owner quote live; mark anything unchecked `UNCONFIRMED`.
+2. Put what to deliver and the first three steps in the top three lines; rank ACCEPTANCE by priority so budget limits preserve the top items first.
+3. For multi-source tasks (hosts, CLIs, repos), state the required depth per cell (e.g. session counts plus full read of owner turns), not only a read/unread tag.
+4. For signed-in services or accounts, name the exact account and plan.
+5. Check every template field and the common footer below, and scan the brief itself for private paths, secrets, and session-only shorthand.
+6. Keep commands in the foreground; if a worker starts a background shell, wait for it or stop it before reporting.
+
 REFERENCES (optional, prefer when they exist): paths to code, tests, rubrics, or
 HTML/specs that DEFINE done — a rich reference beats prose restating it. Add a
 `REFERENCES:` line to any template below when the task has one. For a reference
@@ -194,7 +202,8 @@ When the delegate is a tmux worker, ADD these lines to the filled template
 > When done, write the structured completion (result.json contract,
 > schema_version 1) to {absolute result path} — do not rely on
 > `$TMUX_AGENT_RESULT` inside tool sandboxes. Put the REPORT bullets in its
-> `summary` field.
+> `summary` field, and write full verbatim command/file evidence to `WORKER_ARTIFACT`
+> rather than printing it only to the pane.
 
 The result lines matter only for a tmux worker. An hc worker has no result.json:
 it reports to the parent with `hc send`. Assign adds that line to its task. For an
