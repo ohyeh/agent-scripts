@@ -86,7 +86,7 @@
 - Read project files in full only before editing; gate files and user-mandated reads are exempt.
 - Run a user-named tool, app, host, or access path in this session, not through a worker that turn.
 - For research facts, prices, or sources, keep the commander role even with a named tool;
-  route through using-decision-tree loops → `haiku-research-round`.
+  route through using-decision-tree loops → `deep-research` (`haiku-research-round` only when the owner opted into a workflow).
 
 ## §3 Assignment and report contract
 
