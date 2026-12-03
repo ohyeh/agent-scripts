@@ -35,6 +35,8 @@
   Keep reviewer separate from author; use the seat's tier effort without step-up.
 - Codex execution: Luna xhigh/max or external. Sol is the L2 seat; a Claude commander does not
   give it implementation (owner 2026-11-28: 「為啥亂用 codex」).
+- Creative, design, and aesthetic review: do not dispatch Sol (owner 2026-11-27); prefer
+  `agy-flash` or another owner-approved seat for taste and creative work.
 - Dispatch only `gpt-6.1-sol`, `gpt-6-astra`, or `gpt-6-luna` from the Codex catalog.
   Use `gpt-6-astra` only when the owner names it.
 - Do not dispatch `gpt-6.1-terra`, other catalog models, or `ultra` effort.
