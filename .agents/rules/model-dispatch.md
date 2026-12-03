@@ -127,10 +127,10 @@
   2. Without one, start an hc (herdr-core) terminal by hand (`hc --skill` has the flags). Its
      brief carries the `hc send` report line (`delegation-templates`).
   3. Else tmux: a proxy runs `assign --detach`; the parent owns the wait under §ONE OWNER.
-- Keep work on tmux until phase 3 of the hc-first plan when it needs result.json and the collector
-  (`await`, `tell`, recipes that wait on a worker). With the mod, keep a `runtime: tmux/<profile>`
-  line in the assign brief: the mod then starts a tmux worker with result.json that `await` and
-  `tell` find. Without the mod, a proxy runs `assign --detach`.
+- Use hc by default. Keep work on tmux only when a recipe or `await` requires result.json and the
+  collector (`await`, `tell`, `consensus-gate`): then keep a `runtime: tmux/<profile>` line in the
+  assign brief so `await` and `tell` can read its result path. Never add `runtime: tmux/...` for
+  plain implementation, research, or standalone review workers. Without the mod, a proxy runs `assign --detach`.
 - `assign` does not start remote or multi-worker work. A remote start uses
   `agent-tmux <cli> start-ssh`; fanout, dialogue, dag, monitor, and commander use their own
   scripts (`using-tmux-agent-tools` SELECT).
@@ -276,7 +276,8 @@
 - Before calling a profile or worker unusable, read
   `~/.agents/skills/tmux-agent-tools/scripts/profiles/README.md`.
   A profile `bin=` may need a bare env override such as `CLAUDE="$(command -v claude)"`.
-- Run headless Codex as `codex exec … < /dev/null`.
+- When headless Codex is explicitly chosen over an hc worker, run it as `codex exec … < /dev/null`;
+  never use bare `codex exec` when the task requires an owner-visible hc seat.
 - Add `--skip-git-repo-check` outside trusted repos.
 - Escalate a worker stuck beyond about 15 minutes to the user as a blocker.
 
