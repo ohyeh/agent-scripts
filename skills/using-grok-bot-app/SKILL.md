@@ -33,7 +33,7 @@ lsof -nP -iTCP:39231 -sTCP:LISTEN                       # already debuggable?
 scripts/ensure.mjs                                     # all of the below, in one call
 pkill -x "Grok Bot"                                    # no approval needed (standing rule, below)
 open -a "Grok Bot" --args --remote-debugging-port=39231
-agent-browser --cdp "${GROK_BOT_CDP_PORT:-39231}" tab   # expect one target: file://…/app.asar/dist/renderer/index.html
+agent-browser --session grok-bot --cdp "${GROK_BOT_CDP_PORT:-39231}" tab   # expect one target: file://…/app.asar/dist/renderer/index.html
 ```
 
 The port is 39231, not 9231: Chrome and Node debuggers sit at 9222–9230 and other
@@ -47,13 +47,16 @@ An app update relaunches it without the flag, so this recurs. `scripts/ensure.mj
 does it in one call (reopen the window, or quit and relaunch with the port, or
 launch; another app on the port is left alone) and the TUI and the mod run it themselves.
 
-If the port is already listening, skip straight to `agent-browser --cdp` — no restart, no
+Pass `--session grok-bot` on every `agent-browser` call that touches Grok Bot (each recipe
+below does), never the default session, so browsing in another session cannot take over the
+owner's Grok Bot window.
+If the port is already listening, skip straight to `agent-browser --session grok-bot --cdp` — no restart, no
 approval needed, nothing lost.
 
 **Listening but no target** (`/json/list` is `[]`): the app is running with its
 window closed. `open -a "Grok Bot"` (no `--args`) reopens the window without a
-restart. Check the list before an `agent-browser --cdp` command: against a port with no
-page it launches its own browser instead (close it with `agent-browser close`).
+restart. Check the list before an `agent-browser --session grok-bot --cdp` command: against a port with no
+page it launches its own browser instead (close it with `agent-browser --session grok-bot close`).
 
 ## Address bots by UUID, never by name
 
@@ -74,7 +77,7 @@ between a cheap session and an expensive one.
 Bot roster and folder structure, no clicking required:
 
 ```sh
-agent-browser eval '(() => JSON.stringify({
+agent-browser --session grok-bot eval '(() => JSON.stringify({
   bots: [...document.querySelectorAll("button[data-agent-id]:not([aria-label=\"Pinned Bots\"] button)")]
     .map(b => ({id: b.getAttribute("data-agent-id").slice(0,8), name: b.getAttribute("aria-label")})),
   sidebar: document.querySelector("[aria-label=\"Bot list\"]")?.innerText.replace(/\n+/g,"|").slice(0,800)
@@ -121,7 +124,7 @@ it in the same call that navigates away, and you can restore it afterwards
 without guessing. Substitute the target UUID prefix for `<uuid8>`:
 
 ```sh
-agent-browser eval '(async () => {
+agent-browser --session grok-bot eval '(async () => {
   const prev = document.querySelector("button[data-agent-id][aria-current=\"page\"]:not([aria-label=\"Pinned Bots\"] button)")
     ?.getAttribute("data-agent-id");
   document.querySelector("button[data-agent-id^=\"<uuid8>\"]:not([aria-label=\"Pinned Bots\"] button)").click();
@@ -145,7 +148,7 @@ heading to read the state back from (`main h2` came back empty in practice).
 Confirm with the whole panel's text instead:
 
 ```sh
-agent-browser eval '(async () => {
+agent-browser --session grok-bot eval '(async () => {
   document.querySelector("button[data-agent-id^=\"<prev8>\"]:not([aria-label=\"Pinned Bots\"] button)").click();
   await new Promise(r => setTimeout(r, 1500));
   return (document.querySelector("main")?.innerText || "").replace(/\s+/g," ").slice(0,80);
@@ -317,7 +320,7 @@ A current-task instruction such as read-only or do not send overrides this grant
   `:not([aria-label="Pinned Bots"] button)` (`ROW`/`CUR` in `scripts/send.mjs`); without that,
   `send.mjs` refused with `not-open` and `transcript.mjs` restored the wrong bot.
 
-- **Element refs go stale.** `agent-browser click @e5` fails with
+- **Element refs go stale.** `agent-browser --session grok-bot click @e5` fails with
   `Could not locate element with role=button name=…` once React re-renders,
   because `@eN` means "the Nth node of that particular snapshot". Re-snapshot
   immediately before interacting, or bypass refs entirely with `eval` and a DOM
