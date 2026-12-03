@@ -38,7 +38,7 @@
 - Cite the incidents and state false-positive and false-negative limits for enforcement.
 - Treat enforcement as a supplement to compliance, never an excuse for the violation.
 
-## §2 Friction → a gate, a backlog row, or nothing
+## §2 Friction → a gate, a fix, a taste principle, a backlog row, or nothing
 
 - Do not keep a free-text lesson list.
 - Act in the same turn after one user correction, two repeats, a fact that contradicts rules,
@@ -46,12 +46,23 @@
 - Find the lesson first: read this session's user messages, newest first; for each correction,
   compare the failed attempt with the one that worked, name the one change that made it work,
   and state the root cause and its scope (all sessions, one repo, or one tool).
-- Pick exactly one outcome: gate, rule or skill fix, backlog row, or nothing.
+- Pick exactly one outcome: gate, rule or skill fix, taste principle, backlog row, or nothing.
+- Taste principle: use only for how a brief, report, or page reads or looks.
+  If the lesson is a fact, rule, or check that can fail, pick a gate or a rule or skill fix.
+  Use it when the user gives a note for the same effect on two or more different pieces
+  (file, page, or URL); quote each note with its path or URL and session id.
+  On the first such note, add a §3 backlog row to count a repeat.
+  Write the effect the user wants in one or two sentences, not steps.
+  Get user approval of the proposed principle before the blind test.
+  Pass the §4 blind test. Then put it in the skill for that kind of work through §1, with one
+  approved draft from the test. Keep it only in that skill, never in a separate list.
+  It is a default: a newer or more specific user note on the current piece wins.
+  It never overrides a gate or a kernel hard boundary.
 - Gate: add a hook or check in `.agents/hooks/` or `scripts/` that fails on the bad case.
   Apply §1 eligibility and each touched file's approval path.
   Retire or merge one gate or rule paragraph in that commit unless the user names the addition.
-- Rule or skill fix: propose the exact diff under §1; close its local pending row in the same
-  turn (§3).
+- Rule or skill fix: not for deliverable taste (use a taste principle); propose the exact diff
+  under §1; close its local pending row in the same turn (§3).
   Close another host's row through retro §6.5 (row collection).
 - For kernel fixes, follow its Editing this file standard before feedback.
   Put a fix that breaks that standard in a routed file or hook.
@@ -76,8 +87,8 @@
   record the blocker and name the next review that will check it.
 - Retro §6.5 collects all hosts' pending files over SSH, moves them to `done/`, and drains
   them into `next-week-backlog.md`.
-- Close a row as a gate, rule or skill fix with a commit sha, or as dropped with user approval
-  (§1).
+- Close a row as a gate, rule or skill fix, or taste principle with a commit sha, or as
+  dropped with user approval (§1).
 - In the fix turn, append `closed: <sha> <file:line> (<date>)` and move the row to `done/`.
   Do this on the host that holds it; retro §6.5 uses the same checks for other hosts.
 - Close duplicates with the kept row's filename.
@@ -102,9 +113,15 @@
 - About monthly or every 50 sessions, run `/insights` and `/doctor` where available.
 - In that review, close all open rows with the user, turn confirmed friction into gates or fixes,
   prune rules that no longer help, and propose a `Version:` bump under §1.
-- Before changing a costly rule, compare the same task, snapshot, and model with and without it.
+- Before you change a costly rule or add a taste principle, compare the same task, snapshot,
+  and model with and without it.
+  For a taste principle, use at least two drafts the user approved, of the same kind of work,
+  that show the effect. A grader that did not write the arms scores the arms against these
+  drafts and does not know which arm uses the principle.
+  A draft counts as approved only when you quote the user's approval and its source;
+  silence is not approval.
   Write the pass condition before the run. Add a third arm with neutral text of the same length;
-  the rule wins only if it also beats that arm.
+  the change wins only if it also beats that arm.
   Record cost and acceptance differences; never experiment on deployed config.
 - A temporary rule states its removal condition in the same sentence.
 - On the first session each quarter, recheck model-dispatch §1 and run any outstanding review.
