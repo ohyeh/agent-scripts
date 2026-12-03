@@ -220,8 +220,9 @@ existing direction and review authority.
   `--display-tracking` and, if present, `--display-tracking-xl` to 0. Keep the rest of
   the `:root` block as printed. Override any remaining negative letter-spacing on body
   text or headings in the page CSS, an exception to the member's page-CSS limit; never
-  edit the kit's files. The direction stage writes this rule into DESIGN.md, because a
-  delegated builder reads only the member and DESIGN.md.
+  edit the kit's files. The direction stage writes every applicable rule from this overlay
+  (fonts, tracking, decoration removal, border/radius, chevron, scale/motion) into DESIGN.md,
+  because a delegated builder reads only the member and DESIGN.md.
 - Remove labels, italics, separators, borders, shadows, and explanatory copy
   that carry no information. Keep real data labels, units, and control hints.
 - Use consistent border weights. For rounded nested surfaces, use
