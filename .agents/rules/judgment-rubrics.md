@@ -35,6 +35,8 @@
   list + sha256 per file) and does not carry over after content changes.
 - [ ] Show `git status`/`git diff` and commit the work or explicitly flag the uncommitted state.
 - [ ] Label anything inferred-but-unverified as `UNCONFIRMED` in the report.
+- [ ] Before publishing or shipping a revision, verify every newly added fact, value, or step
+  against its live source; never report a lower finding count as progress.
 - [ ] Base file-content claims on full, non-truncated reads rather than `grep`/`rg` hits alone;
   judge identity or drift by `diff` rather than hash mismatch alone, and check untracked files via
   `git ls-files` / `git log -- <path>`.
