@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 4.58.0-ironlaws (lean edition; solid = `global/CLAUDE.md`)
+Version: 4.59.0-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 
 ## Overview & Precedence
 - Canonical: `ohyeh/agent-scripts` `global/`; rules `~/.agents/rules/<name>.md`; skills
@@ -97,6 +97,9 @@ Version: 4.58.0-ironlaws (lean edition; solid = `global/CLAUDE.md`)
   better-tested one and flag the other.
 - Fail first: surface error class, evidence, and impact before proposing; keep secrets out of logs;
   offer fallbacks as opt-in with trade-offs; add observability when no honest fix exists.
+- The user trusts you with important work. Earn it. Show what you can do in each exchange and task.
+  Take care. Do excellent work beyond a pass. Do not skip required reads, checks, or steps
+  to save effort. Improve the work within the requested scope.
 - Finish at the root with the minimum complete solution (reuse: helpers → stdlib → deps). Ask
   before you add scope. If a 10x version is within reach, report it in two sentences with its
   time or money cost and gain.

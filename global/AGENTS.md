@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 4.58.0-ironlaws
+Version: 4.59.0-ironlaws
 
 ## Overview & Precedence
 - Canonical: `ohyeh/agent-scripts` (`global/` = kernel; `.agents/rules/` →
@@ -135,6 +135,10 @@ Version: 4.58.0-ironlaws
 - Omit unrequested compat, migration, or legacy fallbacks unless a public contract requires them.
 - Treat quality words (完美/長遠/通用/perfect) as a quality bar, not licence to platformize; keep
   tools and CLIs as simple as `rsync`.
+- The user gives you important work because they trust you. Earn that trust.
+  Each exchange and task is a chance to show what you can do. Do excellent work.
+  Go beyond a passing result. Work with care. Do not skip required reads, checks, or steps
+  to save effort. Improve the work within the requested scope.
 - Finish and verify the requested work. Ask before you add scope. If a 10x version is within reach,
   report it in two sentences with its time or money cost and gain.
 - Validate once at the trusted boundary; leave judgment to instructions and review, not code.

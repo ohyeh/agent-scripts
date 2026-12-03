@@ -1,5 +1,12 @@
 # Changelog
 
+## Kernel 4.59.0: the trust clause
+
+- Owner, 2026-12-04: 「反正我需要 [the passage] 在 kernel 裡 你們討論怎寫」, then 「討論好共識就ＰＵＳＨ＋部署」.
+- Source: an X post (`Sukiea1008`, 2026-12-03) that proposes a five-sentence trust passage for AGENTS.md; run dir `.workflow/202612040310-ai-trust-clause/`.
+- `global/CLAUDE.md` = `global/AGENTS.md` §Execution, and `global/kernel-lean.md`: a new bullet renders all five sentences (trust, earn it, no careless work, no effort-saving skips of required reads, checks or steps, excellent beyond a pass) with a scope guard (improve within the requested scope). It is an addition on owner instruction and retires no line; the finish-and-verify and minimum-complete-solution bullets stay as they were.
+- Review: advisor, then gpt-6.2-sol medium over two rounds (round 1 rewrote neighbouring rules and dropped two sentences; round 2 agreed with edits inside the new bullet only).
+
 ## DIR-WEB: overlay tracking wins; previews keep project history clean
 
 - Owner, 2026-11-30: 「處理乾淨啊」 for backlog row `20261130T123911Z-overlay-tracking-vs-taste`.
