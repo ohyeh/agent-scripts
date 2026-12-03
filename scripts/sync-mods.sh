@@ -30,16 +30,17 @@ if [ -f "$SET" ]; then
 fi
 [ -f "$IP" ] || { echo "SKIP [mods] no Claude plugin registry at $IP"; exit 0; }
 jq empty "$IP" 2>/dev/null || { echo "FAIL [mods] $IP is not valid JSON" >&2; exit 1; }
-report="" behind="" broken=""
+report="" missing="" behind="" broken=""
 while IFS=$'\t' read -r name want; do
   h="$(have "$name")"
-  if [ -z "$h" ]; then report="$report $name=not-installed"
+  if [ -z "$h" ]; then missing="$missing $name"
   elif ! atleast "$h" "$want"; then behind="$behind $name($h->$want)"
   elif files "$name"; then report="$report $name=$h"
   else broken="$broken $name"; fi
 done < <(jq -r '.plugins[] | [.name, .version] | @tsv' "$MP")
 
 [ -z "$broken" ] || { echo "FAIL [mods] registered but no plugin.json at installPath:$broken — reinstall: claude plugin install <name>@agent-scripts" >&2; exit 1; }
+[ -z "$missing" ] || echo "WARN [mods] not-installed:$missing" >&2
 if [ -z "$behind" ]; then echo "PASS [mods]$report"; exit 0; fi
 if [ "${1:-}" = --check ]; then echo "FAIL [mods] behind the release:$behind; deploy updates them" >&2; exit 1; fi
 command -v claude >/dev/null || { echo "FAIL [mods] behind:$behind and no claude CLI to update them" >&2; exit 1; }
