@@ -54,6 +54,10 @@ labels are literal UI strings; the English after them is a gloss.
    does not resend. The plan
    card appears with "修改方案" (edit plan) and "开始研究" (start research,
    in Simplified Chinese).
+   - If the page replies with a load-limit error (e.g. "我们的服务器已达负载上限" /
+     "伺服器已達負載上限") or the plan card stays empty after one `tab.reload()`:
+     wait 60 s and click retry ("重做" / "重試") up to 2 times (total 3 attempts).
+     If all 3 fail, stop, record the conversation URL and exact error text, and report to the owner instead of blocking the session.
 10. Start: click `getByRole("button", { name: /开始研究|開始研究|Start research/ })`.
     The stop button comes back while the research runs.
 11. Keep the tab with `await tab.markDeliverable()`. Report the conversation
