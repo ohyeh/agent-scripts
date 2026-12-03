@@ -88,7 +88,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/delegation-templates/SKILL.md",
-      "skillFolderHash": "4fbd9631ec9434af910e1f4a8781446ef276e1b6",
+      "skillFolderHash": "6ca3b7ca7bd74ab953d90d5ccbd575c4531aa7ed",
       "installedAt": "2026-07-18T20:48:21.471Z",
       "updatedAt": "2026-11-06T14:27:43.000Z"
     },
@@ -252,7 +252,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-decision-tree/SKILL.md",
-      "skillFolderHash": "c211d268aff4d739f43fa733a269a1f7f757ad84",
+      "skillFolderHash": "3c4d67934b1cdc03d7f3599ea12c508a848668f3",
       "installedAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-26T18:40:00.000Z"
     },
@@ -261,7 +261,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-grok-bot-app/SKILL.md",
-      "skillFolderHash": "481035543259e70e77b564f17a9f14b60d66a33a",
+      "skillFolderHash": "0f9307d9e1d6944cd0ff6370f48a19acbd4046be",
       "installedAt": "2026-09-04T08:30:33.000Z",
       "updatedAt": "2026-10-30T11:06:04.931Z"
     },
@@ -352,7 +352,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/gemini-web/SKILL.md",
-      "skillFolderHash": "502adecf056faca59345bc98c405b136663f42a6",
+      "skillFolderHash": "f5d28fea425453aca17bf9e6df31cf2572a46946",
       "installedAt": "2026-11-22T02:17:40.000Z",
       "updatedAt": "2026-11-22T02:17:40.000Z"
     },
