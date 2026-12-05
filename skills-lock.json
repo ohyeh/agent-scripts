@@ -102,14 +102,13 @@
       "updatedAt": "2026-10-08T19:25:09.750Z"
     },
     "diagram-design": {
-      "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
-      "installedAt": "2026-08-13T03:09:56.853Z",
-      "skillFolderHash": "45eb5f65eac61c65ca28af4eff26e36f863562df",
-      "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-03T05:26:48.347Z"
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "skillFolderHash": "f769500ddd559f580f35557c23f62a74224f321a",
+      "installedAt": "2026-08-13T03:09:56.853Z",
+      "updatedAt": "2026-12-05T22:04:02.971Z"
     },
     "documentation-writing": {
       "source": "nilecui/skillsbase",
@@ -303,14 +302,13 @@
       "updatedAt": "2026-10-23T00:00:00.000Z"
     },
     "archify": {
-      "commit": "3dccf81688933b5a019b2487c806ccf2c54e840b",
-      "installedAt": "2026-10-23T05:53:45.590Z",
-      "skillFolderHash": "17e3b5bf3bbccad96e2baf9c71791b02e8ca1734",
-      "skillPath": "archify/SKILL.md",
       "source": "tt-a1i/archify",
       "sourceType": "github",
       "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-03T05:26:59.615Z"
+      "skillPath": "archify/SKILL.md",
+      "skillFolderHash": "48419617bce9205af70cd726a120f682407cab5d",
+      "installedAt": "2026-10-23T05:53:45.590Z",
+      "updatedAt": "2026-12-05T22:04:19.113Z"
     },
     "design-taste-frontend": {
       "source": "Leonxlnx/taste-skill",
