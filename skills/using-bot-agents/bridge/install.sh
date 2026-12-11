@@ -13,7 +13,8 @@ PLIST=$HOME/Library/LaunchAgents/$LABEL.plist
 die() { print -u2 "install: $*"; exit 1 }
 NODE=${BOT_WATCH_NODE:-$(command -v node || true)}
 [[ -n $NODE && -x $NODE ]] || die "node not found (set BOT_WATCH_NODE)"
-NODE=${NODE:A}
+# Keep package-manager symlinks so the LaunchAgent can use Node after an upgrade.
+NODE=${NODE:a}
 WANT=$($NODE -p "require('$SRC/extension/manifest.json').version")
 
 drift() {
