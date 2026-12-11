@@ -1,0 +1,20 @@
+{
+  "name": "bot-agent-watch",
+  "version": "0.21.14",
+  "description": "Wakes this session when a Grok bot, ChatGPT dot, Muse chat, or Duet channel answers a message it sent. Reads the local bot-watch bridge event log (Chrome extension and LaunchAgent from using-bot-agents), routes tagged replies to this session, and sends messages through the bridge gate.",
+  "author": {
+    "name": "PaulYeh",
+    "url": "https://github.com/ohyeh"
+  },
+  "repository": "https://github.com/ohyeh/agent-scripts",
+  "keywords": [
+    "grok-bot",
+    "chatgpt-dot",
+    "muse",
+    "duet",
+    "chrome-extension",
+    "watch"
+  ],
+  "displayName": "Bot Agent Watch",
+  "license": "MIT"
+}

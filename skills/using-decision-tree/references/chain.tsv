@@ -1,0 +1,31 @@
+# station	next station	artifact the next station takes
+# One row per skill that has a next station in map.md §Flows or design.md. The hook skill-chain-nudge.sh prints the row when the skill loads.
+# `none` = the row's loop closes here.
+unknowns-discovery	deep-research (a fact gap nobody in the session holds), prototype (a design question) or wayfinder (too big for one session), else the implementation	the stated defaults
+prototype	the implementation (tdd when the user wants test-first)	the answer to the design question
+tdd	a check executed and quoted, then defect-first-review on the diff when risk warrants	the passing tests and the diff
+diagnosing-bugs	after its own fix and cleanup phases: defect-first-review on the fix diff when risk warrants	the repro and the failing signal
+defect-first-review	none for the reviewer: it reports and stops. The caller fixes each confirmed finding and sends the fix back to the same reviewer	the findings list
+security-audit	none for the auditor: it reports and stops. The caller fixes each confirmed finding and sends the fix to defect-first-review	the findings list
+triage	none until the maintainer answers: it recommends and waits. A confirmed bug then goes to diagnosing-bugs	the triaged issue
+writing-artifacts	the design branch of using-decision-tree for rendering	the tightened draft
+session-handoff	none automatically. Follow the skill's Exit for CREATE or RESUME	the handoff file
+shared-memory-intake	none	the inbox entry
+grilling	unknowns-discovery when acceptance is still unclear, else the implementation	the decisions the user confirmed
+adhd	unknowns-discovery on the top survivors (grilling first when the user wants a stress-test)	the scored survivors
+wayfinder	session-handoff; each slice later enters its own row	the map of slices
+improve-codebase-architecture	none until the user picks a candidate; then grilling, with codebase-design for the interface	the ranked deepening opportunities
+codebase-design	tdd or the implementation	the interface and its seam
+domain-modeling	the implementation, with the glossary terms in code	the glossary or ADR
+documentation-writing	stop-slop on the draft, then a run of every example	the draft
+skill-creator	rule maintenance §1: exact diff, then approval	the drafted skill and its eval
+delegation-templates	dispatch the brief with this runtime's own tool (a subagent, or a CLI worker: `mcp__tmux-agent__assign` when the tmux-agent mod is loaded, else an hc terminal, else `tmux-agent-commander assign`), then re-run the report's check yourself	the filled brief
+codex-cu	none automatically: return to the station that asked for the browser or app step (a defect goes to diagnosing-bugs)	the observed state
+using-bot-agents	none automatically: return to the station that asked for the bot read or send	the quoted bot text
+gemini-web	none automatically: return the conversation URL, model, thinking level and Deep Research status to the station that asked	the Gemini conversation URL and status
+using-tmux-agent-tools	delegation-templates to shape the brief (GOAL/MODEL/ACCEPTANCE/REPORT) before any worker is started or told; an inline outcome has no next station	the worker choice and brief
+match-my-writing-style	none for a plain reply: show the draft and stop (sending is a kernel hard-stop); a reply that needs structure goes to writing-artifacts	the voice card and the draft
+prep-for-meetings	none: show the brief and stop; replies and calendar changes are a kernel hard-stop	the brief
+focus-my-energy	none automatically: the owner picks; start workers only for tasks already authorized, through using-tmux-agent-tools	the ordered task list
+deep-research	the station that asked for it (unknowns-discovery, wayfinder, or the implementation); unknowns-discovery again when the findings change the plan	the research report, a source per claim
+design-taste-frontend	impeccable	the built page, for an audit, then polish

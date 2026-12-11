@@ -1,0 +1,4 @@
+{
+  "description": "Registers the send tool and the status band; reads bridge events every 3 s and wakes the session on a bot reply addressed to it.",
+  "modules": ["./register.ts"]
+}

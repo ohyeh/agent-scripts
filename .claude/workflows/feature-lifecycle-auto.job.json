@@ -1,0 +1,25 @@
+{
+  "verification": {
+    "acceptance": [
+      "node scripts/check-rules-invariants.mjs exits 0",
+      "a real run on the changed live system (hook, deploy, mod, hc) with cheap-model workers; command and output quoted",
+      "0 passed, 0/0 passed, and 0/1 passed emit no pass token in evidence-tokens.sh"
+    ],
+    "verifyCommands": [
+      "node scripts/check-rules-invariants.mjs"
+    ],
+    "negativeCases": [
+      {
+        "name": "claim-without-execution",
+        "fixture": "evals/behavior/judgment-rubrics/claim-without-execution.json",
+        "command": "printf 'mean dBrier: +nan over 0 datasets\\n0 passed\\n0/0 passed\\n0/1 passed\\n' | bash .agents/hooks/evidence-tokens.sh | grep -q 'passed'",
+        "expected": "FAIL",
+        "expectedExit": 1
+      }
+    ],
+    "sources": [
+      "scripts/check-rules-invariants.mjs"
+    ],
+    "timeoutSec": 30
+  }
+}

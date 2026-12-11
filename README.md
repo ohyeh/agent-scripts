@@ -9,7 +9,7 @@ routers, workflow recipes, and shared rule files; machines are deployed copies o
 incrementally per a frozen, second-model-reviewed implementation plan. Key contents:
 
 - `skills/using-decision-tree/` — the decision-tree router: one trunk, one branch file per domain (design first).
-- `skills/using-workflows/` — the workflow meta-router and its 12 canonical recipes
+- `skills/using-workflows/` — the workflow meta-router and its canonical recipes
   (`skills/using-workflows/workflows/`), migrated from `ohyeh/tmux-agent-tools`. This bundle is
   the single canonical copy; machines deploy it to `~/.claude/workflows/` via the install script.
 - `skills/delegation-templates/`, `skills/unknowns-discovery/`, and

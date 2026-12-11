@@ -1,5 +1,609 @@
 # Changelog
 
+## bot-agent-watch 0.21.14, bot-watch extension 0.3.58, using-bot-agents 2.5.3: dead and compat code removed
+
+- Owner, 2026-12-11: 「只有我在用 需要相容啥」. Review findings F6, F11, F12, F13 applied; about 62 lines net removed.
+- F6: the legacy slot format is gone (`slot.id ?? slot`, host-derived site for ID-only storage, `saved.id ?? saved`, poller `tab.site ??`). A slot is `{id, site}` only.
+- F11: `probe` (sw.js op, `probeSidebar`, bridge route) and `park` (sw.js op, bridge route, bawctl usage and method table) deleted. `peek` stays.
+- F12: both Muse reload fallbacks deleted (READ-tab reload in `read`, SEND-tab reload retry in `submitWhenReady`) with `reloadStalled`, `retried`; muse-start.js covers the cold open.
+- F13: `bawctl wait` takes the tag from `e.sid ?? regex(e.text)`.
+- Checked on the real system after install: cold-open Muse read `ok`; one send each to Muse and Duet `sent`, `bawctl wait` got `ok`; fresh Grok and dot reads `ok`; one READ tab per site, no SEND tab, one window.
+
+## bot-agent-watch 0.21.13, bot-watch extension 0.3.57, using-bot-agents 2.5.2: Muse and Duet sends no longer fail while the READ tab is open
+
+- Cause, seen live 2026-12-11 13:25: muse.ai closes a second tab of the same thread within ~0.5 s, so every `bawctl send muse:…` with the Muse READ tab open answered `not-open / tab-closed` (523 ms). Duet (claude.ai/duet) does the same (`tab-closed`, 535 ms, checked live).
+- Fix: `SITES` flag `singleTab` (Muse, Duet). `withBackgroundTab` closes that site's READ tab first, sends in its own background tab, closes it; the poller reopens the READ tab (about 30 s). `openManaged` refuses (`queued / sending`) to open a READ tab while a SEND tab of that site exists, so a `read fresh=1` cannot recreate the pair. The error says `site-closed-tab` for these sites.
+- Checked on the real system with the READ tab open: Muse `sent` (reply `ok`, READ tab back, no SEND tab, one window); Duet `sent` (reply `ok`, same). Dot: not sent to; no evidence it closes a second tab, so no flag.
+
+## bot-agent-watch 0.21.12, using-bot-agents 2.5.1: wording fixes from Neon's review
+
+- Text only, plus two strings built from wrong data: the `not-front` refusal named only front/sandbox and printed `(front undefined…)` for dot, Muse and Duet; the `sent` hint asked Muse/Duet bots for a `[w:<sid8>]` prefix they do not need; the `draft` text claimed a clear that Muse and Duet never do; `kind` no longer lists `ack` (SKILL bans ACK); the band header marks `! wake pending` and is no longer dim while a warning is active. Skill and README: tag inheritance is from the user row just before the reply (an untagged owner message clears it, `read.js:77,137`); `draft` and `other` rows match the SEND-tab design; one term per meaning (READ tab, SEND tab, target, `roles.json`, caller); README mockup shows `[ ▾ fold ]` and `chan_013`.
+- Not changed: Neon items 7 (header `replying` counts dot `awaiting` too; the README glyph row says so) and 13 (adding `bawctl watch dot:<id>` to the new-Mac step is unverified).
+
+## bot-agent-watch 0.21.11, bot-watch extension 0.3.55, using-bot-agents 2.5.0: one site table, band shows site and version
+
+- Owner, 2026-12-11: 「剩下是 ▌bot agent watch … 改版＋ chrome extension + skill 優化？」. Cleanup after two reviews; no change to what the bridge does.
+- Extension and bridge: the per-site facts live in one `SITES` table (`extension/target.js`); `gateSend` has one role check for dot, Muse and Duet; `sw.js` reads one per-site adapter table; the dot read is the same tick as Muse and Duet (cadence 15 s); one `tabs` call per tick; the status page asks nothing while hidden. Checked on the real system: one send and one reply on Grok, Muse and Duet, one fresh read of the dot.
+- Band: each row names its site and marks the bot the READ tab shows (`on tab`); `⟳ <version>` in the header when a newer plugin version is installed than the one running; stale and bridge warnings carry a symbol (`!`, `⚠`); the forget button read `forget undefined`, now `✕ forget`. New render test `mods/bot-agent-watch/tests/band.test.mjs`.
+- Skill: one four-site table replaces the scattered per-site text; the send gate, tag echo, error tables, auth row and first-use section now say what the code does for all four sites.
+- Not changed (asked of the owner): legacy slot compat, the 30 s acceptance wait, `probe`/`park`, the Muse reload fallbacks, `bawctl wait` tag source, per-site read age in the band.
+
+## W51 round 3: open W50-retro rows, by flash and Neon consensus
+
+- Owner, 2026-12-11: 「剩下你們都能搞定不是嗎？」, 「是文字判定題嗎」. agy flash judged 54 rows; Gemini
+  Neon AGREE on the final diff after one round of fixes.
+- `operator-defaults` (W51-15): after a worker's main artifact passes, set a wrap-up deadline.
+- `maintenance` §1 (W51-42): sign-offs must be newer than the last edit to the diff.
+- `judgment-rubrics` §2 (W51-44): check read-only-verifiable gaps before marking UNCONFIRMED.
+- `retro-agenda` §5 and §7 (W51-62, W51-37): pick the answer seat by `model-dispatch`, pair each bad
+  case with a good one; closeout needs two different models on one hash, Opus does not stand in.
+- `artifacts-rules` (W51-66): redact names, IDs and local paths in exported HTML or PDF.
+- `session-handoff` (W51-49): send the first summary within 120 s.
+- `using-decision-tree` map and chain (W51-61, W51-65, W51-15): a route to read another
+  session's transcript by sid; no headless Chrome for Testing when the owner's open page is needed;
+  design-taste-frontend leads to impeccable.
+
+## W51 wording round: kernel-audit sentence, Sol model id, quick-say planning phrase
+
+- Owner, 2026-12-11: 「看起來都是用字問題 給 neon or flash 解決就好啊」. agy flash drafted and
+  agreed; each diff passed `git apply --check`.
+- `maintenance` §1 (SW-36): a full kernel review lists the three kernel files and maps each rule
+  to its lines and evidence.
+- `model-dispatch` (L34): `gpt-6.1-sol` becomes `gpt-6.2-sol`, the model the Codex config runs.
+- quick-say 0.8.12 (R41): the planning phrase says that an as-is review does no new design.
+- Closed without text: L52 (brief checks keep GOAL, ACCEPTANCE, REPORT), D06 (no new router
+  spelling), L8 (combos already on keys 3–0).
+
+## subagent-concurrency-gate: drop markers of interrupted subagents
+
+- W51 L53. An interrupted subagent sends no SubagentStop, so its live marker stayed and counted
+  toward the cap. Real state on 2026-12-11: 2 markers from subagents stopped the day before, with
+  no subagent running. The gate now drops a live marker whose transcript has not been written for
+  60 minutes; a run on that state took the live count from 2 to 0.
+
+## Kernel 4.60.2: secrets in tool output, overlapping writes, branch rewrites
+
+- Owner, 2026-12-11: 「你們同意共識 審過就好 advisor 最終確認」. Gemini Neon AGREE on diff sha
+  6329572f0326 (after one BLOCK for the missing lean hunk); advisor confirmed. Only the version line
+  was added after that sha.
+- Redact secrets in logs, tool output, and reports (L3).
+- Before overlapping writes, notify the other active session and agree who will edit (NEW-3).
+- Ask first before rewriting a branch unless it is your own unmerged, unprotected, unshared branch;
+  the solid and lean editions now say the same (L56).
+- Withdrawn by review: the global-audit procedure (SW-36, belongs in `maintenance`), the UI focus
+  rule (L50, NEW-2, now in `codex-cu`) and the named-path line (R33).
+
+## codex-cu: a visible notice before taking the screen
+
+- Owner, 2026-12-11: 「當然要告知啊 跳卡之類的」. Rung 3 now asks for a notice outside the chat
+  (a desktop notification or the client's push notification); a chat line alone is not a notice.
+
+## W51 backlog pass, round 2: five text edits by Sol and Neon consensus
+
+- Owner, 2026-12-11: 「和ＳＯＬ＋ＮＥＯＮ共識」. Neon's triage review found text gaps the first pass
+  missed; Sol drafted, Gemini Neon AGREE on each diff with its fail-today case.
+- `codex-cu` (L63): no full AX read on OAuth pages or pages that can show secrets.
+- `delegation-templates` (R54, R44, SW-5, L51): business risk in the pre-dispatch check; a
+  background worker hands interactive-confirm deletions to the parent; research builds nothing;
+  a reviewer runs a runnable check, or names it, before blocking.
+- `model-dispatch` (L51): the review ladder matches that reviewer rule.
+- `operator-defaults` (L57, NEW-1): drop the dead "kernel Loop cadence" references; a stage that is
+  hard to review in place gets its own run dir.
+- `session-handoff` (R49): check in-scope hosts for a newer handoff before choosing one.
+
+## W51 backlog pass: three edits by Sol and Neon consensus
+
+- Owner, 2026-12-11: 「要做事也 不是又拖到下週」, 「和ＳＯＬ＋ＮＥＯＮ共識」. Sol drafted, Gemini Neon AGREE on
+  each diff with the row's fail-today case.
+- `maintenance` (L32): the monthly review lists project-level standing `allow` grants and records
+  keep or remove with the owner.
+- `session-handoff` (L21): a second full catch-up in the same run dir writes its own subfolder, so it
+  does not overwrite the first `catchup.md`.
+- `using-decision-tree` design reference (SW-3): a practice clip starts from one playable sample,
+  with one review round unless the user asks for more.
+
+## bot-watch extension 0.3.26: revert the per-send tab of 0.3.25
+
+- 0.3.25 answered `sent` for three dot messages that never reached the dot: the send tab was closed as soon as the message showed on the page, before it went out. 0.3.26 restores the 0.3.23 send path (the managed tab). The per-send tab comes back only with a check that the message reached the server before the tab closes.
+
+## bot-watch extension 0.3.25: each send uses its own background tab
+
+- Owner, 2026-12-11: one tab to read, separate tabs to send, closed after, all in the background. A send now opens a background tab in the `bot-watch` group, waits for the page to load, sends, confirms and closes it. The reading tab is never typed into, a fresh composer is always empty, and two sends never share a composer. A second sender waits up to 20 s for the first instead of answering `busy`.
+- Checked: two concurrent sends to the dot both returned `sent` (3.0 s and 3.4 s, seq 1892 and 1893); Chrome's tab list after equals the list before; the front app stayed Herdr in all 80 samples. Not checked: a grok send on this path.
+
+## bot-watch extension 0.3.23: a dot message with a URL is sent
+
+- ChatGPT turns a pasted URL into a link a moment after the paste: the line breaks change and a globe icon (contenteditable=false) appears. The dot send read both as an edit and answered `edited`, so every message with a URL failed. It now compares the text without line breaks and does not count the link icon as an attachment. Checked: a real send with a URL returned `sent` (seq 1881); the same text failed before.
+
+## bot-agent-watch 0.21.5, bot-watch extension 0.3.21, using-bot-agents 2.2.2: sends no longer wait for the owner or a draft
+
+- Owner, 2026-12-11: several sessions send at once, and a refusal while the owner looks at the tab only made agents fall back to codex-cu, which sends anyway. The grok and dot sends no longer answer `owner-viewing`; only learning a bot name still waits.
+- A leftover draft or file chip is cleared before every send instead of answering `draft`. A paste that fails (`not-pasted`, `edited`, `no-submit`) is cleared at once, so it cannot block the next send.
+
+## bot-agent-watch 0.21.4: the mod's bawctl copy has the probe subcommand
+
+- a205d42 added `probe` to `skills/using-bot-agents/bridge/bin/bawctl.mjs` but did not run `scripts/sync-mod-core`, so the copy in `mods/bot-agent-watch/bin/` lacked it and the byte-identity check failed. Synced; version bumped so the marketplace ships it.
+
+## kernel 4.60.1: stage 3 acceptance follows the risk rule; delivery separates readable from received
+
+- Second-seat review (Sol, BLOCK K1, K2) of 4.60.0. K1: "a non-author seat accepts the work" put an
+  independent seat on every non-trivial change, against `judgment-rubrics` §2b (the author's executed
+  check is the whole bar for a reversible edit). K2: stage 4 required a receipt from the recipient,
+  with no exit for a channel that has none.
+- Kernel (solid and lean): "`judgment-rubrics` §2b sets who accepts the work". Wording review by Gemini Neon: BLOCK 1, NIT 4, all applied.
+- `using-decision-tree` §Four stages: §2b picks the accept seat; delivery output is "readable at the
+  named destination", plus a receipt where the brief or channel provides one; a missing receipt is
+  recorded as missing and the wait stops within the `operator-defaults` §Long loop budget; a dial is
+  named only when it changes seats, check depth, delivery, or budget, and never lowers the
+  acceptance bar; the persona finding is limited to factual questions.
+## delegation-templates: dispatch brief protocol v1.3 is the default brief
+
+- Owner, 2026-12-10 and 2026-12-11: 「他寫的好我可是想取代目前 內建的 breif」, 「版本套用、升級 換掉目前的預設版本」.
+- `delegation-templates`: six dispatch states (sent, started on task, delivered, commander receipt,
+  worker confirmed, accepted), a pre-dispatch check, one copyable v1.3 brief (DELIVER and FIRST
+  lines first, ACCEPTANCE A/B/C with ORDER, PRECHECK), the five task types as `TYPE` lines (§1–§5
+  kept; §5 still names both verdicts), worker delivery and commander receipt formats, two real
+  acceptance examples. Frontmatter unchanged. 28 trade-offs and 6 removed clauses are listed in
+  `.workflow/202612111930-brief-v13-default/notes.md`.
+- `bol-prompt-gate.sh`: the reject skeleton is the v1.3 brief (W50 M7, M7-hook).
+- Draft: Sol. Semantic seat: Gemini Neon, DISAGREE (5 BLOCK) then AGREE after fixes. Real run on
+  this host: a brief without ACCEPTANCE and REPORT was rejected with the v1.3 skeleton; a v1.3
+  brief passed the gate and a haiku worker returned the checked sha256.
+
+## W50 retro rule changes: full owner-message sweep, route outcomes before a blocker, two router rows
+
+- Owner, 2026-12-11: 「你們共識就好啊」 for the W50 exact diffs. Consensus: advisor and Gemini Neon
+  (semantic seat named by the owner: 「語意找 neon or flash high 吧」), AGREE 4/4; Sol signed the
+  retro report that carries them.
+- `retro-agenda` §3: every candidate from `resume_pack.py` USER_FILTERS goes to `agy-flash` for a
+  per-message author and signal judgment; machine classes are hints only; each host and CLI is
+  reported as read, proven empty, or UNCONFIRMED, and a missing source never counts as 0.
+- `operator-defaults` wait rule and `wakeup-idle-gate.sh`: before reporting a blocker, name each
+  installed tool or skill route that could advance the task with its result or the reason it
+  cannot be used; the first idle wakeup in a streak injects that prompt.
+- `skill-router-table.tsv`: two rows route "dashboard 太陽春/很爛" and multi-seat discussion asks to
+  `using-decision-tree`.
+- Real-system check on haiku: the dashboard line logged a router hit (old table: none), the W50 D04
+  line logged none; a `/loop` session's first `noop:true` wakeup logged streak 1 allowed and the
+  route prompt reached its transcript.
+- Held: M7 and M7-hook ride with the v1.3 default brief.
+
+## kernel 4.60.0: four stages with one decider each; using-decision-tree §Four stages
+
+- Owner, 2026-12-11: build the session opener into the kernel, and make the 黃金四步流水線
+  generic: 「我把很多事情用 mbti 去簡化過 我想更有效率、泛用」, 「用字要精準、確實」.
+- Kernel (solid and lean): non-trivial work runs in four stages (diverge, decide, build and verify,
+  deliver); one decider per stage; a non-author seat accepts the work; a handoff passes the right
+  to decide and the receiver restates goal and scope first. Also: keep "attempted, unverified" when
+  the tool for the check fails; move every open in-scope item forward each round; a complete
+  solution in the least new code; four lenses (100x faster, half the code with no regression,
+  fixed bugs as property tests, implicit invariants proved or given a counterexample) are viewed
+  and reported, never built unasked.
+- `using-decision-tree` trunk §Four stages: stage table, a blind-spot check before each handoff
+  (MBTI function names as a memory aid only), four task dials from the MBTI scales read as
+  continuous task demands, handoff rules, no personas for models; `references/map.md` §Stations
+  by stage. `artifacts-rules` Quality names the Awwwards, Webby Awards, or FWA bar.
+- Basis: 30 ideas from five isolated frames, four research tracks (MBTI scales are continuous, not
+  types; function stacks lack primary support; persona prompts do not raise accuracy; self-review
+  fails without external feedback; closed-loop handoffs cut errors and delay). Wording review by
+  Gemini Neon: BLOCK 11 items, then PASS.
+
+## session-title-sentinel applies the title itself
+
+- Owner, 2026-12-11: 「但我真的很需要他提醒ＣＬＩ 更新標題」. The reminder fired (3 times in one session)
+  but the rename never happened: the local path needed `claude-agent-sdk`, never installed on this host, and
+  the cloud path needed the model to call an undocumented API with the OAuth token.
+- `session-title-sentinel.sh`: a title written to `~/.local/state/agent-hooks/<session>/title-next` is applied
+  on the next prompt as `hookSpecificOutput.sessionTitle`; the reminder now gives that exact command.
+- `session-titles.md` §Runtime control: one path for Claude Code, the `title-next` file. The SDK and cloud
+  `PUT /v1/code/sessions` steps are removed.
+- Verified 2026-12-11 on Claude Code 2.1.341 with haiku sessions: a queued title, a model-written title, and a
+  title the model wrote on its own after the 12th-prompt reminder were each applied (`custom-title` rows), and
+  the owner saw each one in the claude.ai Claude Code widget through Remote Control.
+## bot-agent-watch 0.21.3, bot-watch extension 0.3.20, using-bot-agents 2.2.1: ship the 12-10 fixes
+
+- These fixes reached main after 0.21.2 without a version change, so `claude plugin update` kept the old mod
+  and the extension reported 0.3.19 for both old and new code: afe5be9 (dot sends no longer report
+  unconfirmed or leave a chip), 6952ac6 (simpler watcher and statusline paths), 7241a5a (wait for a busy
+  send slot), c112ce0 (serialize tab admission, check ownership), dfaaeba (return idle Grok tabs without a
+  watch). No code change in this entry; no tag.
+- Not verified: a live send and an idle-tab return on the redeployed bridge.
+
+## claim-evidence-gate removed
+
+- Owner, 2026-12-11: 「你寫的完全垃圾 他有夠會誤判很多事 影響到其他 hook 運作 所以刪除」. The Stop hook
+  `claim-evidence-gate.sh` (completion and absence claims, owner hand-back, reload ask, page-live, resume
+  recap) is deleted.
+- `scripts/deploy.sh` no longer installs or registers it; it removes the file and every Claude `settings.json`
+  and Codex `hooks.json` entry that runs it, drops the agy plugin's Stop entry, and fails when the file or a
+  Claude entry is still present. `scripts/install-cursor-hooks.sh` removes the Cursor entries and wrapper;
+  `cursor-adapt.sh` loses its branch.
+- `context-ledger.sh` and `evidence-tokens.sh` stay; their evidence tokens now have no reader.
+
+## bot-agent-watch 0.21.2: `open` folds the band; the status page gets its own button
+
+- Owner, 2026-12-09: 「[ ▸ open ][ ✕ close ] open <fold> 應該是這樣吧？ 你目前這樣很讓人誤觸」. Every band's
+  `[ ▸ open ]` is its own fold (`mods/README.md` rule 14); this band had no fold and used the word for
+  "open the status page in Chrome", so pressing it took the owner's screen.
+- `open`/`fold` (`o`) now toggles the band to its title bar, and the choice is stored
+  (`bot-agent-watch.fold`, read at `session.start`) as in `quick-say` and `agent-should-know`.
+- The status page moved to its own `[ ⧉ page ]` button (`p`); `/bot-agent-watch` still opens it.
+  The empty-band hint names the new key.
+
+## bot-agent-watch 0.21.1: close the band; a first read sets the read age
+
+- Owner, 2026-12-09: 「[ ✕ close ] 按了沒反應啊」. `x` set `hidden` and the redraw guard (`register.ts:424`) threw the flag away: it wanted `bridge === 'ok'`, no stale read and no poll error. A band with no bot row has nothing to be stale about, so `close` was undone by state that could not be news.
+- The guard is now `s.hidden && !rows.length`; a session with no bot cannot be interrupted by its own header, and `send` / the command still show the band again. `watched` is the bridge's watch count (it was 2 here while this session talked to none), which the old guard read as "something is watched, so a read age matters".
+- `poller.digest` sets `readAt` on every ok read, before the `no-messages` early return. A tab that answers with no message used to leave `readAt: null` forever, so `--check`-like reads and the band's "no page read yet" never moved. Live: `readAt: null` with `ext: connected` and no tabs, before the fix.
+
+
+## session-recall removed
+
+- Owner, 2026-12-09: 「session-recall 刪掉吧 稍早有提過想改做 activity 為概念 這個就先不用了」. The mod (last 0.14.4) is deleted from `mods/` and the marketplace; its replacement is a separate design built on an activity concept, not started here.
+- Reason found the same day: a new chat session with all mods loaded idled at 138% and 141% of one core (two 120 s windows). Turning off only session-recall gave 84%, only tmux-agent 38%, only bot-agent-watch 131%, and all three off 0% (one 30 s sample each). Its 500 ms poll (`register.ts:683`) lists and sorts the ask dir even with nothing pending.
+- Releases that already contain session-recall keep it; the removal reaches a consumer only when it moves to a release after this one. Installed copies stay until the owner uninstalls them (`/plugin uninstall session-recall@agent-scripts`).
+- `agent-should-know` carries its own copy of the cell-width helpers; only a comment named session-recall as their source.
+
+## bot-agent-watch 0.21.0 + using-bot-agents 2.2.0 (extension 0.3.0): review fixes
+
+- Owner, 2026-12-08: 「有給 sol + neon + advisor review 過 ＋ 給建議嗎？」「L0 - L2 有跑嗎？」. The push of a25253d skipped L1; four reviews then ran on f9badb7^..a25253d (sol, agy-neon, L1 code-reviewer, L1 silent-failure-hunter), all BLOCK. Triage by root cause: `.workflow/202612081200-bot-agent-watch/TRIAGE.md`.
+- Send: the receipt is written before the click (`in-flight`, read back as `unconfirmed` after a stop); refusals are not kept, so the same request can go once the reason is gone; no requestId means target+text; a bad requestId is refused. The owner's view is checked again before every paste, and the page refuses while visible; unsend never clears a visible tab. Managed tabs are the ids the extension made (storage.session), not any tab in a group titled bot-watch.
+- Poller: an old and a new read overlap only at the head of the new one (the same text again is a new turn); an empty first read no longer deafens a watch; settle needs every message unchanged (and 20 s for a window with an empty message: a page still filling in after a load repeated a reply live at seq 60–63); a last user message counts as waiting for 5 min only; the send anchor is normalized as the page reads it; a reply over 2000 characters is marked `cut`. Events and the cursor they move are one commit, recovered at start (no lost, repeated or reused seq); a bad log line is skipped. Dots rotate and a closed dot tab is reopened; goto falls back to the URL whenever a click misses; duplicate names follow every matching bot; every visit ends with a read; a page stuck loading for 60 s is reported; `/events` carries `readAt` and `pollError`.
+- Mod: one tick's wakes go out as one prompt, kept in the store until delivered and replayed after a restart; the cursor stands before the first send; a header always ends with `｜`; a pre-tagged text must carry this session's tag or `[w:*]`; the band's read age is the bridge's last page read, it shows poll errors and the bridge's per-bot status, and reopens when the bridge fails; bot names are cleaned; one bad event no longer drops its batch; a restarted bridge log resets the cursor.
+- CLI and install: `bawctl wait` follows the bot of the send's seq and exits 4 after 60 s of bridge or extension failure; error states exit 1; a client timeout reads `client-timeout`, not `bridge-down`. `install.sh` dies when the extension does not come back on the new version, removes stale files, retries bootstrap, finds a missing node; `--check` exits 1 on drift, an unloaded LaunchAgent, a missing LaunchAgent node, or no answer.
+- L1 round 2 (both BLOCK on one residual, plus FIX items): a page that had messages and now parses to none reports `stuck` / `no-messages` after 60 s and stops counting as a fresh read; a sidebar that does not parse shows as `pollError: sidebar: …`; a send with no extension linked answers `ext-disconnected` and keeps no receipt (a receipt write failure answers `error`, and frees the send lock); a working bot first seen with no user message in its window baselines the whole window; the band warns about read age only while something is watched (`/events` returns `watched`); `in-flight` reads as outcome unknown. The claim that a lost `watches.json` restarts seq at 1 was checked and is false (start-up takes the log's last seq).
+- L2 round 1 (sol BLOCK, neon PASS, advisor): restart replay moves the cursor past the stored wakes first and sends them as one prompt; an `unconfirmed` send (cut off, or restarted mid-send) still watches its reply; clearing the composer after a click answers `unconfirmed`, not `not-sent`; one dot is watched at a time (`one-dot-only`); a pending batch left by a failed append is flushed before the next commit; `bawctl wait <sid8> <seq>` from a reply's seq waits for the next reply; the challenge words count only on a page with no conversation; a failing sidebar read is reported after 60 s in a row (live: it fails for a moment 5 times in 6 min); `install.sh --check` exits 1 when the extension is not on the deployed version.
+- L2 round 2 (sol BLOCK): a send cut off by a stop or a timeout watches and anchors in one run (the in-flight receipt holds sid and text until recovered, once); a state with two dots keeps the first; a failed append is flushed on the next tick; a cut message (over 2000 characters) carries a hash of its whole text for identity and settle; only the composer node it pasted into is cleared; `bawctl watch` exits 1 on `one-dot-only` / `open-failed`; `bawctl wait` reports unreadable log lines at timeout; `install.sh` fails when an earlier deployment's extension does not reconnect, and a reload must show a new link generation; a refused restart replay keeps the other stored wakes.
+- L2 round 3 (neon PASS, sol BLOCK; the gate stops at its cap and goes to the owner): a cursor saved before the hash still matches the same long reply; install.sh takes version, generation and pid from one health answer and the pid must be the LaunchAgent's; a recovered send keeps its seq on the receipt; a batch left by a failed append is written while Chrome is away. These last fixes were not reviewed.
+- L1 round 1 fixes (ledger `.workflow/202612081200-bot-agent-watch/LEDGER.md`, B1–B3 and F1–F9): `/events` reports the log's last complete seq while a batch waits to be appended, never one its log has not reached; two messages compare equal when `who`, `at` and `text` match and either side has no `h`, so a 0.20.0 cursor no longer re-emits a >2000-character reply; a dot bot article with no `.message-bubble-content` reads as `rendering`, so the 60 s `stuck` rule speaks. The mod writes `lastWake` and `sentAt` again (band `✦ new reply`, newest first) and a type check over `register.ts` ran by hand with tsc 5.9 in review (no repo script runs it); a handler error stops the batch at the failed event instead of advancing the cursor past it; an accepted wake is kept in memory before the store write, the third refusal in a row toasts (a rejected submit counts as one), the band shows `wake pending`, and a stored cursor that is neither a number nor `{end}` is replaced once with its `seq` and one toast, so the mod reads again. Managed tab ids moved to `chrome.storage.local` and a closed tab's id is pruned (no adoption, no close by group name). A first read of a never-baselined target that finds no message reports `stuck`/`no-messages` instead of baselining `[]`; a sent text not found on the page reports `status: send-not-seen` before the baseline. Wording: a `draft` is not called the owner's, the paste left in the composer is named, and a `[w:*]` send says a broadcast reply wakes only sessions that already talk to the bot. `install.sh` no longer exits silently when `health` or `launchctl print` fails under `set -euo pipefail`.
+- L2 round 4 (sol BLOCK, one row; owner design): the first read no longer guesses the baseline from the page after a send. The extension waits up to 6 s after the goto for the transcript to be ready, then reads the transcript in the same synchronous step before the click and returns it with `sent` (and with `unconfirmed` when the click ran but the page did not confirm within 8 s); a page still loading after the 6 s is no usable sample, not a refusal — the send still goes out with no sample and the poller falls back to its anchor guess. The bridge hands it to the poller in the same commit as the sent event, and only a target with no cursor takes it. Two sends before the first read, identical text or not, no longer hide the earlier reply. No sample, or a cursor already set, keeps the previous anchor guess and its `send-not-seen` report.
+- Verified on the real system (stand-in evidence, not real-system proof): install.sh and `--check` exit 0 with extension 0.3.0; goto by a wrong name fell back to the URL; a closed dot tab came back at the next tick; `kill -9` of the bridge mid-send, then the same requestId: `unconfirmed` replay, one message on the page, one reply; haiku with the 0.21.0 mod: idle wakes 1 and 2, a spoofed `[w:deadbeef]` text denied, a task-only header `#bw-021｜` sent with seq 72 and its reply woke the session. Recovery of a pending batch and a torn log line checked against the real poller in a scratch dir.
+
+## Rename: grok-bot-watch → bot-agent-watch 0.20.0, using-grok-bot-app → using-bot-agents 2.1.0
+
+- Owner, 2026-12-08: 「mod | skill 也要改名也 我們同時支援多個 bot 也」 (names proposed by the owner earlier: 「bot-agent-watch? using-bot-agents ?」).
+- Tool `mcp__bot-agent-watch__send`, command `/bot-agent-watch`, band `bot agent watch`. The role file moves to `~/.claude/bot-agent-watch/roles.json` (env `BOT_WATCH_ROLES`), beside the bridge state.
+- Hosts with `grok-bot-watch@agent-scripts` installed: `claude plugin uninstall grok-bot-watch@agent-scripts && claude plugin install bot-agent-watch@agent-scripts`.
+
+## grok-bot-watch 0.19.1 + using-grok-bot-app 2.0.0: grok.com and the dot through the owner's Chrome
+
+- Owner, 2026-12-08: 「是不是可以改監聽 後過網頁 https://grok.com/ 機制差不多 不用綁定 app」, 「我還想支援 gpt dot」, 「不要直接動人家ＡＰＩ」, 「共用 chrome」, 「我說用舊的改就好了」, 「上述的今天都要做完 做完整 驗過」; mid-turn 「我也想簡化 open 就開 extension local page 就好？」「watch 好象不需要吧？」.
+- Run dir `.workflow/202612081200-bot-agent-watch/` (DESIGN-v1.md, FINDINGS.md; designs and reviews by sol and agy-neon).
+- `skills/using-grok-bot-app/bridge/`: MV3 extension (pinned key, tabs in a collapsed `bot-watch` group, DOM reads only, sidebar-click switching, hidden-tab send) and a zero-dependency Node bridge (loopback WebSocket + HTTP, Host/Origin/`X-Bot-Watch` checks) run as LaunchAgent `com.ohyeh.bot-watch-bridge` by `install.sh`; `bawctl` CLI incl. `send` and `wait`; status page.
+- The whole send gate is in the bridge: header, roles.json front/sandbox, one send at a time, requestId receipts bound to target+text, audit line.
+- Listening is automatic: a send watches its own reply for the sending session; the poller follows any bot the sidebar shows working; the dot stays watched.
+- Mod: CDP sidebar reads, app restarts and the watch/unwatch tools are gone; it reads the bridge's event log, wakes by `[w:<sid8>]` (ack-first, mid-turn parking kept) and adds a `send` tool; `[ ▸ open ]` opens the status page. Removed: `scripts/{ensure,send,sidebar,transcript}.mjs`, `grok-bot-tui`, `ops/grok-bot/send-nogate.mjs` (the app-only override).
+- 0.19.1: the wake keeps the bot's name inside the untrusted fence (push security review); outside it only the validated target id. The review's other finding (no bridge token) stays as ruled in DESIGN-v1: a same-user process reads any token file, web pages are stopped by the Host check and the `X-Bot-Watch` header, and the send gate lives in the bridge.
+- Verified on the real system (haiku session, grok.com bot ＡＳＫ via a test roles file): idle wake, no wake for another session's tag, mid-turn wake in a tool result (two replies in one turn), bridge restart, status page; the sidebar scan picked up an unwatched working bot and reported its reply; agy-flash skill-only send + `bawctl wait`; gate under the real roles (not-front, bad-header, 403 without the header); 31-minute rotation soak (128 switches, 125 by click) with one Chrome restart.
+
+## Kernel 4.59.0: the trust clause
+
+- Owner, 2026-12-04: 「反正我需要 [the passage] 在 kernel 裡 你們討論怎寫」, then 「討論好共識就ＰＵＳＨ＋部署」.
+- Source: an X post (`Sukiea1008`, 2026-12-03) that proposes a five-sentence trust passage for AGENTS.md; run dir `.workflow/202612040310-ai-trust-clause/`.
+- `global/CLAUDE.md` = `global/AGENTS.md` §Execution, and `global/kernel-lean.md`: a new bullet renders all five sentences (trust, earn it, no careless work, no effort-saving skips of required reads, checks or steps, excellent beyond a pass) with a scope guard (improve within the requested scope). It is an addition on owner instruction and retires no line; the finish-and-verify and minimum-complete-solution bullets stay as they were.
+- Review: advisor, then gpt-6.2-sol medium over two rounds (round 1 rewrote neighbouring rules and dropped two sentences; round 2 agreed with edits inside the new bullet only).
+
+## DIR-WEB: overlay tracking wins; previews keep project history clean
+
+- Owner, 2026-11-30: 「處理乾淨啊」 for backlog row `20261130T123911Z-overlay-tracking-vs-taste`.
+- `design.md` §Web craft overlay: under DIR-WEB, zero the printed `--display-tracking` (and `--display-tracking-xl` when printed), keep the rest of `:root`, override other negative heading or body tracking in page CSS (an exception to the member's page-CSS limit, never a kit edit), and the direction stage writes this into DESIGN.md.
+- `design.md` style pick: preview `start.mjs css` runs use a scratchpad `--history`; live check kept the project history sha unchanged (a955c9dd6d8c).
+- Builder probes (haiku dry runs): without the rule in DESIGN.md the builder kept the printed tracking and added no page CSS; with it, it ships 0 and a page-CSS override.
+- Review: agy-flash and sol over four rounds, then advisor, on patch 7297bce132c6.
+
+## W49 concept cards: four strengthenings
+
+- Owner, 2026-11-30: 「這些看需不需要加強吧」, then 「改，和 flash + sol + advisor 共識 審完直接 commit」 and 「改到好才 PUSH 部署更新」.
+- Source: 203 cards (收錄 2026-11-27..29, `agent_automation` origin/main `c490d97`); run dir `.workflow/202611301930-w49-cards/`.
+- `maintenance.md` §4 (`pretest-kill-conditions-placebo`): a rule A/B writes its pass condition before the run and adds a same-length neutral arm the rule must also beat.
+- `using-decision-tree` §Changing the tree (`skill-handoff-graph-test`): adding or merging a flow station updates `chain.tsv` in the same change.
+- `design.md` member table (`design-guide-prompt-ab`): a DIR-WEB candidate is compared with the current member in fresh sessions on the same frozen brief, assets, model and DESIGN.md; a REV-WEB candidate audits the same frozen build.
+- `map.md` New feature row (`adr-after-implementation`): the closing report names any decision first made during implementation that meets all three `domain-modeling` ADR criteria.
+- Fix to the DIR-WEB style pick: the deal takes `--page` or `--trade`, and the previews use the first pairing whose fonts the overlay permits, also on place pages (a cafe deal printed banned Bricolage Grotesque first).
+- Review: agy-flash and sol over three rounds, then advisor, on the same patch.
+
+## using-decision-tree: DIR-WEB style pick before the build
+
+- Owner, 2026-11-30: integrate a Claude Design tips video ("十個做法") into `using-decision-tree`. Its source is likely the Anthropic post by Nate Parrott (tips "Ask for ten options, then remix" and "Tell Claude what it should look like").
+- Gap: DIR-WEB (`design-taste-frontend`) deals three palettes and takes the first, so the user never sees a style before the build. `impeccable` already lets the user pick a direction.
+- `references/design.md` §Contracts: for a new web page whose brief names no look, deal once from a scratchpad against the project's history, show the three palettes as isolated hero-only previews, and write the pick into DESIGN.md for the builder. No fanout, no Gate 0, no new round.
+- Not added: a "let it ask" line for DIR-WEB. Its `copy-voice.md` says a thin brief is no reason to stop, and unclear acceptance already routes to `unknowns-discovery`.
+- Review: agy (`gemini-4-hydrogen-high`) BLOCK then PASS over two rounds; advisor post-review fixed the pairing, brand, history and precedence holes.
+
+## Ecosystem cleanup: fake-based tests removed in all three repos
+
+- Owner, 2026-11-28: 「我針對的不是只有 TAT 而是體系內這些 ｍｏｄ 跟 skill 衍生的腳本、測試都是」.
+- agent-scripts: every `scripts/test-*`, `scripts/run-layer0-tests.sh`, `mods/*/tests/`, `skills/codex-cu/scripts/test-codex-cu-proxy` and the `using-grok-bot-app` `*.test.*` files are deleted (30 files). `deploy.sh` no longer runs a layer0 test list; `check-rules-invariants.mjs` (reads the real rule files) stays.
+- TAT v0.57.3 deletes its unit, contract and smoke suites (83 files) but `test-version-sync-smoke`. context-mode-local-insight deletes `test/` (5 files).
+- Docs that named a deleted test now point to the real-system check. All three `AGENTS.md` carry §Verification.
+- Real e2e of the 880e983 gate on this host, cheap model: three `agy-flash` assigns allowed, the fourth assign and a Bash `hc run … claude --model haiku` denied (`deny-workers` in `host-load-stats.jsonl`), allowed again after the three were stopped.
+
+## Real e2e on a cheap model; fake-based tests and the shell tokenizer removed
+
+- Owner, 2026-11-28: 「smoke 只是 fixture， 為啥不刪 浪費人力」「你都知道為何不改 不刪整個相關體系的垃圾腳本、ＳＭＯＫＥ、ＦＩＸＴＵＲＥ乾淨 不改專案規範」「我們追求的真實的 e2e 可以用便宜模型測啊」.
+- `host-load-gate.sh` is back to the 880e983 version (126 lines, one regex for a shell launch). The round 2 and 3 tokenizer (366 lines) is gone. Its gaps are a `shortcut:` comment.
+- Deleted: `scripts/test-deploy-check.sh` (fake gh, git, npx, agy, grok binaries and a fake HOME) and `scripts/check-host-load-gate-live.sh` (it set a knob the gate never reads).
+- Rules: project `AGENTS.md` §Verification, `judgment-rubrics.md` §2 and the delegation IMPLEMENT template now say: prove a live-system change by a real run with workers on a cheap model; no fake binary, socket or HOME stands in for it. The mutant requirement added in b37fcf9 is removed.
+
+## host-load-gate round 3: a bash tokenizer replaces shlex; env children count only with the assign label
+
+- Fixes the round 2 review of 351f2bc (VERDICT: BLOCK; `opinions/sol-posthoc.md` `## Round 2`, A-01, A-02 and A-04).
+- A-01: the launch parser now has its own small bash tokenizer, because `shlex` lost which words were quoted, read a `#` inside a word as a comment, and never looked inside `$(...)`.
+  - A quoted `;` is a word. A comment starts only at a word boundary, so `true # ; hc run codex` passes, and `hc run "codex" # it's a comment` no longer falls back.
+  - The command word is judged after quote removal: `h"c" r"un" codex` denies. The bash prefilter strips quotes, backslashes and line joins first.
+  - `$(...)` and backticks are parsed, also inside double quotes and in an unquoted heredoc body. A heredoc body is otherwise skipped.
+  - Wrappers consume their option values (`env -u K`, `env -i`, `exec -a NAME`, `nice -n N`), and `--` ends them.
+  - Help exempts only when it is the agent's whole argv (`hc run codex --help`), so `hc run -- codex -- --help` denies again, as at 505f9b4.
+  - `--dry-run` exempts only among agent-tmux `start`'s leading flags (TAT `agent-tmux:4921`), so `start worker /repo -- --dry-run` and `start --model x --dry-run` deny.
+  - `2>&1` no longer adds `2` to the program's argv.
+- A-04: an `env` child counts only when `hc ls --json --label tmux-agent=assign` lists it. That label is the one the mod sets at TAT `workers.ts:833`; plain `hc ls` rows carry no labels. Agent-named children still count without a label.
+- A-02: the cap counts the hc cores under this user's `XDG_STATE_HOME` plus `HC_SOCKET`. A core started with another `XDG_STATE_HOME` (such as a test core) is not counted. The machine is not scanned (a `shortcut:` comment in the hook).
+- Tests: every fake-hc, fake-tmux and fake-load case of host-load-gate is removed from `test-jsonl-hooks-smoke` (owner: 「smoke 只是 fixture， 為啥不刪 浪費人力」). `scripts/check-host-load-gate-live.sh` checks the gate against the real hc: 15 launch cases at cap 0, then two real labeled children counted, an unlabeled env child not, and the count cleared after kill. The new gate passes 19/19; the deployed 351f2bc gate fails 5.
+- Live, with the real hc on this host (`TMUX_WORKER_MAX=1`; the only worker is the mod-started, labeled codex child): every round 2 launch case exits 2, and the pass cases exit 0. Two real unlabeled `env` children did not count (exit 0 at cap 2; the 351f2bc hook counted 3). Once one carried `tmux-agent=assign`, the count was 2 and the hook denied. Both test terminals were killed and removed.
+- A-03 (deploy): `retireScript` retires only an entry that runs the script (optional `bash`/`sh`/`zsh` with any path, optional `claude-only.sh`), and the post-deploy check uses the same test, so a `test ! -e …/compaction-cap-gate.sh` diagnostic stays. Checked with real jq on 15 entries taken from `deploy.sh` itself (8 retired, 6 kept, one mixed group); `test-deploy-check.sh` seeds the diagnostic, and a mutant with the round 2 `contains` match fails it (`FAIL assertion: test [] = [...]`).
+- A-06 (rules): `model-dispatch.md` keeps the runtime line only for result.json, `await` and `tell` work; remote starts go to `start-ssh` and multi-worker work to its own script, never `assign`. TAT 0.57.2 adds the same exception to the router's COLLECTOR step.
+- Rules from owner corrections (W49-40, -42, -43, -44): Sol is the L2 seat, not an implementer; a word with two referents is matched to what the same message pasted; a live-system change is verified on that system first; a "fixed" claim replays the reviewer's counterexamples on both versions, with a mutant for a matcher change.
+
+## L2 post-hoc fixes: deploy retires every spelling of a retired hook; consensus-gate stays on tmux; catch-up child model
+
+- Review: `.workflow/202611281120-herdr-first/opinions/sol-posthoc.md` (VERDICT: BLOCK on f2f332f..505f9b4). Owner: 「要跑啊」.
+- A-03 `deploy.sh`: `retireScript` drops every settings.json entry that names `compaction-cap-gate.sh`, in any event and path spelling, and the script is deleted only after the settings rewrite succeeds. `test-deploy-check.sh` seeds three spellings (explicit `bash`, absolute path, Stop event) and an unreadable settings.json, which keeps the script.
+- A-05: `consensus-gate` and its two archive copies keep `runtime: tmux/<profile>` in the assign brief, so the mod starts a tmux worker that `await` finds. Live check: a real `mcp__tmux-agent__assign` with that line returned a tmux collector receipt; without it the mod returned an hc receipt (t7m).
+- A-06 `model-dispatch.md`: with the mod, keep the runtime line for work that needs result.json; the worker-cap text names per-command judging, every core, and agent or `env` children. TAT 0.57.1 carries the matching skill text.
+- `session-handoff`: the Claude Code catch-up child runs on a cheap, fast model the main session picks (owner 2026-11-28: 「讓 main session agent 決定 用便宜、快速模型就好了吧」). Two live catch-ups took 16 minutes each, about 90% model time, 140k output tokens each.
+- Live hc checks of the new gate (no fake hc): with t7m live and cap 1, `hc run "codex"` and `echo --dry-run; hc run codex` exit 2; `printf '%s' 'hc run codex'`, `hc run --on mini codex`, `hc run echo codex`, `hc ls` exit 0. A real second core (`HC_SESSION=gatecheck`, an `env` child) made cap 2 deny; the deployed old gate allowed it.
+
+## host-load-gate: per-command launch parsing; every hc core counted; only agent children count
+
+- Fixes review findings A-01, A-02, A-04 and A-07 (`opinions/sol-posthoc.md`, VERDICT: BLOCK on the pushed gate). Owner: 「要跑啊」, 「該做就做不是等我同意 別耍白痴了」.
+- A-01: a Bash line is split into commands (`;` `&&` `||` `|` `&` newlines, subshells) with Python's `shlex`, run by `/usr/bin/python3` (the interpreter `cursor-adapt.sh` already uses). Each command is judged by its command word, past `VAR=x`, `if`/`then`/`do`, `env`/`nohup`/`exec`, and into `sh -c` (also `-lc`) and `eval`. For `hc run`, hc's own options end at the program (`--name --cwd --on --label --parent --timeout` take a value; `--` ends them). `--on` exempts only as such an option, and one quoted string is read as a shell line. `--dry-run` exempts only the agent-tmux command that carries it. An agent with `--help`/`-h`/`--version` only prints, so it passes. Quoted text and printf/echo arguments no longer count. A line with an unbalanced quote (for example an apostrophe in a heredoc), or a host with no `/usr/bin/python3`, falls back to the old whole-text match.
+- A-02: the worker cap sums live hc child workers over every local core: `${XDG_STATE_HOME:-~/.local/state}/herdr-core/<name>/<name>.sock` (not the holder socket beside it) plus `HC_SOCKET`, counted once when it is one of those. Each socket is probed first. A globbed core is queried with `HC_SESSION` and `HC_SOCKET` set together, because hc refuses a pair that disagrees; the `HC_SOCKET` core keeps the caller's session.
+- A-04: an hc child counts only when its program is an agent CLI (`claude-code`, `codex` and `antigravity` are seen live; `claude`, `agy`, `grok`, `gemini` and `cursor-agent` are also listed), or `env` (an assign worker while it starts). npm or node dev servers no longer fill the cap.
+- A-07: the `test-jsonl-hooks-smoke` success line now says that recall keeps the count and does not escalate at 25, which matches its assertions.
+- Not counted (shortcut, in the hook): `hc run <template> "task"`, because the template file names the agent. A heredoc body is still read as commands, so it can over-block.
+- Tests: every A-01 case from the review is in `test-jsonl-hooks-smoke` at a full-cap fixture. The 漏攔 cases deny with exit 2, the 誤攔 cases pass, and the remote and real dry-run controls pass. A second real listening core socket holding 3 workers denies, the workers in both cores are summed, and a core named by both `HC_SOCKET` and the glob counts once. Three npm/node children pass; three agents deny. Run against the old hook (before the `bash -lc` and dedupe cases were added), the same smoke failed 19 checks.
+
+## using-decision-tree: deep-research is the research default; unknowns-discovery and wayfinder hand fact gaps to it
+
+- Owner 2026-11-28: 「這個好像要加入體系跟 /using-decision-tree + /unknowns-discovery + /wayfinder 相關」, then 「要做啊靠杯」.
+- `map.md`: the research row names `deep-research` (parallel subagents, no Workflow opt-in); `haiku-research-round` stays for a user who opted into a workflow. The feature flow sends a fact gap from `unknowns-discovery` to `deep-research` and back; the wayfinder flow runs it for a slice that needs outside facts.
+- `loops.md`: research bypass and the research station name `deep-research` first.
+- `chain.tsv`: `unknowns-discovery` names `deep-research` as a next station; new `deep-research` row returns to the station that asked.
+- `unknowns-discovery` Exit: `deep-research` first for a fact nobody in the session holds.
+- `skill-router-table.tsv`: 深入／深度／全面／多角度／多方 + 研究／調查／比較, or `deep research`, nudges `deep-research`.
+
+## deploy: context-mode registers agy before the runtime symlinks; deploy-check no longer runs the host's agy
+
+- `install-context-mode-dir.sh`: `agy mcp add` now runs before the `~/.codex` and `~/.gemini` symlink loop. On a host with agy but no `~/.gemini` yet, agy created the directory after the loop, so the first run left `~/.gemini/context-mode` unlinked and the check failed.
+- `test-deploy-check.sh`: an inert `agy` stub sits first on the fixture PATH, as the fake `grok` does. The host's real agy wrote `~/.gemini` into the fixture HOME mid-seed, which failed `seed context-mode`, the baseline `--check`, and the `[hooks]` agy plugin.json check on any host with agy installed (also at f2f332f).
+- Verified: `test-deploy-check.sh` exit 0 (`deploy-check OK`); it was exit 1 at f2f332f and 07ec294.
+
+## hooks: no compaction cap
+
+- Removed `compaction-cap-gate.sh`. At 20 compactions it blocked all work except the handoff. Owner 2026-11-28: 「現在還有限制上限嗎？ 如果有 記得拿掉了 這樣會影響到我們長任務觀測」「拿掉了啊 我們 handoff 優化了那麼多」.
+- `compaction-recall.sh` keeps the prompt replay and the `Compactions in this session: N` line. It no longer prints the ESCALATION line, and `AGENT_HOOKS_MAX_COMPACTIONS` is gone.
+- `deploy.sh` deletes the installed gate, retires its `PreToolUse` entry in `~/.claude/settings.json`, and fails if either is still there.
+- Tests: `test-jsonl-hooks-smoke` checks that 25 compactions keep the count and print no escalation or handoff order.
+
+## kernel 4.58.0: worker order is built-in mod path, else hc, else tmux; the worker cap counts hc and tmux
+
+- Owner 2026-11-28 「我想把 kernel 一些規範改成 herdr first 沒有才走 tmux 你幫我梳理一下 mod + skill」「1 2 3 都要做」「有內建的的路最優先 因為有 mod 的可能 mod 又很多種 所以先確認」.
+- Kernel (both runtime files and kernel-lean): the delegate routing line names the worker order: a built-in mod path first, else hc (herdr-core), else tmux. No new kernel line; 189 lines.
+- `host-load-gate.sh`: the cap of 3 workers per host now counts hc and tmux together (`TMUX_WORKER_MAX` still sets it). An hc worker is a live row of `hc ls --json` with a `parent` (assign passes `--parent`, and a hand `hc run` from an hc terminal sets it by default; top-level sessions have none), an address with no machine prefix (a row with `/` runs on another machine), and a program that is not a shell (zsh, bash, sh, fish, as in the mod's `HC_SHELLS`; `env` counts, because an assign worker shows `env` while it starts). This counts mod-started and hand-started workers from every session on the host. The gate also checks a Bash `hc run` (or an absolute hc path) of an agent CLI; `hc run --on <machine>` passes. With hc missing, its core down, or `hc ls` failing, the gate counts tmux only. It checks the core socket first with the mod's own probe, because an hc command can start a core that is not running (inferred from `hc --skill`: "On Windows, `hc server status` never starts a core"). The deny text adds the hc stop steps: `hc kill <t>`, then `hc rm <t>`.
+- `review-dispatch-gate.sh` runs `host-load-gate.sh` for mod assign. Settings hooks never fire for mod tools (TAT v0.46.16), so mod assign got no load check and no cap before; it gets both now, and a load warning goes to the mod as a note.
+- hc reviewers are not tracked by `review-dispatch-gate.sh`: an hc worker leaves no `.v3` record, and its screen holds the brief, which names both verdicts. The header and `model-dispatch` say so; the review ladder covers hc reviewers by rule only. A gate branch for hc waits for phase 3 (hc collector).
+- `model-dispatch` §4: pick the worker in this order: (1) first check which mod tools the runtime has loaded and use one, such as `mcp__tmux-agent__assign`, which picks hc or tmux itself (for hc follow the assign receipt, for tmux §COLLECTOR); (2) without one, start an hc terminal by hand; (3) else tmux through the proxy. The cap text names the hand `hc run` check. Work that needs result.json and the collector, a remote start, or a multi-worker script stays on tmux until phase 3; assign has no per-call backend choice, so such work goes through the proxy `assign --detach` route. Cap text, stop steps, follow-ups (`hc send`), and hook coverage updated. Seats and models are unchanged.
+- `harness-diagnosis`: the hc worker marker for splitting sessions. Skills `delegation-templates`, `using-decision-tree` (map, design, chain, loops) and `focus-my-energy`: worker wording names the same order; the result.json lines are for tmux workers only, and a brief for a hand-started hc worker carries the `hc send` report line (same words as assign, so the `harness-diagnosis` marker matches). Shape C (proxy) applies only when a hand hc start does not fit.
+- Tests: `test-jsonl-hooks-smoke` covers hc workers over the cap (assign, agent-tmux start, a hand `hc run`, and through the mod dispatch gate), hand-started, mod-started and env-starting children counted, shell children and top-level sessions not counted, `hc run --on` and `hc run "npm test"` not gated, hc absent, hc core down (hc is not called; a real listening socket and the real perl probe, not a stub), a failed hc listing, remote and finished hc rows ignored, and `TMUX_WORKER_MAX`. All host gate cases run on a PATH with no real hc. `test-review-dispatch-gate.sh` sets `HOST_LOAD_GATE=off`.
+- `loops.md`: `consensus-gate` as a recipe waits with `await`, so it needs a tmux worker; with assign on hc first this path is untested.
+- Not counted: an hc start from a non-hc terminal or with `--no-parent` (no parent). Counted although not an agent: a child server such as `hc run --bg npm run dev`.
+- Not verified: a live mod assign on hc that the gate denies; the commander syncs `skills-lock.json` after the commit.
+
+## antigravity-statusline: a window that has not started shows its full length again
+
+- Owner 2026-11-28 「然後 agy status line 我說要修正的你們都沒做 有些顯示錯誤」.
+- agy 1.5.18 sends `reset_time: 1970-01-01T00:00:00Z` for a quota window that has not started. The script copied it, so the line showed `3p: 0%` with no reset time (11-10 showed `3p: 0% (5h)`). Epoch 0 now maps to the full window (5h or 7d); a past or unparsable reset maps to none.
+- Header comment: quota goes to `model_scoped` windows, not `rate_limits`.
+- Orchestrator label: after `/model` changes the planner, agy keeps `model: "Orchestrator (Neon)"` in `settings.json` and stores the live planner in `.orchestrator.planner`. The line now shows `Orchestrator: <planner>` (and `▸ <executor>` when set) instead of the stale label. Owner's screen 2026-11-28: planner set to Claude Opus 5.5 (High), line showed `[Orchestrator (Neon)]`.
+- Each render saves agy's payload to `~/.gemini/antigravity-cli/statusline-last.json`, so a wrong field can be traced to agy or to this script.
+- Still open: the 2026-11-03 `Statusline error: command failed: signal: killed` on remote-44 (cause not confirmed), and the 2026-11-24 ask to follow model and CLI changes, which ended with no commit.
+
+## kernel 4.57.0: restate the goal first; unfetched clones; deferred trials name a reminder
+
+- Owner 2026-11-28 「所以比起加字…改既有句子，讓規則真的會被觸發」「當然 這也是優化 增強執行力、穩定度、強化現有能力」.
+- Kernel (both runtime files and kernel-lean): the plan line on state-changing turns first restates the user's goal (W48 prep: the agent built a measurement inventory when the owner wanted friction cases, M3). M4–M6 were question turns, which this line does not cover; W49-14 stays open for them. The absence-claim line adds an unfetched clone (W48 retro §4 counted 123 cards from a stale local clone while GitHub held 148). No new kernel line; 189 lines.
+- `maintenance` §3: a row that waits for a future case names what will remind the agent; with no reminder, run an authorized trial now if the case can be reproduced, else record the blocker and the next review (W48-11, W48-21, W48-23 were all "try at the next same-type task" and none ran).
+- Dropped: a gate that blocks a negative claim built on truncated output. Both seats: the claim gate's negative class reached at most 2/7 precision (W49-3).
+- Seats: sol and neon SIGN on the integrated diff; advisor agreed with the content.
+- Not verified: a live session after deploy restates the goal before acting.
+
+## model-dispatch: Argon out; Neon or Carbon for thinking and review; agy-flash for routine workers
+
+- Owner 2026-11-28 「之後別用 argon 了可以刪掉 改用 neon 官方已經說要下架ＡＲＧＯＮ了 後續只有 carbon & neon」「Carbon…跟 neon 不相上下」「要用 neon or carbon 思考類、review 類 平時 ｗｏｒｋｅｒ agy flash 就可以了」.
+- Best tier: fable, then `gemini-4-neon-medium`/`-high` or `gemini-4-carbon-medium`/`-high` (on par). A routine agy worker uses exec-tier Hydrogen (`agy-flash`). L1's agy review seat is Neon or Carbon, not Hydrogen. The low efforts are dropped: on the Artificial Analysis index Neon low scored 44 and Carbon low 54, against Neon medium 55.
+- Evidence: Argon leaves Antigravity 2026-11-30 (antigravity.google/docs/models); `agy models` on local-mbp14 lists neon and carbon at medium and high. Research notes are in the W48 run dir (`carbon-vs-neon.md`, gitignored).
+- `agy-argon` profiles removed on local-mbp14, remote-44 and macmini (backed up first). The skill-router dispatch keyword list names `carbon` instead of `argon`.
+- Seats: sol and neon SIGN (round 3 for the L1 line).
+- Not verified: whether Carbon draws on the same live Gemini quota as Neon.
+
+## session-handoff: 前情提要 sends a first summary, then the full catch-up; batched live checks; quick-say 0.8.11
+
+- Owner 2026-11-28 「然後 handoff 還是好久」, then on option b: 「b 先回 a 持續處理…理論上可以開始討論後續做啥 銜接啥」.
+- Timing behind it: in one measured run, the first reply with content came after 1207.8 s, of which 938.8 s was spent waiting for the child. Script steps took 0–4 s, and model time was 84% of 26 timed runs (`handoff-latency.md`, W48 run dir).
+- RESUME full catch-up: the main session reads only Current State Summary, Immediate Next Steps and Blockers/Open Questions, and sends a first summary labeled `handoff only, unverified` before it calls or waits on the child. In Claude Code the child runs with `run_in_background: true`, so the user can discuss next steps. Nothing is dispatched, written or claimed done before the full reply. The full reply says which next steps the evidence confirms or changes.
+- R5 runs the checkpoint check and the due-item checks of R6 in one batch, each with a short limit, and keeps each check's own result; a timeout is `unverified (timeout)`.
+- quick-say 0.8.11: key 5 asks for the same order.
+- Seats: sol and neon SIGN.
+- Not verified: a live 前情提要 run on each CLI, and whether agy and grok show the first summary before the child returns.
+
+## unknowns-discovery: assumption check in the lens pass
+
+- Owner 2026-11-28 「腦力激盪加一步 處理」. Source card: `ai-ideas-different-assumptions` (both W48 seats: try once).
+- §2.1 lists up to three readings of the problem, each with an approach, the assumption it needs and a test that could rule it out. When two approaches share an untested assumption that could change the recommendation, it changes a constraint or finds a test that tells them apart (sol's text).
+- Trial: the 11-20 us-options-terrain prompt 「怎麼規劃下一版 市場一直變」 was replayed with and without the step. With it, the self-check found two approaches judged by the same yardstick and redid one. Both runs ended with the same recommendation, so the evidence is weak (n = 1 each).
+
+## retro-agenda §4: cards come from origin/main; every adopt or trial verdict gets a destination
+
+- Owner 2026-11-28 「retro 跑了 可是！ 概念卡吸收、轉化忘了做了」.
+- W48 §4 read an unpulled local clone and missed 25 cards that were already on GitHub. A card judged "try once" got no backlog row.
+- Step 1 fetches and lists cards from `origin/main`; a failed fetch is `UNCONFIRMED` and never falls back to local files. Step 3: in the same round, each adopted or try-once card becomes one destination (exact diff, backlog row, or a trial run this round).
+- Seats: sol and argon SIGN; advisor agreed.
+
+## session-handoff: 前情提要 runs in one subagent on every CLI
+
+- Owner 2026-11-27: 「我目的很單純 main session thread 保持乾淨、思緒清晰、不忘事」「那就推進啊 讓大家都可以正常的 handoff-resume 啊」「不是只有你正常」.
+- RESUME First stage: the main session finds the handoff and run dir, starts one fresh native subagent (Claude Code `Agent`; Codex `collaboration.spawn_agent` with `fork_turns: "none"` and the main model; agy `invoke_subagent` `TypeName: "self"`; grok `spawn_subagent`), reads the `catchup.md` it writes (`references/catchup-template.md`), and checks it with `resume_pack.py --verify <child-log> <pack>/<sid8>`. New status line `delegated`; never `full`.
+- `resume_pack.py`: `--verify` (every page of `user.txt` and `footprints.txt` must sit whole in one string of the child log; any CLI, `.zst`, nested JSON, `\r` dropped); agy `transcript_full.jsonl` and grok `updates.jsonl` are packed; pages are 8 KiB with 2000-character pieces, because agy `run_command` cuts output over ~9.9 KB in the middle. The claim gate's two paging copies match.
+- Post-compaction pointer to the `catchup.md` the session read: Claude Code and Codex SessionStart(compact), grok PostCompact marker + PreToolUse, agy PreInvocation after a `CHECKPOINT` row (`.agents/hooks/catchup-recall.sh`). The asks-open snapshot in `compaction-recall.sh` is cut to fit the 10,000-character hook limit.
+- quick-say 0.8.10: key 5 asks for the delegated flow.
+- Evidence: child logs verified 5/5 (Claude Code, grok; 16 KiB pages) and 9/9 (Codex, agy; 8 KiB pages), every main log 0/n (`.workflow/202611271109-resume-context-cost/e2e/`).
+- Not verified: a real compaction on Codex 0.172.0, grok and agy firing the pointer; whether a main session working from `catchup.md` makes fewer wrong turns.
+
+## seat review folds for the Gemini import; session-handoff R6 lists due items
+
+- W48 final seat round (sol, `opinions/sol-final.md`), folded without another round because each change only tightens:
+  - `prep-for-meetings`, `match-my-writing-style`: before showing or handing off a result, omit private source details unless everyone who can see it is authorized; the voice card keeps traits and neutral sample labels, never private source text. Meeting gaps say "not found", "not checked" or "connector unavailable".
+  - `focus-my-energy`: recommends agent-run work for delegation; starts workers only for tasks already authorized. At most three tasks; unknown free time gives estimates.
+  - `unknowns-discovery` §2.1: a provisional recommendation; adopt a default only after any required decision or review under model-dispatch and the consensus ladder. A perspectives-only ask stops at the analysis. Open points are proposed as `wayfinder` tickets; tracker tickets need the owner's authorization.
+  - Reply-draft flow: plain replies run `stop-slop` once inside `match-my-writing-style`; structured replies go to `writing-artifacts`.
+- `session-handoff` RESUME R6 (W48 inbox A3-17, sol's exact text): list each still-open item due today or earlier in the handoff's Immediate Next Steps and Blockers, with its read-only live check and result, or an unverified label and the reason. Owner delegated: 「你們大家趕緊的快共識、部署、收尾了」.
+- Not verified: a live resume or a live run of the new skills under this text.
+
+## kernel 4.56.0: weekly retro routes to retro-agenda
+
+- W48 retro case B7: the kernel had no retro route, so a session asked to "run retro" or asked about the last retro did not read the agenda first. Both W48 seats signed the route (`inbox-layers-integrated.md` §C, L1′).
+- Kernel routing (both runtime files and kernel-lean): the loop row adds "weekly retro → `retro-agenda`". No new row; `gate-ref-count` is unchanged.
+- Not verified: a new session told 「跑 retro」 reads the agenda first, and a question about the last retro does not start a new round.
+
+## using-decision-tree: entries from hooks and mods, page updates, reply drafts, gemini-web
+
+- Owner 2026-11-26 「9 我預期是 /using-decision-tree 你們要加強討論、擴充」. Two W48 seats (sol, agy-argon) signed every row.
+- Trunk: a new "Entries from hooks and mods" part names the router nudge, the chain nudge and quick-say keys 6 and 7 as entries; they point at a branch and approve nothing.
+- Index: design covers new or updated visual work; writing covers a draft reply.
+- Loops: two entries — continue an approved plan through implement, review and verify (read the earlier run record first), and handle PR review comments.
+- Design Q1: an update to an existing page counts as visual work; an update that only changes controls (for example playback speed) builds directly.
+- Map: a `gemini-web` row, and the `stop-slop` row points to `simplified-english`. Chain: a `gemini-web` row. (The reply-draft flow row and the `unknowns-discovery` Exit line moved into the Gemini import commit.)
+- Record: `evals/retro-metrics/2026-W48/t123-integrated.md` §2 and §5 (local only).
+- Not verified: a live session routed through the new rows.
+
+## quick-say 0.8.9: key 3 becomes a second-model review (審查)
+
+- Owner 2026-11-26 「6. quick-say 第一個組合要佔哪一顆鍵 你們討論啊」. In the W48 retro the seats first proposed key 4 (sol) and `-` (argon); both then signed the commander's default, key 3.
+- Key 3 「整理」 is replaced by 「審查」: fix the reviewed input (commit sha, or file list with sha256), find the author's model, and pick an independent reviewer on a different model by the model-dispatch review ladder. With no such seat, report the gap and stop before dispatch. Use the delegation-templates REVIEW/VERIFY template, check the screen or first product once, send a BLOCK back to the same reviewer, and report the review file and the VERDICT line. The combo approves no push, deploy or remote write.
+- Why key 3: it was the least-filled combo among keys no other feature depends on (2 fills on local-mbp14 and 4 on remote-44 since 2026-10-31). Key 9 holds the text auto mode sends, key 4 is the owner's W47 ruling, and `-` fails the engine's hotkey check. As before, the workers band can take key 3 when three or more workers run (README Limits). The old 整理 text is removed; a typed `/simplify` still works.
+- Record: `evals/retro-metrics/2026-W48/t123-integrated.md`, `opinions/sol-t123-sign.md` (local only).
+- Not verified: the key in the real TUI.
+
+## match-my-writing-style, prep-for-meetings, focus-my-energy 0.1.0; unknowns-discovery lens and panel pass: Gemini built-ins imported
+
+- Owner 2026-11-26 「我叫你看官方內建的那些...」, then 「我覺得這兩個是 和 /unknowns-discovery + /wayfinder 整合 看是不是 /using-decision-tree 加強？」 and 「直接整合啊」. The Gemini skill gallery (`探索`) holds five skills; all five are now in the system. The text is our own; Google's text stays in the local retro record.
+- Three new skills: `match-my-writing-style` (a reviewed voice card, then drafts in that voice; stops at the draft), `prep-for-meetings` (a one-meeting brief with sources; stops at the brief), `focus-my-energy` (the next task by energy and free time; agent-run work goes to workers). Mail, Drive, chat and calendar are read as the task needs, read-only, with no write-back (owner 「看需求可讀啊」). Voice card and energy notes stay in `~/.agents/` on the host, outside every repo.
+- `unknowns-discovery` §2.1: five lenses (contrarian, what it misses, evidence, smallest version, the person who meets it) and a five-role panel (doer, skeptic, forward thinker, user advocate, cost) on an open decision, inline. It is one model, not a different-model verdict; `adhd` stays the parallel-branch option. Its open points become the first `wayfinder` tickets; Exit names `wayfinder`.
+- Decision tree: the reply-draft flow row starts with `match-my-writing-style`; new map rows and a "Plan the owner's day" section; three chain rows.
+- This replaces the W48 seats' verdicts (narrow reply-draft voice, skip energy and meeting prep) by the owner's instruction. Not reviewed by the seats or a second model. Not verified: a live run of any of the three skills.
+
+## hooks: agent-device gate takes --udid/--serial; router table catches visual and writing asks
+
+- `agent-device-target-gate.sh` (00b59ef, 66d8e51, c3a1e55): `--udid` and `--serial` count as targets beside `--device` (agent-device 0.21.8 `open` help lists all three), so a physical-device open with `--udid` is no longer blocked. Every line of a multi-line command is checked. A line continues only when it ends in an odd number of backslashes, and a target flag counts only at segment start or after whitespace. Second-model review (Claude Sonnet 5.5): round 1 BLOCK, rounds 2 and 3 PASS. A W48 seat (sol) did not sign two residual forms that still pass (a flag inside quoted text, or used as another flag's value); the comment says so, and the risk is for the owner.
+- `skill-router-table.tsv`, `skill-router-nudge.sh`, `scripts/skill-router-coverage.py` (469ede1): the visual row also takes update and draft verbs, HTML updates, diagrams, mockups, reports and reply drafts. New rows send writing cleanup and "resume the earlier workflow" asks to `using-decision-tree`. `gemini-web` gets a name row. The delegation row fires only when the prompt starts with a seat name or uses an explicit dispatch verb, so worker completion reports stay silent. The nudge and the coverage script skip `<hc from=...>` worker relays. Replay through the real hook: 42 of 45 (the three misses are retro asks, left to the kernel route). Not caught: asks whose key words span two lines, because grep matches per line (W49 candidate).
+- Record: `evals/retro-metrics/2026-W48/t123-integrated.md`, `opinions/review-hooks-r3.md` (local only).
+
+## rules: retro-agenda drops four measurement steps
+
+- Owner 2026-11-26 「我希望不要是過去個腳本跑跑更新艦隊 這種沒效率的量測」 (after 11-19 「過往萃取一些統計 已經沒啥意義了」). Deletion only, four places:
+  - §2: the inbox lists no longer record age.
+  - §2: the per-machine context-mode hook run is removed. The same check runs at deploy (`scripts/check-deploy-drift.sh`, called from `scripts/deploy.sh:910`), so a broken hook now shows up at deploy, not at retro.
+  - §6: the tree audit no longer counts nudge-log hits per row.
+  - §8: the per-report upkeep of the status page's related-reports table is removed. The status page update itself stays (owner 11-19 「記得 retro html 最後也要更新」).
+- Kept after review: the closing inbox sweep and its count, and the "still over 20 at close" backlog clause. These are W47 F1/F2 fixes; the closing sweep found new items in W47. The missed-trigger scan also stays, because the owner named it a weekly step in 7303f25. Missed quotes are reported as cases, without a recall ratio.
+- Consensus under maintenance §1: the second-model reviewer (Claude Sonnet 5.5) blocked round 1 on the inbox items and passed rounds 2 and 3; the advisor withdrew the missed-trigger deletion and agreed to the rest. Record: `evals/retro-metrics/2026-W48/opinions/review-agenda-r1.md`, `l2-review.md` (local only).
+
+## quick-say 0.8.8: 前情提要 reads global rules, shared memory by topic, and lists cautions
+
+- Owner 2026-11-26 「5: 前情提要 會要求把 global + project 規範看過嗎？」「還有過往記憶、注意事項也是」.
+- Combo 5 item 3 and session-handoff R1/R2: also read each `~/.agents/rules/` file the handoff cites and the routed rule files for the next step (the kernel is already loaded), and the project's own memory first: its locations differ (`MEMORY.md`, `USER-MEMORY*.md`, `.claude/memory/`, `.specify/memory/`, `memory/`, `notes/`), so find and list them, then read the task's entries. Shared memory is only a lead after that, queried by the task's tools and topic, not the project name (a project-name query returned 246 KB). Owner: 「專案有時候會有他自己的 不一定只有 global」「這裡更偏向專案內的」.
+- New item 4: list the handoff's cautions (Mistakes and Corrections, Important Context, Standing Authorizations, Blockers) and their effect on this task. `LETTER-TO-FUTURE-SESSIONS.md` is not added: it covers the rules system, not a task.
+- Not verified: a live resume under the new text.
+
+## quick-say 0.8.7: outcome lists match maintenance §2
+
+- Owner 2026-11-26 「補啊 不然怎麼收尾」.
+- maintenance §3, quick-say combo 0 (收工) and the session-handoff template now say "gate, rule or skill fix, or backlog row", as §2 has since 2cd7c48.
+- Not verified: nothing beyond the text checks below.
+
+## kernel 4.55.0: the /learn draft folds into maintenance §2; no separate skill
+
+- Owner 2026-11-26 「可是我以為應該是整合到 kernel or 收工 or 相關 skill？」.
+- maintenance §2 gains the agy `/learn` method: read this session's user messages newest first, compare the failed attempt with the one that worked, name the one change, and state root cause and scope. Its outcome list now says "rule or skill fix".
+- Kernel routing (both runtime files and kernel-lean): a lesson to keep (學起來) routes to maintenance §2, so the mid-session entry exists without a skill. 收工 (quick-say 0) already routes class corrections there.
+- The untracked `skills/learn` draft moved to `.workflow/202611261500-shougong-learn/learn-draft/`. Not taken: sol's two-entry design (`learn` skill + 收工), which would have kept a second parallel entry.
+- Not verified: an agent acting on 學起來 under the new text.
+
+## deploy: context-mode and tmux-agent MCP in agy; grok drops dead skill links
+
+- Owner 2026-11-26 「codex-cu | context-mode 大家都要用的」「agy | grok 都要這樣才對吧？」.
+- agy: `install-context-mode-dir.sh` registers `context-mode` with `agy mcp add` (MCP only; the same wrapper and store as Cursor, `CONTEXT_MODE_PLATFORM=antigravity-cli`). It used to skip agy. `deploy.sh` removes the hand-made `codex-tmux-agent-adapter`, whose npx node and worktree paths were gone on one host. agy dispatches workers with hc (herdr) from `run_command`, so it gets no tmux-agent MCP (owner: 「走 herdr 就好」).
+- grok already loads `context-mode` (Claude plugin) and `codex-cu` (`~/.claude.json`) through its Claude compat, and reads `~/.agents/skills` itself. `install-grok-runtime.sh` now also removes dangling `~/.grok/skills` links into `~/.agents/skills` (6 on one host).
+- codex-cu: `install-codex-cu.sh` also registers in Gemini CLI (`~/.gemini/settings.json`); one host had it by hand, the other not.
+- Not verified: an agy session calling a `ctx_*` tool.
+
+## kernel 4.54.0: one supervision rule across kernel, rules, quick-say and tmux-agent-tools
+
+- Owner 2026-11-26 「感覺要 整個體系不該有 矛盾 / 不然閉環跑不順」.
+- Kernel (both runtime files and kernel-lean): the old "arm a stall monitor ... watching completion only" line said the opposite of quick-say combo 8. It now reads: before ending a turn with a worker running, check its screen or first product, then arm a monitor that wakes on new products, errors, idleness and stalls; never `sleep N`.
+- operator-defaults §Long loop: check a worker at dispatch; compare each product with the plan and stop or re-dispatch; check the next action after changing its instructions.
+- quick-say README rows 5, 8 and 0 now match the phrases (previous session only; 盯場; Working Methods with records).
+- Sibling tmux-agent-tools 0.56.1: its router skill and receipts said "end the turn; do not status/capture". They now say `peek` once, arm a watch on the product files, then end the turn. The collector wakes only on a result, a launch failure, a gone pane, a hook-trust dialog or a quota/login blocker, never on a quiet pane, so the product watch covers idleness. A `peek` loop is still a second supervisor.
+- Not verified: no live commander session has run under the new text.
+
+## quick-say 0.8.6: 指揮＋loop supervises running workers
+
+- Owner 2026-11-26 「他是指揮、主控、 main thread \ session 但是他 都在掛機 、發呆 傻等 發生事情都不知道」「8: 指揮＋loop 要調整吧」.
+- Case: a commander session dispatched a background worker, ended its turn with "it will notify when done", and missed a broken measurement for 6 minutes until the owner asked 「啊就發呆嗎？ 你不用盯場嗎」. Three scope cuts sent to the running worker were never checked; it ran a round it had been told to drop.
+- Combo 8 drops 「等待就等待不要一堆廢話 安靜等待」 and adds 盯場 rules: check the worker's screen or first product in the turn it is dispatched; arm a watch that wakes on new or changed products, log errors, an idle or input-waiting worker, and a stall, not only completion; compare each product with the plan on waking and stop or re-dispatch at once; after changing a worker's instructions, check its next action; quiet is not unwatched.
+
+## session-handoff: a resume reads the previous session, not every session
+
+- Owner 2026-11-26 「我覺得 handoff 先讀上一個 session 就好 讀太多個 window 一下就爆了」.
+- Owner 「橫跨多個 使用這要特別說 預設不該是多個」.
+- RESUME reads one session by default: the previous session (the writer of the chosen handoff), in full. More than one session only when the user asks (names them or asks for the whole history). An older session's timeline comes from its footprint and the handoffs; a node only its log holds stays unverified and is named in the reply. R1 no longer gathers sessions outside the chain. quick-say combo 5 says the same.
+
+## session-handoff: stricter Working Methods after re-review
+
+- Owner 2026-11-26 「審一下吧」. Re-review of f13d6f4: agy flash PASS; sol BLOCK (R01–R04), each with a CLI counterexample.
+- Validator: each row holds exactly one record (path:line[-line] or sha, backticks allowed); line 0, reversed ranges, URLs, prose, briefs and plans are refused. The conditions field is required (`unknown` allowed), and carried rows compare whole, conditions included. A retirement needs a different newer record. One `none` row at most. The predecessor link is read only from `## Handoff Chain` (fenced examples ignored) and must be a link or `None (fresh start)`. A record file not found here is a WARN in the report.
+- Round 2 (sol BLOCK R01a/R03a/R04a): a predecessor row in the older four-field form is still carried (add its conditions or `unknown`); `Continues from` must appear once, as a link or exactly `None (fresh start)`; records compare by normalized path and line range, so `./run/x.md:2` and `run/x.md:2-2` are one record; one WARN per missing file.
+- Round 2 (sol BLOCK R01a/R03a/R04a): a predecessor row in the older four-field form is still carried (add its conditions or `unknown`); `Continues from` must appear once, as a link or exactly `None (fresh start)`; records compare by normalized path and line range, so `./run/x.md:2` and `run/x.md:2-2` are one record; one WARN per missing file.
+- Round 3 (sol BLOCK R03a/R04a): one `## Handoff Chain` section and one `Continues from` field, empty values counted; records compare by the file they resolve to under the project root, so an absolute and a relative path to one line are one record; a carried method may hold several conditions on one record; one WARN per missing file.
+- Round 4 (sol BLOCK R04a): records resolve symlinks before comparing, so an alias of the same line cannot retire a method; a missing file warns once however it is spelled.
+- Round 5 (sol BLOCK R04a/R04b): a record keeps its written path until symlinks resolve, so `run/hop/../state.md` compares as the file it reaches; missing-file warnings merge by resolved path.
+- Scaffold: `--continues-from` matches the file name exactly. Template: a `## Handoff Chain` section like the scaffold's.
+- RESUME: a full catch-up opens every artifact the chain lists and stops after its reply; Step 3b reads R1's whole session list and the files cited run dirs cite; a resume opens the record behind any node the next step depends on.
+
+## session-handoff Working Methods, full-read resume, 前情提要 and 收工 rewrite
+
+- Owner 2026-11-26 「前情提要 跟 收工 完全跟大便一樣」「他完全活在自己世界為啥」「必須打開原本的 run dir， artifact、舊 session 也還是要讀吧 不然怎知道 timeline 怎麼演變的」「然後寫的規範、筆記、ＭＥＭＯＲＹ都不看啊」「這些也要 前情提要叫他看過吧」.
+- Case: a resume session dropped a working CDP method because the 11-25 handoff listed it under Assumptions Made with no record, and switched to an untested proxy path.
+- Handoff template, scaffold and validator: new `## Working Methods` section, one row per method with `worked`/`failed`, date, run record (file `path:line` or sha) and the conditions it held under. Rows of the continued handoff carry forward whole or are retired as `retired: <what> · <old record> · <newer record>`. Key Patterns Discovered is removed; project conventions move to Important Context. The validator blocks a missing or empty section, a row without a record (a time or a brief is not one), a `path:line` past the end of a local file, and a dropped or rewritten row. The scaffold links a previous handoff only with `--continues-from`, and stops when that name does not exist.
+- RESUME: read the handoff whole. R1 lists every source, including sessions on the task outside the handoff chain. R2 reads the continued handoff, Start here and must-read artifacts, cited run-dir files, the project's instructions, notes, tools and memory, and shared memory. Step 3b runs on every resume before dispatch, project writes or completion claims; a full catch-up request (前情提要) does it before the one reply. The 10-call cap, the three-artifact limit and the chain-only session limit are removed. At the context limit, reply `partial` with the first unread source and continue from it; decide nothing that depends on an unread source. Step 4: a recorded method, its result and conditions come first; it changes only on the user's words or a record that it failed or does not fit.
+- Mistakes and Corrections: a class correction names the user's words, the record, the next session's first check and its maintenance §2 place.
+- quick-say 0.8.5: combo 5 (前情提要) and combo 0 (收工) state the same rules in plain words. The version bump makes deploy update installed copies.
+- Kernel 4.53.0: the Live Truth trigger fires before choosing, replacing or calling a method blocked, and the live check stays within scope.
+- `claim-evidence-gate.sh`: the owner-ask message first points to the task's handoff or run records when they exist; a `full` line's pack may name `<pack>/<sid8>` (the form the validator checks) or `<pack>`.
+- Review: sol and agy flash both returned BLOCK on the first patch (validator false PASS, stage split against 前情提要, context-limit ask, stale three-item Start here). This version addresses those findings; neither reviewer has re-checked it yet. Not taken: a missing record file stays a WARN, a commit sha is not resolved, and a retired row may drop after one hop.
+
+## gemini-web 0.1.0: rename from gemini-deep-research
+
+- Owner 2026-11-22 「叫 gemini web 好點」.
+- `skills/gemini-deep-research/` moves to `skills/gemini-web/`. The name, the title and the first sentence of the description now say Gemini web; the steps do not change. The old name was never deployed.
+- `skills-lock.json` renames the entry. `scripts/check-dead-refs.sh` adds `gemini-deep-research` to the retired names.
+
+## gemini-deep-research 0.1.0: new skill
+
+- Owner 2026-11-22 「上述的操作能寫成 skill 放 repo 嗎」, then chose agent-scripts and 「用英文寫」.
+- New `skills/gemini-deep-research/SKILL.md`: send a text to Gemini Deep Research in the user's Chrome through `codex-cu`, set the model and thinking level, check both plus the tool in one AX read, paste, send, reload when the page stops at the plan, and start the research. Every step comes from one live run on 2026-11-22 (zh-TW UI); reading the finished report back is not tested.
+- `skills-lock.json` adds `gemini-deep-research` (deploy removes skills missing from the lock). No row in `skill-router-table.tsv`, `map.md` or `chain.tsv` yet: those need their own approval.
+
 ## retro-agenda, WEB-AGENTS, two workflow recipes, router coverage, claim-gate replay: W47 close-out round 19
 
 - Owner 2026-11-20 「反正我是期望 艦隊與 Retro 能盡可能 當初處理完 除非真的要觀測夠多樣本」「我不是說你們共識就算嗎」「反正就都弄完以及套用」.
@@ -95,6 +699,12 @@
 - New combo `3 整理`: after a first working pass, it runs `/simplify` with the code-ownership sentence from Anthropic's Fable 5.2 prompting guide, tidies the code and the unpushed commits, keeps behaviour, and lists every change. The sentence is in a combo, not the kernel: the guide measured 70-80 percent more output tokens and unrequested changes with it, so it applies only to the task where the owner presses the key.
 - Key 3 can be taken by the workers band with three or more workers (same limit as key 4).
 - Tests read the band version from `MOD_VERSION` (now exported). Four tests had failed since the version passed the hard-coded `v0.6.2`.
+
+## byo-provider 0.8.2
+
+- A gateway step works again on Claude Code 2.1.329. That version refuses a `$.process.run` whose argv or stdin names a Claude Code settings file; the request body went to curl on stdin and its system prompt names those files, so every gateway step ended in 0.4 s with `a Claude Code settings file is not for plugins outside policy to write`. The body now goes to `~/.local/state/byo-provider/requests/byo-request-*.json` and curl reads it with `--data-binary @<file>`.
+- The request file holds the conversation. A step fails with `request folder is not private` unless that folder is the user's own, not a symlink, with mode 700; byo tries to remove the file after curl exits and logs a failed removal as `gate-request-file-kept`; a session start that can sweep removes files older than an hour and logs `gate-request-sweep-fail` when it cannot. byo never changes the mode of an existing folder.
+- Checked live with `GATE_TEST_MAIN=default claude --plugin-dir mods/byo-provider -p`: status 200 after the change, the refusal before it.
 
 ## byo-provider 0.8.1
 

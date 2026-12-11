@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bot-watch</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --dim: #6e6e73; --bg: #fff; --line: #e5e5ea; --ok: #1a7f37; --warn: #b35900; --accent: #8a2be2; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f2f2f7; --dim: #98989d; --bg: #1c1c1e; --line: #38383a; --ok: #3fb950; --warn: #f0883e; --accent: #c084fc; } }
+  body { margin: 0; padding: 16px; font: 14px/1.45 -apple-system, "PingFang TC", sans-serif; color: var(--fg); background: var(--bg); }
+  h1 { font-size: 18px; margin: 0 0 4px; color: var(--accent); }
+  h2 { font-size: 14px; margin: 20px 0 6px; color: var(--dim); font-weight: 600; }
+  #health { color: var(--dim); }
+  .ok { color: var(--ok); } .warn { color: var(--warn); }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 500; }
+  .mono { font: 12px ui-monospace, Menlo, monospace; color: var(--dim); }
+  .text { white-space: pre-wrap; word-break: break-word; max-width: 70ch; }
+</style>
+</head>
+<body>
+<h1>bot-watch</h1>
+<div id="health">連線中…</div>
+<h2>正在聽</h2>
+<table><thead><tr><th>bot</th><th>狀態</th><th>誰在聽</th></tr></thead><tbody id="watches"></tbody></table>
+<h2>最近事件（新的在上）</h2>
+<table><thead><tr><th>#</th><th>時間</th><th>種類</th><th>bot</th><th>內容</th></tr></thead><tbody id="events"></tbody></table>
+<script src="status.js"></script>
+</body>
+</html>

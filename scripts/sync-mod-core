@@ -1,0 +1,41 @@
+#!/usr/bin/env zsh
+# Two packages, one core (the tmux-agent-tools workers layout):
+#   - skills/using-bot-agents/ = skill + bot-watch bridge (Chrome extension + LaunchAgent) + bawctl. Installed by `npx skills`
+#     (global or project), a marketplace checkout or a copy: every host (Codex,
+#     Cursor, agy, a plain shell) reaches it, and people install it differently.
+#   - mods/bot-agent-watch/ = the Claude Code mod, its own plugin with its own
+#     version line. A plugin cache holds only that dir, so the mod cannot import
+#     from skills/, and it must not depend on how (or whether) the skill is installed.
+# So the core lives in the skill and the mod carries a byte-identical copy.
+# `--check` fails when the copy drifts. Edit the source, then run this.
+#
+# Usage: scripts/sync-mod-core [--check]   (--check: exit 1 on drift, write nothing)
+
+set -euo pipefail
+cd "$(dirname "${(%):-%x}")/.."
+
+SRC=skills/using-bot-agents
+DST=mods/bot-agent-watch
+# source path under SRC -> copy path under DST
+typeset -A FILES=(scripts/lib/core.ts hooks/lib/core.ts bridge/bin/bawctl.mjs bin/bawctl.mjs)
+
+if [[ "${1:-}" == --check ]]; then
+  drift=0
+  for f t in ${(kv)FILES}; do
+    [[ -L "$DST/$t" ]] && { echo "$DST/$t is a symlink, not a copy" >&2; drift=1; }
+    cmp -s "$SRC/$f" "$DST/$t" || { echo "$DST/$t differs from $SRC/$f" >&2; drift=1; }
+  done
+  # every file under each destination dir must be one of the copies
+  for d in ${(u)${(v)FILES%/*}}; do
+    expected=(); for t in ${(v)FILES}; do [[ $t == $d/* ]] && expected+=(${t:t}); done
+    present=("$DST/$d"/*(ND:t))   # D: a hidden extra file counts too
+    present=(${present:#.DS_Store})   # macOS litter, not a core file
+    (( ${#present} )) || continue
+    extra=(${present:|expected})
+    (( ${#extra} )) && { echo "$DST/$d has files outside the core set: ${extra[*]}" >&2; drift=1; }
+  done
+  exit $drift
+fi
+
+for f t in ${(kv)FILES}; do mkdir -p "$DST/${t:h}"; cp "$SRC/$f" "$DST/$t"; done
+echo "synced ${#FILES} core files into $DST"
