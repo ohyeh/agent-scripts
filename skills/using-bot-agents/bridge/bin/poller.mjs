@@ -356,10 +356,13 @@ export function startPoller({ dir, call, linked, audit }) {
         return await fn()
       } finally { held -= 1 }
     },
-  /** Record the send and reply anchor together. */
-    sent(target, ev) {
+    sentEvent(attempt) {
       if (st.pending) flushPending()
-      const done = logged().find(e => e.kind === 'sent' && e.attempt === ev.attempt)
+      return logged().find(e => e.kind === 'sent' && e.attempt === attempt)
+    },
+    /** Record the send and reply anchor together. */
+    sent(target, ev) {
+      const done = this.sentEvent(ev.attempt)
       if (done) return done.seq
       const { sample, ...sentEv } = ev
       const now = Date.now()

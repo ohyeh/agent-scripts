@@ -193,7 +193,7 @@ function keepReceipt(rid, receipt) {
   saveJson(RECEIPTS, next)
   receipts = next
 }
-function finishSend(rid, { target, sid, text, attempt, digest, at }, out, sample) {
+function finishSend(rid, { target, sid, attempt, digest, at }, out, text, sample) {
   out.seq = poller.sent(target, { sid, requestId: rid, state: out.state, text, attempt, sample })
   keepReceipt(rid, { ...out, digest, at })
   return out
@@ -223,7 +223,7 @@ ROUTES['POST /send'] = async function send(_t, _u, body) {
     return send(_t, _u, body)
   }
   if (!link) return { state: 'ext-disconnected', target } // nothing typed: no receipt (review: L1 r2 F1)
-  const receipt = { state: 'in-flight', target, digest, sid, text, attempt: randomUUID(), at: new Date().toISOString() }
+  const receipt = { state: 'in-flight', target, digest, sid, attempt: randomUUID(), at: new Date().toISOString() }
   let finish
   try {
     const finished = new Promise(resolve => { finish = resolve })
@@ -237,7 +237,7 @@ ROUTES['POST /send'] = async function send(_t, _u, body) {
       const sample = Array.isArray(r.sample) ? r.sample : undefined
       delete out.sample
       audit({ ev: 'send', target, sid, requestId: rid, len: text.length, ...out, ...(r.diag ? { diag: r.diag } : {}) })
-      if (r.state === 'sent' || r.state === 'unconfirmed') return finishSend(rid, receipt, out, sample)
+      if (r.state === 'sent' || r.state === 'unconfirmed') return finishSend(rid, receipt, out, text, sample)
       keepReceipt(rid, null)
       return out
     })
@@ -297,7 +297,15 @@ export function startBridge() {
   })
   poller = startPoller({ dir: STATE_DIR, call, linked: () => !!link, audit })
   for (const [rid, r] of Object.entries(receipts)) {
-    if (r.state === 'in-flight') finishSend(rid, r, { state: 'unconfirmed', target: r.target, why: 'bridge stopped during the send' })
+    if (r.state !== 'in-flight') continue
+    const event = poller.sentEvent(r.attempt)
+    keepReceipt(rid, {
+      state: event?.state ?? 'unconfirmed',
+      target: r.target,
+      digest: r.digest,
+      at: r.at,
+      ...(event ? { seq: event.seq } : { why: 'bridge stopped during the send' }),
+    })
   }
   server.listen(PORT, '127.0.0.1', () => audit({ ev: 'listen', port: PORT, pid: process.pid }))
   return server
