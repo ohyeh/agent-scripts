@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Run JS files through cua_repl in order, in one runtime, via codex-cu-proxy.
 
-Usage: [CU_HOST=<ssh host>] [CU_SID=<session>] [CU_TIMEOUT_MS=90000] codex-cu-remote <file.js>...
+Usage: [CU_HOST=<ssh host> | CU_LOCAL_SOCKET=<socket>] [CU_SID=<session>] [CU_TIMEOUT_MS=90000] codex-cu-remote <file.js>...
   CU_HOST set: drive that Mac over SSH (its own proxy and approval policy). Unset: this Mac.
+  CU_LOCAL_SOCKET set: connect to a local proxy over that socket using socat from PATH.
 Variables persist from one file to the next within a run; each run is a new runtime.
 Exit 1 when a step returns an error or the proxy closes early.
 """
-import json, os, shlex, signal, subprocess, sys
+import json, os, shlex, shutil, signal, subprocess, sys
 
 PROXY = "~/.local/bin/codex-cu-proxy"
 files = sys.argv[1:]
@@ -17,12 +18,20 @@ for path in files:  # read all before SSH, so a bad path fails without a session
     with open(path) as f:
         codes.append(f.read())
 host, sid = os.environ.get("CU_HOST"), os.environ.get("CU_SID")
+local_socket = os.environ.get("CU_LOCAL_SOCKET")
 timeout_ms = int(os.environ.get("CU_TIMEOUT_MS", "90000"))
 if host:
     # sshd starts the command as a group leader, and exec keeps it, so $$ is the remote
     # proxy's process group: report it first so a forced stop can kill it over SSH
     cmd = ["ssh", "-o", "BatchMode=yes", host, 'echo "codex-cu-remote pgid $$"; '
            + (f"export CU_SID={shlex.quote(sid)}; " if sid else "") + "exec " + PROXY]
+elif local_socket:
+    if sid:
+        sys.exit("FAIL codex-cu-remote: CU_SID is not supported with CU_LOCAL_SOCKET")
+    socat = shutil.which("socat")
+    if not socat:
+        sys.exit("FAIL codex-cu-remote: CU_LOCAL_SOCKET requires socat")
+    cmd = [socat, "-", f"UNIX-CONNECT:{local_socket}"]
 else:
     cmd = [os.path.expanduser(PROXY)]  # CU_SID passes through the inherited environment
 # own process group, so a forced stop reaches the proxy's MCP child too
