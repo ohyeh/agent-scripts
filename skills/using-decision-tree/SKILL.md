@@ -1,36 +1,43 @@
 ---
 name: using-decision-tree
-description: "Which skill or recipe owns this task, in what order. Invoke BEFORE doing by hand any task the kernel routing index does not name (.pdf read or fill, test plan, architecture improvement, docs writing, prose cleanup, 「有沒有 skill」, 「用哪個」); BEFORE any visual output (web page, landing page, dashboard, product UI, mobile screen, HTML report, diagram, chart, plan page, artifact, motion, redesign, 「做個頁面」, 「畫圖」, 「報告做成網頁」, module or API interface design); and BEFORE loop-shaped work (audit, second-model review, findings triage, PR review comments, feature brief to plan, spec to implement, research or price comparison over rounds, 「跑一輪審查」, 「幫我 plan」, 「把 findings 處理掉」). Walks one decision table per branch, binds one owner per role."
+description: "Choose a method and verification for the task. Use for unclear acceptance, delegation briefs and writing. Works without other skills. Invoke BEFORE doing by hand any task the kernel routing index does not name (.pdf read or fill, test plan, architecture improvement, docs writing, prose cleanup, 「有沒有 skill」, 「用哪個」); BEFORE any visual output (web page, landing page, dashboard, product UI, mobile screen, HTML report, diagram, chart, plan page, artifact, motion, redesign, 「做個頁面」, 「畫圖」, 「報告做成網頁」, module or API interface design); and BEFORE loop-shaped work (audit, second-model review, findings triage, PR review comments, feature brief to plan, spec to implement, research or price comparison over rounds, 「跑一輪審查」, 「幫我 plan」, 「把 findings 處理掉」). Walks one decision table per branch, binds one owner per role."
 ---
 
 # using-decision-tree
 
-One tree picks the skills for a task. This file is the trunk: it names no
-member and asks no domain question. Domain questions and the only list of
-member names live in branch files under `references/`. A new domain is a new
-branch file plus one index row; this file does not change for it.
+Start with the task. This skill includes a working method for each branch.
+Other skills can deepen the work. No installation or lock file is required.
 
 ## Walk
 
-1. The kernel routing index names a skill other than `using-decision-tree`
-   for this trigger → open that skill and stop here. The kernel route wins.
-2. Read `references/index.md`. Pick the row whose `when` fits the task. No row
-   fits → follow `references/map.md` §Nothing fits.
-3. Read that branch file. Answer its questions top to bottom. Take member
-   names only from its member table; cite the row id you used.
-4. Bind each chosen member live:
-   - `jq -r '.skills|keys[]' ~/.agents/.skill-lock.json` is the installed
-     roster; cross-check it against this turn's skill listing. Installed but
-     not listed = not callable this turn.
-   - A member with `disable-model-invocation: true` (`head -8` of its
-     `SKILL.md`) is read inline.
-   - A member that is absent → say so in the plan, name the substitute or the
-     skipped role, and never substitute in silence.
-5. Read the chosen member's `SKILL.md`, then run the branch's contracts. Do
-   not come back to this trunk mid-task.
+1. Honor the active kernel, project rules and requested tools. For unclear
+   acceptance or a worker brief, use the sections below.
+2. Read `references/index.md`. Choose the outcome first. Apply a loop only
+   when the task needs repeated checks. Use the selected branch's built-in
+   method even when this is the only skill available.
+3. Use the member tables as optional extensions. Check only relevant names
+   against this turn's capabilities. A lock entry records provenance only.
+   Read a selected skill before use. Respect manual invocation restrictions.
+   Never install, register or dispatch anything just to complete a route.
+4. If a specialist is unavailable, use the built-in method and the same
+   acceptance checks. Report material limits. Never simulate a required tool,
+   approval, independent reviewer or receipt. Finish independent work and name
+   the blocked part. A named method or mandatory gate still binds.
 
-A worker on one assigned task enters this tree only when its brief names it;
-otherwise its brief already binds the members.
+## Discovery
+
+Separate explicit requirements, facts you can check and decisions only the
+user can make. Look for a working example and a counterexample. State a
+reversible default and proceed. Ask when the choice changes scope, risk or
+acceptance and evidence cannot settle it. Follow all approval gates.
+
+## Delegation
+
+Only delegate when authorized. Give the worker GOAL, scope and exclusions,
+authority, inputs, file ownership, model and effort limits, ACCEPTANCE and
+REPORT. Include a real check, a case that should fail, evidence location,
+stop condition and next owner. Resolve models from the live dispatch rules.
+Check the worker's first action and verify the result independently.
 
 ## Four stages
 
@@ -40,10 +47,13 @@ line of goal and one checkable result, never as four meetings.
 
 | Stage | The decider owns | Handoff output | Others may | Do not |
 |---|---|---|---|---|
-| 1 Diverge | the candidates | distinct directions (about 20 for large work) | record ideas and help them take shape | cut an idea early for feasibility, budget, or time |
-| 2 Decide | the direction | the key directions (about 3 for large work) and one plan: goal, reason, trade-offs, scope in and out, milestones, acceptance | list people, time, and current resources | let the stage-1 decider change the direction |
+| 1 Diverge | the candidates | distinct approaches that test different assumptions | record ideas and help them take shape | cut an idea early for feasibility, budget, or time |
+| 2 Decide | the direction | the strongest alternatives and one plan: goal, reason, trade-offs, scope in and out, milestones, acceptance | list people, time, and current resources | let the stage-1 decider change the direction |
 | 3 Build and verify | method, schedule, budget, and tests | the product and evidence that others can re-check; `judgment-rubrics` §2b sets who accepts it (an independent seat for irreversible or outward-facing effects) | give technical or structural advice when asked, without a schedule change | insert a new idea (put it on the candidate list instead) |
 | 4 Deliver | audience, form, and channel | the result, readable at the named destination; a receipt from the recipient when the brief or channel provides one | supply checked numbers, limits, and risks; the stage-4 decider keeps the final say | treat "sent" as received, or your own read-back as the recipient's receipt |
+
+Define an observable result and how to check it before building.
+If a method fails, keep the acceptance criteria and try another method in scope.
 
 Before each handoff, run the stage's blind-spot check. Each name is the MBTI
 function the stage uses least; it is a memory aid, not a claim about types or

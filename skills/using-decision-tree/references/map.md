@@ -1,22 +1,8 @@
 # Skill map (intent branch, MAP row)
 
-Route by intent. Every name below is an entry in `skills-lock.json`, the
-installed roster, so a name here always resolves on this machine.
-
-The kernel routing index in `~/.claude/CLAUDE.md` binds first. When the kernel
-names a trigger — delegation, done/stuck claims, unclear acceptance, retries,
-loop-shaped work, code changes, output shape — its route wins. A few of those
-skills still get a row below so that every lock name resolves in one place; the
-row is a lookup, not a second opinion.
-
-Two hops maximum: `using-decision-tree` → domain router → member. Visual
-work → `references/design.md`; loop-shaped work → `references/loops.md`
-(both through `references/index.md`). Never route back here from inside a
-branch. Read the live `SKILL.md` before acting; never act from memory of an
-old roster.
-
-**Mode column**: `Skill()` = model-invocable · `manual` = read its `SKILL.md`
-inline or use its slash command · `via-router` = enter through the router named.
+Use this catalog for optional specialists. Names can come from the project,
+a sibling, a third party or a plugin. Check availability in this turn.
+Use the built-in branch when the catalog or a dependency is unavailable.
 
 ## Flows: situation → handoff → artifact → loop
 
@@ -119,6 +105,14 @@ output feeds.
 
 ## Write for people to read
 
+Identify the reader, purpose and action they need to take. Lead with the
+answer, support it with evidence, and separate open decisions from facts.
+Define unfamiliar terms before use. Remove private context and repetition.
+Check factual claims against the source and read the result as the recipient.
+For plain text or Markdown, deliver directly. For a visual, pass the finished
+copy to the design branch once. Use its format decision for mixed requests.
+
+
 | I need to… | Skill | Mode |
 |---|---|---|
 | turn a fuzzy subject into a finished deliverable (entry point) | `writing-artifacts` | Skill() |
@@ -141,6 +135,10 @@ read-only, never written back, and stop at a brief or a list.
 `references/design.md` names every visual member and when each one runs;
 §Plugin and bundled skills below lists the Claude Code bundled entries
 (`dataviz`, `artifact-*`) for lookup.
+
+For the Grok Bot desktop app, `using-grok-bot-app` can verify the app and
+conversation UUID. Never infer identity from a display name or send without
+authorization.
 
 ## Session and fleet upkeep
 
@@ -206,17 +204,9 @@ Naming one and proceeding anyway needs a stated reason.
 
 ## Freshness self-check
 
-This map matches `skills-lock.json` at its last edit. When a name here does not
-resolve, or the listing shows a skill this map omits, confirm before trusting it:
-
-```bash
-diff <(rg -o '`[a-z][a-z0-9-]+`' ~/.agents/skills/using-decision-tree/references/map.md ~/.agents/skills/using-decision-tree/references/design.md | sed 's/.*://' | tr -d '`' | sort -u) \
-     <(jq -r '.skills|keys[]' ~/.agents/.skill-lock.json | sort)
-```
-
-Names in the left column only are the plugin/bundled section, mode words, rule
-names, or stale references; check the ones outside that section. Names in the right
-column only are installed skills this map has not placed yet.
+When auditing coverage, compare source and installed lock names and sources
+with the branch tables and the live listing. A mention does not prove that a
+skill can run. A missing lock is normal for a standalone installation.
 
 ## Nothing fits
 

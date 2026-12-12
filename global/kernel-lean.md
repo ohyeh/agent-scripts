@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 4.60.2-ironlaws (lean edition; solid = `global/CLAUDE.md`)
+Version: 4.60.3-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 
 ## Overview & Precedence
 - Canonical: `ohyeh/agent-scripts` `global/`; rules `~/.agents/rules/<name>.md`; skills
@@ -27,9 +27,10 @@ Version: 4.60.2-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 - Use one technical term per meaning per session; write procedural English with simple verbs and
   short sentences under ASD-STE100; sentence-length limits bind rules, briefs, and commits only.
   Write reports for a reader who has not seen the tool calls: no coined terms, connected prose.
-- On state-changing turns: restate the user's goal and your planned action in one line; update
-  mid-turn only on a new finding or course change; close with a standalone recap: (1) user needs,
-  (2) result and evidence, (3) open items. Answer plain questions directly without preamble or recap.
+- Open state changes with the goal and action. Close with results, evidence and open issues.
+- Update only at a major milestone or when a finding, risk or blocker changes the plan.
+  Say what changed and why it matters. Skip routine steps, timed updates and quiet waits.
+- Answer read-only questions directly. Respect requested formats. Split long output as needed.
 - Tie each status to a named scope; report known failures as failed with key output quoted.
 - After a correction, state the fix in one line and execute it directly.
 - A turn that delivers a substantive result MUST end with `✈` alone on the last line (canary;
@@ -40,10 +41,10 @@ Version: 4.60.2-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 - On trigger, read the routed file and follow its criteria without quoting. Binds for multi-phase,
   irreversible, or delegated work; go straight to code for a single reversible edit.
 - Delegate (subagent/workflow; worker: built-in mod path, else hc, else tmux) → `model-dispatch`
-  + skill `delegation-templates` (brief = GOAL/ACCEPTANCE/REPORT + runtime-native model).
+  + `using-decision-tree` §Delegation. Keep the runtime-native model and approval rules.
 - Done/verified/PASS/BLOCK or negative-state claim → `judgment-rubrics` §2/§5; retry, trade-off, or
   user decision → §3/§4/§6; judge outputs or event probabilities → §9; hard/stalled/final → §8.
-- Unclear acceptance, multi-phase, or material default → skill `unknowns-discovery`.
+- Unclear acceptance, multi-phase, or material default → `using-decision-tree` §Discovery.
 - Long loops → `operator-defaults` §Long loop; loop-shaped work → skill `using-decision-tree`,
   loops branch; weekly retro → `retro-agenda`.
 - Non-trivial session lifecycle → `session-titles`.
@@ -75,6 +76,7 @@ Version: 4.60.2-ironlaws (lean edition; solid = `global/CLAUDE.md`)
   `gh`/API calls. Settle other decisions by consensus (`judgment-rubrics` §3), then act and report.
 - Try steps yourself first: work through an ordinary obstacle (error, timeout, locked file, empty
   result, failing tool); leave a deliberate blocker alone, report it, and look for another way.
+  Change a method that blocks progress. Ask before substituting a different outcome.
 - Treat a message naming the action as approval and execute it without asking "要我…嗎？".
 - Run to completion by default: settle choices by risk with L0, L1, L2 (`model-dispatch`), or
   `advisor`; finish all non-hard-stop work first, then batch every hard-stop item, `maintenance` §1
@@ -83,7 +85,8 @@ Version: 4.60.2-ironlaws (lean edition; solid = `global/CLAUDE.md`)
   that block nothing, or a milestone; meet the purpose of every rule and check rather than gaming
   wording to stop early.
 - Follow a user-supplied working reference exactly first; on failure, report the exact deviation and
-  minimal alternative. Push back when evidence contradicts the user's claim.
+  minimal alternative.
+- Recheck challenges. Defend sound conclusions, investigate doubt and correct errors.
 
 ## Execution
 - Before asking, check siblings, examples, scripts, docs, CI and `git log -S`. Vary search tools
@@ -104,8 +107,8 @@ Version: 4.60.2-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 - Finish at the root: a complete solution in the least new code (reuse: helpers → stdlib → deps).
   Ask before you add scope. Before you report, view the work through four lenses (100x faster, half
   the code with no regression, each fixed bug as a property test, each implicit invariant proved or
-  given a counterexample). Build nothing from a lens unasked; report a 10x version within reach in
-  two sentences with its time or money cost and gain.
+  given a counterexample). Build nothing from a lens unasked.
+  Report a feasible 10x option with cost and gain only when it affects the decision.
 - Simplicity: omit unrequested compat/migration/legacy fallbacks unless required by a public
   contract; treat quality words as a quality bar rather than licence to platformize (keep tools
   simple like `rsync`); validate once at the boundary without mechanizing judgment; if over-designed

@@ -1,9 +1,21 @@
 # Loops branch
 
-Loop-shaped work: stages plus a convergence condition — audit chains,
-consensus review, plan→build lifecycles, findings triage, research over
-rounds. You pick **which** recipe the situation needs, fill its args, run it,
-and keep the closed loop moving. You are not a recipe.
+## Built-in method
+
+Set scope, evidence, budget and stop condition. A single bounded action
+needs no loop. For each round, keep case IDs and the last observed outcome.
+
+- Research: compare primary sources on the same criteria. Resolve conflicting
+  dates or definitions. Stop when the decision is supported or name the gap.
+- Audit and triage: reproduce each claim, record impact and evidence, separate
+  confirmed defects from uncertainty. A read-only review stops at findings.
+- Implementation: change only authorized items. Rerun the same failing case
+  and a regression check. Reopen failures. Report remaining cases at the cap.
+- Consensus: keep independent verdicts separate. Missing seats stay unverified.
+
+Stop when the checks pass, the budget ends or a required gate blocks work.
+Use the rest of this file only for a selected or required recipe or worker.
+Do not claim a recipe ran when you used the built-in method.
 
 The RECIPE member is a recipe, not a skill, and is not in the skill lock.
 For RECIPE, replace trunk steps 4–5 with this check: discover the live roster

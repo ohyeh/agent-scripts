@@ -1,33 +1,28 @@
 # Intent branch
 
-Use this branch when the kernel routing index names no skill other than this
-tree for the task and no single skill obviously owns it. Answer the questions in order. Each answer
-is a row id from the member table at the end; that table is the only place a
-member is chosen.
+## Built-in method
 
-## Bypass
+For an unclear goal, use Discovery in the trunk. Identify the smallest real
+observation that would distinguish the alternatives. For work across sessions,
+record the decisions, dependencies, evidence and next unresolved question.
 
-- One skill clearly owns the task → read that skill and go direct.
-- The deliverable is visual or interface-shaped → back to
-  `references/index.md`, design row.
-- Loop-shaped work: audit, consensus, triage, plan→build, research over
-  rounds → back to `references/index.md`, loops row.
+- **Bug or performance regression** — reproduce at the user entry point,
+  isolate the first wrong transition, fix the shared cause and repeat the
+  failing case plus an unaffected case.
+- **Feature, architecture or domain** — trace callers and data, name the
+  invariant and compare interfaces. Prototype only the uncertain part.
+  For test-first work, observe failure before the smallest passing change.
+- **PDF, data or document** — inspect structure, preserve the source, then
+  reopen the output. Compare values, layout and a difficult page or row.
+- **Browser or device** — confirm permission and target identity. Observe
+  state before and after the action. A successful command alone proves little.
+- **Verification or upkeep** — map each claim to an observable check.
+  Recheck drift against the live source. Record gaps and a reproducible handoff.
+- **Other tasks** — use the closest real example, act within authority and
+  inspect the requested effect. Never substitute an easier deliverable.
 
-## Questions
-
-**Q1 Shape — what kind of work is it?**
-- One bounded job in one domain: a PDF, a test plan, a browser task, docs →
-  MAP.
-- Fuzzy, cross-domain, or the start of a new project → Q2.
-
-**Q2 Flow — fuzzy or cross-domain work.**
-Read MAP, `references/loops.md` and `references/design.md` live before you ask anything. Look
-up what the environment can answer. Ask only for a decision that is the
-user's, and only when `unknowns-discovery` §STOP allows it. Then give exactly
-ONE flow: the named stations in order, one line on what you skipped and why,
-and one line on where the first command starts. Two flows tie → state the one
-tie-breaker question. Nothing fits → say so; never improvise a half-flow.
-The idea itself is unsettled and the user asks to be grilled → INTERVIEW.
+Use MAP for optional specialists. Use INTERVIEW only for an explicit request
+to stress-test an idea. Probe the decision with one concrete counterexample.
 
 ## Member table
 

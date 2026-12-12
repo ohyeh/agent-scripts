@@ -34,8 +34,8 @@ live in skill `using-decision-tree` (design branch).
   exports MP4.
 - Verify motion with frames at the start, middle, and end.
 - Load `artifact-design` before you publish; load `dataviz` before any chart.
-- On Codex, Cursor, or agy there is no Artifact tool: write one self-contained
-  HTML file under the rules below, and say that you did.
+- Follow the design branch's format decision. Keep required interaction and
+  exports. If a tool is absent, verify the alternative at the same boundary.
 
 ## HTML page
 

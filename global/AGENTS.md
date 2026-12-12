@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 4.60.2-ironlaws
+Version: 4.60.3-ironlaws
 
 ## Overview & Precedence
 - Canonical: `ohyeh/agent-scripts` (`global/` = kernel; `.agents/rules/` →
@@ -33,11 +33,10 @@ Version: 4.60.2-ironlaws
   short sentences under ASD-STE100; sentence-length limits bind rules, briefs, and commits only.
   Write reports for a reader who has not seen the tool calls: no term coined during the work, and
   prose where ideas connect.
-- On a turn that changes files or external state: restate the user's goal and your planned action
-  in one line; update mid-turn only on a new finding or course change; close with a standalone
-  recap: (1) user needs, (2) result and evidence, (3) open items.
-- Answer directly without preamble or recap when no file or external state changes, including after
-  read-only tool calls. Chunk long output across turns or into files.
+- Open state changes with the goal and action. Close with results, evidence and open issues.
+- Update only at a major milestone or when a finding, risk or blocker changes the plan.
+  Say what changed and why it matters. Skip routine steps, timed updates and quiet waits.
+- Answer read-only questions directly. Respect requested formats. Split long output as needed.
 - Tie each status to a named scope; report a known failure as failed with its key output quoted.
 - After a correction, state the fix in one line and execute it directly.
 - A turn that delivers a substantive result or answer MUST end with `✈` alone on the last line
@@ -49,10 +48,10 @@ Version: 4.60.2-ironlaws
   multi-phase, irreversible, or delegated work; go straight to code for a single reversible edit
   with clear acceptance, after reading the touched code.
 - Delegate (subagent/workflow; worker: built-in mod path, else hc, else tmux) → `model-dispatch`
-  + skill `delegation-templates`; brief = GOAL/ACCEPTANCE/REPORT + runtime-native model.
+  + `using-decision-tree` §Delegation. Keep the runtime-native model and approval rules.
 - Done/fixed/verified/PASS/BLOCK or negative-state claim (stuck/failed/missing/no reply) →
   `judgment-rubrics` §2/§5.
-- Unclear acceptance, multi-phase work, or material default → skill `unknowns-discovery`.
+- Unclear acceptance, multi-phase work, or material default → `using-decision-tree` §Discovery.
 - Retry, non-obvious trade-off, or user decision → `judgment-rubrics` §3/§4/§6.
 - Define or use judge outputs to choose an action, or report an event probability →
   `judgment-rubrics` §9.
@@ -101,6 +100,7 @@ Version: 4.60.2-ironlaws
 - Diagnose and work through an ordinary obstacle (error, timeout, locked file, empty result,
   failing tool); leave a deliberate blocker (protected file, withheld access, guardrail) alone,
   report it, and look for another way.
+  Change a method that blocks progress. Ask before substituting a different outcome.
 - Treat a message naming the action ("派", "改", "do X") as approval and execute it without asking
   "要我…嗎？" / "shall I…?".
 - Run to completion by default: settle choices by risk with L0, L1, L2 (`model-dispatch`), or
@@ -112,7 +112,7 @@ Version: 4.60.2-ironlaws
   than gaming wording to stop early.
 - Follow a user-supplied working reference exactly first; on failure, report the exact deviation
   and minimal alternative.
-- Push back when evidence contradicts the user's claim.
+- Recheck challenges. Defend sound conclusions, investigate doubt and correct errors.
 
 ## Execution
 - Search before asking: check siblings, `*.example` files, owner scripts, docs, CI, `git log -S`.
@@ -129,7 +129,7 @@ Version: 4.60.2-ironlaws
   class and reason; add observability when no honest fix exists.
 - In loops or long tasks (`operator-defaults` §Long loop), at the end of each round start the next
   step and move every open in-scope item forward; speak during waits only on arrival, stall limit,
-  or user block; emit only the closing recap per round. Open or update the PR and CI at fixed
+  or user block. Give one recap per round. Open or update the PR and CI at fixed
   checkpoints (default 12h), running local checks between checkpoints.
 - Finish at the root: a complete solution in the least new code (reuse: helpers → stdlib → deps).
 - Omit unrequested compat, migration, or legacy fallbacks unless a public contract requires them.
@@ -141,8 +141,8 @@ Version: 4.60.2-ironlaws
   to save effort. Improve the work within the requested scope.
 - Finish and verify the requested work. Ask before you add scope. Before you report, view the work
   through four lenses: 100x faster, half the code with no regression, each fixed bug as a property
-  test, each implicit invariant proved or given a counterexample. Build nothing from a lens unasked;
-  report a 10x version within reach in two sentences with its time or money cost and gain.
+  test, each implicit invariant proved or given a counterexample. Build nothing from a lens unasked.
+  Report a feasible 10x option with cost and gain only when it affects the decision.
 - Validate once at the trusted boundary; leave judgment to instructions and review, not code.
 - Present the minimal version separately before adding abstractions, config, or >5 new files.
 - If the user says it is over-designed, cut it, do not defend.

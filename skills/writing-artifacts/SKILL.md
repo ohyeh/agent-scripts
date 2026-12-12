@@ -11,18 +11,14 @@ it at that stage, never work from memory of it.
 
 ## Stage 0 — frame (one question round, then move)
 
-Pin three things before writing anything: the SUBJECT (one sentence), the
-READER (who must understand it), and the OUTPUT FORMAT. Default format by
-destination: quick share → `md` · something the user will look at twice or
-show someone → `html` page or Artifact · visual metaphor / hero image needed →
-add an image stage. If the user already said the format, don't ask.
-
-**Size first:** estimate the content before you pick the format. The size
-table (prose, dashboard, diagram, motion) and the quality bar live in rule
-`artifacts-rules`; apply it unasked.
+Identify the subject, reader, purpose and output format from the request.
+Keep only details the audience needs. Omit internal deliberations and private
+context the user did not intend to share. Use the format decision in
+`using-decision-tree/references/design.md` when available. Otherwise preserve
+the requested format and use plain text for a simple answer.
 
 **Reader preset — ELI5:** "explain like I'm five", "dead simple", "完全外行"
-pins READER = knows nothing about the domain and FORMAT = Artifact carried by
+pins READER = knows nothing about the domain and favors explanations with
 big pictures and few words. Simplify the language, never the facts: no jargon
 without a grounded term, no "simply/just/obviously".
 

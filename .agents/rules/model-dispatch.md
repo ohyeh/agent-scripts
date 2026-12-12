@@ -37,8 +37,8 @@
   give it implementation (owner 2026-11-28: 「為啥亂用 codex」).
 - Creative, design, and aesthetic review: do not dispatch Sol (owner 2026-11-27); prefer
   `agy-flash` or another owner-approved seat for taste and creative work.
-- Dispatch only `gpt-6.2-sol`, `gpt-6-astra`, or `gpt-6-luna` from the Codex catalog.
-  Use `gpt-6-astra` only when the owner names it.
+- Dispatch only `gpt-6.2-sol`, `gpt-6.3-astra`, or `gpt-6-luna` from the Codex catalog.
+  Use `gpt-6.3-astra` only when the owner names it.
 - Do not dispatch `gpt-6.1-terra`, other catalog models, or `ultra` effort.
 - Keep `service_tier=default`; use `priority` only for an explicit latency need.
 - Require concrete evidence for Sol max; never run Sol below medium.

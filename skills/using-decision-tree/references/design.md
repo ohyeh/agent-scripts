@@ -1,7 +1,24 @@
 # Design branch
 
-Answer the questions in order. Each answer is a row id from the member table
-at the end; that table is the only place a member is chosen.
+## Built-in method
+
+Honor the requested format and the existing project first. Choose by use:
+
+- Text, source-controlled docs or quick reference → Markdown or plain prose.
+- Visual comparison or interaction → Artifact when supported, otherwise
+  self-contained HTML. Use Markdown only if it preserves all required
+  information and behavior. Ask before dropping a capability.
+- Animation, editable scenes, native documents and exports → preserve the
+  requested medium. Use the animation guidance below for motion.
+
+For a report, settle audience, claim and evidence before layout. For a chart,
+check units and source values. For a diagram, trace each edge to a fact.
+For UI, follow the host design system. Check narrow and wide layouts, focus,
+contrast, reduced motion and empty or error states. For an API, test one
+caller and one invalid input. Inspect the actual output before delivery.
+
+Use Q1–Q5 and specialist contracts when the selected pipeline is available.
+When working standalone, keep the checks above and the motion checks below.
 
 ## Bypass
 
@@ -17,12 +34,9 @@ at the end; that table is the only place a member is chosen.
 **Q1 Deliverable — who owns the output?**
 - Diagram → DG-REPO when it is one of that member's native types drawn from a
   real repo or trace; else DG-HOUSE.
-- Report, plan, comparison or explainer page, new or an update to an existing
-  page → skill `writing-artifacts` first (one page, one topic), then build or
-  update one self-contained HTML file under rule `artifacts-rules`. Exception:
-  the page arrives from `writing-artifacts` Stage 4 with frozen text, or the
-  update changes only controls such as playback speed → build directly. One
-  pass, no loop.
+- Report, plan, comparison or explainer → use the built-in format decision.
+  For new text, use the writing branch or `writing-artifacts` once. Reuse
+  approved text and skip drafting for controls-only changes.
 - Web page or web app screen, native screen, existing interface → the target
   stack; direction from Q2.
 - Metrics, KPIs, status, a data file, or a large scan-and-compare page →
@@ -36,8 +50,26 @@ at the end; that table is the only place a member is chosen.
 - Module, API or domain shape → Pipeline D (PD rows, no visual authority).
 - Token work → DESIGN.md itself. Mockup only → a static HTML mockup, no build
   loop. "Would this work?" → PROTO, alone, no loop.
-- No Artifact tool (Codex, Cursor, agy) → each Artifact route becomes one
-  self-contained HTML file under `artifacts-rules`; say so in the report.
+- If the Artifact tool is unavailable, use the built-in format decision.
+  For Motion, keep the requested format or default to MP4.
+
+**Optional HyperFrames tools.** For editable HTML video, use `hyperframes`
+for composition and `hyperframes-cli` for preview and rendering. Select
+`media-use` for source media, `style-sampling` for a style reference,
+`reverse-any-video` for authorized reconstruction and `hyperframes-registry`
+for reusable components. Check timing and source rights. No automatic installs.
+
+**Code-driven animation.** Pick a tool that can deliver the shot and output.
+Use the project stack when it fits. Examples include Canvas or SVG for 2D,
+Three.js with WebGL for interactive 3D, Blender for rigging, simulation and
+offline rendering, and Crucible (formerly 67.js) for scripted 3D scenes
+and camera moves. Check availability before committing to a tool.
+
+Plan the action, timing and camera framing. Stage the subject against the
+background so the silhouette stays clear. Match weight, momentum and contact
+to the scene. For characters, check joint limits, balance and planted feet.
+Use rigs, layers or geometry for movement and depth. Do not fake articulated
+motion or a camera orbit by warping a single generated image.
 
 **Q2 Direction authority — exactly one, or none.**
 New web page or web app screen → DIR-WEB, then REV-WEB as the review stage.
@@ -62,6 +94,9 @@ Gate 0 (for `Motion`, frames at start, middle and end). DESIGN.md only → docum
 hash or commit, token completeness, contrast math). Pipeline D → a design
 comparison judged against PD-DEPTH criteria by a fresh reviewer, verdict
 PASS or BLOCK. PROTO → none.
+For Motion, play the rendered animation at delivery speed. Scrub contacts, cuts and loop
+seams for sliding, clipping or jumps. Keep the three frames as evidence.
+If only stills are available, report motion as unverified.
 
 ## Contracts
 
