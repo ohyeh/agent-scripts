@@ -408,7 +408,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-bot-agents/SKILL.md",
-      "skillFolderHash": "9baaf29f6364c298ff0de77fb7ffae816fa29969",
+      "skillFolderHash": "fbb0039fd54de2759f33652bdaf677e31303f95d",
       "installedAt": "2026-09-04T08:30:33.000Z",
       "updatedAt": "2026-12-09T16:45:00.000Z"
     },
@@ -426,7 +426,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-grok-bot-app/SKILL.md",
-      "skillFolderHash": "0f9307d9e1d6944cd0ff6370f48a19acbd4046be",
+      "skillFolderHash": "4372ca1e7a026f9099352230e03583725c6e94c8",
       "installedAt": "2026-09-04T08:30:33.000Z",
       "updatedAt": "2026-12-09T16:45:00.000Z"
     },
