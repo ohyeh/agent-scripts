@@ -18,10 +18,10 @@ Use the rest of this file only for a selected or required recipe or worker.
 Do not claim a recipe ran when you used the built-in method.
 
 The RECIPE member is a recipe, not a skill, and is not in the skill lock.
-For RECIPE, replace trunk steps 4–5 with this check: discover the live roster
-with `ls ~/.claude/workflows/*.workflow.js .claude/workflows/*.workflow.js 2>/dev/null`,
-read the chosen recipe's header comment for its args contract, then run this
-branch's contracts. The WORKER member is a skill; use trunk steps 4–5 for it.
+For RECIPE, look for `*.workflow.js` in the project and user workflow directories
+(`.claude/workflows/` and `~/.claude/workflows/`). Read the selected recipe's
+header for its inputs, then apply this branch's contracts.
+For WORKER, use the trunk's Walk and Delegation sections.
 
 ## Bypass — check FIRST
 

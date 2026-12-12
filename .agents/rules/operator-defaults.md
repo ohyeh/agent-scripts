@@ -5,12 +5,11 @@ output. Follow both by default.
 
 ## Plan or investigate
 
-- Chain these for planning and investigation work.
-- `wayfinder`: plan an effort too big for one session as decision tickets on
-  the issue tracker.
-- `unknowns-discovery`: surface assumptions and unknowns first.
-- `using-decision-tree`, intent branch: pick the flow when the fit is unclear.
-- `diagnosing-bugs`: trace a bug to its root cause.
+- Use `using-decision-tree` §Discovery for unclear requirements and its intent
+  branch for planning or diagnosis. Select a specialist only when needed.
+- For work across sessions, keep a decision map. Use `wayfinder` for authorized
+  issue tracking, `unknowns-discovery` for deeper discovery or `diagnosing-bugs`
+  for a difficult regression when available.
 
 ## Before you act
 
@@ -19,9 +18,9 @@ output. Follow both by default.
 - A word with two possible referents (cap, limit, 上限): match it to what the
   same message pasted or quoted. If neither fits, ask one line before you
   change anything.
-- Wait for the reply when the request names a class of things.
+- Wait only when the unresolved choice affects scope, acceptance or authority.
 - Long-loop milestones: an open grant covers the work, not the reports.
-- Give one closing recap per long-loop round.
+- Record each round locally. Apply the kernel's update rule to user messages.
 - During a wait, speak only at the kernel's allowed checkpoints. At the stall
   limit, read the latest log line or `result.json` in the same turn. Try an
   available authorized route or ask the assigned collaborator for the missing
@@ -31,7 +30,7 @@ output. Follow both by default.
   quote the log or result in one line.
 - The stall limit is the brief's, else 10 minutes.
 - After a worker's main artifact passes, set a wrap-up deadline and take over if it expires.
-- During active work, ten minutes without a recap means update the run dir
+- During active work, ten minutes without a local checkpoint means update the run dir
   state file with: finished, running now, still to do, next action, and each
   approved action not yet run (done or paused, with the reason).
 - Test cost: before adding or expanding a test, read the existing tests for
@@ -135,8 +134,8 @@ output. Follow both by default.
 ## Shape every output
 
 - Remove mannered prose: use the literal statement over metaphor or flourish.
-- Follow `stop-slop`: active voice, human subject, no adverbs, no em dashes,
-  concrete over vague.
+- Prefer concrete wording and active verbs. Use `stop-slop` for a dedicated
+  prose edit when available. Preserve the requested voice and format.
 - Re-explain on request through the `simplified-english` rule.
 - A closing recap that lists decisions waiting on the user lists only the
   unanswered ones.

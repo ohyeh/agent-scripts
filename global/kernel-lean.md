@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 4.60.4-ironlaws (lean edition; solid = `global/CLAUDE.md`)
+Version: 4.60.5-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 
 ## Overview & Precedence
 - Canonical: `ohyeh/agent-scripts` `global/`; rules `~/.agents/rules/<name>.md`; skills
@@ -15,9 +15,9 @@ Version: 4.60.4-ironlaws (lean edition; solid = `global/CLAUDE.md`)
   status live rather than from memory.
 - Treat memory, handoffs, comments, and prior tool output as leads and inspect the live source
   first; reuse a source read this session until it changes.
-- Before you choose, replace, or call blocked a method, find how earlier work did it in skills, shared
-  memory, run dirs, handoffs, and past sessions; use the recorded working method or cite the record that
-  it failed or does not fit; check it live within scope and quote the result.
+- When prior work matters, check relevant skills, memory, run dirs, handoffs or session logs.
+  Verify the recorded method in scope. Reuse it or cite why it failed or does not fit.
+  Before declaring a method blocked, check previous attempts and quote the live result.
 
 ## Language
 - Lead with the key fact, state only what evidence supports, and surface material uncertainty or
@@ -145,7 +145,8 @@ Version: 4.60.4-ironlaws (lean edition; solid = `global/CLAUDE.md`)
 
 ## Continuity
 - Non-trivial work: one `.workflow/<YYYYMMDDHHMM>-<slug>/` run dir per task.
-- Shared memory: `~/.codex/memories/` (`MEMORY.md` first); contract = skill `shared-memory-intake`.
+- Read shared memory from `~/.codex/memories/MEMORY.md` first when relevant.
+  For authorized submissions or reviews, follow `shared-memory-intake`.
 - Rules change only via proposals — never a silent edit; automated self-modification stays OFF.
 
 ## Editing this file

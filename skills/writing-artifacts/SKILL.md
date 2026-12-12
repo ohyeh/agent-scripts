@@ -1,15 +1,13 @@
 ---
 name: writing-artifacts
-description: Turn a fuzzy subject — a problem description, an incident, a decision, a long-form idea — into a polished deliverable in the user's chosen format (md, html page, Artifact, image, or plain prose). Runs the writing production line (mine → structure → tighten) with stop-slop discipline, then hands rendering to the design branch of using-decision-tree. Invoke when the user wants something EXPLAINED WELL as a document/page, not when they just want code changed.
+description: Use when the user wants an incident, decision, problem or idea explained in a document or page. Prepare the text for the intended reader and hand visual rendering to using-decision-tree. Skip for code-only changes.
 ---
 
 # writing-artifacts
 
-A production line: raw thoughts in, publishable artifact out. Stages 1–2 run
-from this file; every other station's method lives in its own SKILL.md — read
-it at that stage, never work from memory of it.
+Use the stages below. Read a specialist's SKILL.md only when selected.
 
-## Stage 0 — frame (one question round, then move)
+## Stage 0 — frame
 
 Identify the subject, reader, purpose and output format from the request.
 Keep only details the audience needs. Omit internal deliberations and private
@@ -24,9 +22,8 @@ without a grounded term, no "simply/just/obviously".
 
 **Genre branch, decided here:** in-repo SOFTWARE documentation (README, API
 docs, tutorials, how-to guides — anything living under the repo) swaps the
-structure station: run `documentation-writing` (Eight Rules + Diataxis, docs/
-location and linking rules) as Stage 2 instead of the default structure
-stage, keeping Stage 1 mining and Stage 3 `stop-slop` discipline unchanged.
+structure stage for `documentation-writing` when available. Otherwise follow
+the repo's location and linking conventions and use Stage 2.
 Everything else — problem writeups, incidents, decisions, long-form prose —
 takes the default line below.
 
@@ -34,10 +31,9 @@ takes the default line below.
 
 List everything known about the subject before any structure: evidence,
 timeline, claims with a one-line reason, half-thoughts. Name each unknown
-instead of writing around it. Push for a leading word: one compact coinage the
-whole piece can hang on; it later shapes the structure, transitions and title.
-For a genuinely fuzzy idea (not a known incident), run `adhd` first for
-parallel divergence, then mine the survivors.
+instead of writing around it. State the central idea in the reader's terms.
+For an unsettled idea, compare distinct interpretations inline. Use `adhd`
+only when available and parallel work is authorized.
 
 ## Stage 2 — structure (converge)
 
@@ -56,8 +52,8 @@ only when the user asks for it.
 
 ## Stage 3 — tighten
 
-Tighten the draft inline, with `stop-slop` loaded as criteria for the
-whole run (not just this stage): no filler, no hedging, no AI-slop cadence.
+Cut filler and repeated claims. Keep qualifications that reflect the evidence.
+Use `stop-slop` when available for a dedicated prose edit.
 
 ## Stage 4 — render (format branch)
 

@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 4.60.4-ironlaws
+Version: 4.60.5-ironlaws
 
 ## Overview & Precedence
 - Canonical: `ohyeh/agent-scripts` (`global/` = kernel; `.agents/rules/` →
@@ -19,10 +19,9 @@ Version: 4.60.4-ironlaws
 - Treat memory, handoffs, comments, and prior tool output as leads; inspect the live source first.
 - Reuse a source read this session until it changes (`mtime`, hash, or `HEAD`) or another actor
   could have written it.
-- Before you choose, replace, or call blocked a method, find how earlier work did it: skills,
-  shared memory (`~/.agents/skills/shared-memory-intake/scripts/read_memory.py`), run dirs,
-  handoffs, and past sessions (`ctx_search`, session logs); use the recorded working method or
-  cite the record that it failed or does not fit; check it live within scope and quote the result.
+- When prior work matters, check relevant skills, memory, run dirs, handoffs or session logs.
+  Verify the recorded method in scope. Reuse it or cite why it failed or does not fit.
+  Before declaring a method blocked, check previous attempts and quote the live result.
 
 ## Language
 - Lead with the key fact, state only what evidence supports, and surface material uncertainty or
@@ -129,7 +128,7 @@ Version: 4.60.4-ironlaws
   class and reason; add observability when no honest fix exists.
 - In loops or long tasks (`operator-defaults` §Long loop), at the end of each round start the next
   step and move every open in-scope item forward; speak during waits only on arrival, stall limit,
-  or user block. Give one recap per round. Open or update the PR and CI at fixed
+  or user block. Record each round in the run dir. Open or update the PR and CI at fixed
   checkpoints (default 12h), running local checks between checkpoints.
 - Finish at the root: a complete solution in the least new code (reuse: helpers → stdlib → deps).
 - Omit unrequested compat, migration, or legacy fallbacks unless a public contract requires them.
@@ -186,7 +185,8 @@ Version: 4.60.4-ironlaws
 
 ## Continuity
 - Non-trivial work: one `.workflow/<YYYYMMDDHHMM>-<slug>/` run dir per task.
-- Shared memory: `~/.codex/memories/` (`MEMORY.md` first); follow skill `shared-memory-intake`.
+- Read shared memory from `~/.codex/memories/MEMORY.md` first when relevant.
+  For authorized submissions or reviews, follow `shared-memory-intake`.
 - Rules change only via proposals — never a silent edit; automated self-modification stays OFF.
 
 ## Editing this file
