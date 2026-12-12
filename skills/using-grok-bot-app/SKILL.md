@@ -105,7 +105,7 @@ bad state in its panel is fixed from this skill:
 | `port-down` | [Connect](#connect): app runs without the debug port; `scripts/ensure.mjs` restarts it (no approval needed) |
 | `renderer-missing` | Window closed: `open -a "Grok Bot"`, no restart |
 | `bot-not-found` | Re-read the roster; check the UUID |
-| `selector-not-observed`, `eval-error` | App changed its DOM: update the roster read here and this skill's `scripts/sidebar.mjs` together, then `scripts/sync-mod-core` (the mod's copy) |
+| `selector-not-observed`, `eval-error` | Check the app DOM. Update the roster read here and this skill's `scripts/sidebar.mjs` together. |
 | `node-too-old` | Not the app: the login-`PATH` node needs 22+ |
 
 Full transcript of one bot — this requires selecting it, which changes what the

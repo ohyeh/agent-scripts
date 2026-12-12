@@ -69,7 +69,7 @@ function hint(state: string, port: number | string): string {
   if (state === 'port-down') return `Grok Bot is not debuggable on ${port}: open -a "Grok Bot" --args --remote-debugging-port=${port} (a running app must restart first; that drops a composer draft)`
   if (state === 'renderer-missing') return 'the app runs with its window closed: open -a "Grok Bot"'
   if (state === 'wrong-url') return `port ${port} is not the Grok Bot renderer`
-  if (state === 'selector-not-observed' || state === 'eval-error') return 'the app changed its DOM: update scripts/sidebar.mjs, then scripts/sync-mod-core'
+  if (state === 'selector-not-observed' || state === 'eval-error') return 'check the app DOM and update scripts/sidebar.mjs'
   if (state === 'node-too-old') return 'the sidebar read needs Node 22+'
   if (state === 'timeout') return 'the app did not answer in 2.5 s; r reads again'
   return 'r reads again'

@@ -1,6 +1,4 @@
-// The Grok Bot row model shared by the global TUI (lib/tui.node.ts) and the
-// grok-bot-watch mod. Source of truth: this file. The mod imports a
-// byte-identical copy from mods/grok-bot-watch/hooks/lib/ (scripts/sync-mod-core).
+// The Grok Bot row model for the global TUI (lib/tui.node.ts).
 // Pure: no engine, no I/O, erasable TypeScript only (Node runs it unbundled).
 
 /** One sidebar entry, as scripts/sidebar.mjs reads it. */
