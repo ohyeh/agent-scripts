@@ -915,20 +915,6 @@ layer_mods() {
 echo "==> [mods] installed agent-scripts plugins vs the release marketplace"
 if [ "$CHECK" = 1 ]; then bash "$SRC/scripts/sync-mods.sh" --check
 else bash "$SRC/scripts/sync-mods.sh"; fi
-echo "==> [mods] the mod core copy vs the skill's source"
-if command -v zsh >/dev/null 2>&1; then
-  if (cd "$SRC" && zsh scripts/sync-mod-core --check); then :
-  else
-    rc=$?
-    # rc=1 is the drift verdict; anything else (127: script absent) is not a verdict.
-    [ "$rc" = 1 ] \
-      && echo "FAIL [mods] a mod core copy differs from the skill's source; edit the source, then run scripts/sync-mod-core" >&2 \
-      || echo "FAIL [mods] mod core check could not run (rc=$rc)" >&2
-    exit 1
-  fi
-else
-  echo "SKIP [mods] mod core copy check needs zsh; not installed on this host (not checked here)"
-fi
 }
 layer layer_mods
 

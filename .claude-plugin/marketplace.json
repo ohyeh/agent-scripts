@@ -10,22 +10,6 @@
   },
   "plugins": [
     {
-      "name": "bot-agent-watch",
-      "source": "./mods/bot-agent-watch",
-      "description": "Function-hook mod: wakes this session when a grok.com bot or the ChatGPT dot answers a message it sent (bot-watch bridge in the owner's Chrome, routed by [w:<sid8>] tag): after the running turn's next tool result when a turn runs, else as a prompt. Has a gated send tool. Needs CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1.",
-      "version": "0.21.14",
-      "author": {
-        "name": "PaulYeh"
-      },
-      "category": "development",
-      "keywords": [
-        "grok-bot",
-        "chrome-extension",
-        "mod",
-        "hooks"
-      ]
-    },
-    {
       "name": "agent-should-know",
       "source": "./mods/agent-should-know",
       "description": "Function-hook mod: sends each card of the built-in You should know mod (cc-plugin-you-should-know), with its Learn more explanation, to the main agent (while a turn runs: its line after that turn's next tool result, or the whole card as a prompt when the turn ends if no tool result came; otherwise the whole card as a prompt), hides the card, and logs the card with the agent's verdict in one file per session under ~/.local/state/agent-should-know/. Needs CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1.",

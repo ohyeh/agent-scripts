@@ -1,5 +1,4 @@
-// Shared by the bot-agent-watch mod. Source of truth: this file. The mod imports a byte-identical copy from
-// mods/bot-agent-watch/hooks/lib/ (scripts/sync-mod-core). Pure: no engine, no I/O, erasable TypeScript only.
+// Pure event helpers used by the bridge self-test.
 
 /** One line of the bridge's event log (`bawctl events`). */
 export type Event = {

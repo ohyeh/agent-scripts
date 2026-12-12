@@ -355,7 +355,7 @@ export const register: Register = on => {
   // Before 2.1.323 the band was one tree: the card is cut out of it here.
   // The card leaves the band once relayed; this mod's header goes under what is left,
   // in what is left of maxRows, and nothing when even the header does not fit.
-  // No hotkeys: the workers panel owns digits and r x q i a, bot-agent-watch o u x.
+  // No hotkeys: the workers panel owns digits and r x q i a.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
     const tree = await next(e)

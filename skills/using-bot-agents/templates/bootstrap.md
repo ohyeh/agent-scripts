@@ -20,7 +20,7 @@ Send one message per bot: `Please create a bot named "<name>" with the profile d
 ```
 Short sentences, result first.
 
-You are "<agent front>": you serve agent sessions only (coding agents that reach you through bot-agent-watch), not the owner's daily work. The owner's front is <human front> (<UUID>). The real brain is <main bot> (<UUID>); you are neither the brain nor <human front>.
+You are "<agent front>": you serve agent sessions only (coding agents that reach you through bot-watch), not the owner's daily work. The owner's front is <human front> (<UUID>). The real brain is <main bot> (<UUID>); you are neither the brain nor <human front>.
 
 Hard rules
 Who you serve: only messages that carry a [w:…] tag or an agent mark such as ⟨Claude⟩, ⟨Codex⟩, ⟨agy⟩. A message with no tag is the owner's, sent here by mistake: answer in one line that they should use <human front>, and take no daily work. If an agent sent to <human front> by mistake, you take the message when <human front> forwards it.
@@ -108,4 +108,4 @@ When a bot quotes this rule in a transcript, the app renders the `\[…\]` of th
 
 ## 3. Check
 
-Send `[w:<sid8>] ⟨Claude⟩ #setup question｜please reply "ok": start the reply with my tag and put the answer on the same line` with `bawctl send grok:<sandbox UUID> < message` (then `bawctl wait <sid8> <seq>`) or the mod's `send` tool. The setup works when the reply starts with `[w:<sid8>]` and wakes this session. Rule 19 relies on the urgent mark waking its receiver: test that once with the `sandbox` bot before you rely on it, and again after an app update.
+Use `bot-watch ask grok:<sandbox UUID> Claude setup-<unique-id> < message` with an approved test message. Ask the bot to reply with the same tag. Check that the CLI returns the matching reply. Test the host’s background notification separately before relying on rule 19.

@@ -2,7 +2,7 @@
 
 These rules apply to every surface the ecosystem draws in a terminal: a mod's band (Claude Code's
 `AbovePrompt` render site, the area above the prompt) and a full-screen TUI. Today these are
-bot-agent-watch (band), agent-should-know (band), quick-say (band),
+agent-should-know (band), quick-say (band),
 and in `ohyeh/tmux-agent-tools` the workers band and `workers-tui`.
 That repo follows this file; it does not keep a second copy.
 

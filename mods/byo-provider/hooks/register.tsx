@@ -211,7 +211,7 @@ async function sync($: EngineInterface) {
   await update($, view, () => ({ rows, agents: tiers ? `${agentsMode} (${tiers})` : agentsMode, profiles: options.path, ok: okSteps, fails: [...fails] }))
 }
 
-/** Rows a drawn tree takes (bot-agent-watch's rule): a column stacks, a row is its tallest child, a leaf is a line. */
+/** Rows a drawn tree takes: a column stacks, a row is its tallest child, a leaf is a line. */
 function rowsOf(n: unknown): number {
   if (Array.isArray(n)) return n.reduce((a: number, c) => a + rowsOf(c), 0)
   if (!n || typeof n !== 'object') return 0
