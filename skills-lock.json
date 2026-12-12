@@ -143,9 +143,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
       "skillPath": "skills/diagram-design/SKILL.md",
-      "skillFolderHash": "6bc707727db73cdb0f2735e3be3118f7764071e7",
+      "skillFolderHash": "61e8f0639dd2c57a512a0b61202780a1e70a8bec",
       "installedAt": "2026-08-13T03:09:56.853Z",
-      "updatedAt": "2026-12-11T01:49:55.091Z"
+      "updatedAt": "2026-12-12T09:38:40.883Z"
     },
     "documentation-writing": {
       "source": "nilecui/skillsbase",
@@ -372,18 +372,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/tdd/SKILL.md",
-      "skillFolderHash": "667dbdd00c09d0e2189e082986e6a4d61a67c2a6",
+      "skillFolderHash": "c1721392e602fd19c205036c1e79a375ffca7690",
       "installedAt": "2026-07-18T20:49:31.169Z",
-      "updatedAt": "2026-10-08T19:25:14.518Z"
+      "updatedAt": "2026-12-12T09:38:17.672Z"
     },
     "tmux-agent-tools": {
       "source": "ohyeh/tmux-agent-tools",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/tmux-agent-tools.git",
       "skillPath": "skills/tmux-agent-tools/SKILL.md",
-      "skillFolderHash": "b3307c97d36a2c8e565647ba94b21d25d9618ca0",
+      "skillFolderHash": "7ffcbac4d569140d67a5e929224ae70f22275c76",
       "installedAt": "2026-07-18T20:48:24.825Z",
-      "updatedAt": "2026-12-10T21:15:07.370Z"
+      "updatedAt": "2026-12-12T09:38:43.104Z"
     },
     "triage": {
       "source": "mattpocock/skills",
@@ -444,9 +444,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "skillFolderHash": "c07afab997657c6a95f4a26bc335d6bc431e81a9",
+      "skillFolderHash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
       "installedAt": "2026-07-18T20:49:31.170Z",
-      "updatedAt": "2026-12-05T01:28:47.015Z"
+      "updatedAt": "2026-12-12T09:38:20.197Z"
     },
     "wizard": {
       "source": "mattpocock/skills",
