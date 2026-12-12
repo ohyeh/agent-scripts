@@ -1,4 +1,4 @@
-# Skill map (intent branch, MAP row)
+# Writing branch and optional skill catalog
 
 Use this catalog for optional specialists. Names can come from the project,
 a sibling, a third party or a plugin. Check availability in this turn.
@@ -105,6 +105,10 @@ output feeds.
 | drive Gemini web through `codex-cu`: send approved text, pick a model or thinking level, or start Deep Research the user asked for | `gemini-web` | Skill() |
 
 ## Write for people to read
+
+Use this built-in writing method for README files and other prose even when
+no specialist is installed. For technical docs, check each example against
+the actual interface. Mark examples you could not run as unverified.
 
 Identify the reader, purpose and action they need to take. Lead with the
 answer, support it with evidence, and separate open decisions from facts.

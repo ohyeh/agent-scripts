@@ -12,7 +12,7 @@ record the decisions, dependencies, evidence and next unresolved question.
 - **Feature, architecture or domain** — trace callers and data, name the
   invariant and compare interfaces. Prototype only the uncertain part.
   For test-first work, observe failure before the smallest passing change.
-- **PDF, data or document** — inspect structure, preserve the source, then
+- **File conversion or data extraction** — inspect structure, preserve the source, then
   reopen the output. Compare values, layout and a difficult page or row.
 - **Browser or device** — confirm permission and target identity. Observe
   state before and after the action. A successful command alone proves little.

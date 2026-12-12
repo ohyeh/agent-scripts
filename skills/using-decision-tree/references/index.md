@@ -9,6 +9,6 @@ sections first. Member tables and recipes apply only when selected.
 | domain | when | file |
 |---|---|---|
 | design | The requested output is a new or updated page, screen, HTML report, diagram, chart, artifact, motion, mockup, or a module or API interface | `references/design.md` |
-| intent | Investigation, code, planning, device work or a bounded task no other row covers | `references/intent.md` |
+| writing | Draft or edit prose, including a README, technical docs or a reply, with or without other skills | `references/map.md` §Write for people to read |
 | loops | Loop-shaped work: stages plus a convergence condition — audit, consensus, findings triage, plan→build, research over rounds | `references/loops.md` |
-| writing | The requested output is prose for people to read: a draft reply, a write-up, an explanation, docs, or prose cleanup | `references/map.md` §Write for people to read |
+| intent | Investigation, code, planning, device work or a bounded task no other row covers | `references/intent.md` |
