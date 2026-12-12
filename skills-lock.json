@@ -417,7 +417,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-decision-tree/SKILL.md",
-      "skillFolderHash": "6abdf1799c32519895a699eecb826fb67c6306d2",
+      "skillFolderHash": "ae61bc83b9ade1b023777d0b4b910504c5948318",
       "installedAt": "2026-10-23T00:00:00.000Z",
       "updatedAt": "2026-11-26T18:40:00.000Z"
     },
@@ -462,7 +462,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/writing-artifacts/SKILL.md",
-      "skillFolderHash": "bbb2c9e21fdfa96362c1a78c0a97fba52b8a84a3",
+      "skillFolderHash": "86b3cd7a7b90de5bb87541f1cd51292e4bfec10b",
       "installedAt": "2026-08-01T11:44:27.233Z",
       "updatedAt": "2026-10-23T00:00:00.000Z"
     }
