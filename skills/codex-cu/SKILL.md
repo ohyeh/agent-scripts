@@ -60,11 +60,11 @@ Tab mechanics (each checked 2026-10-16 with `lsappinfo front` before and after):
   the same windows. `cua.getTab({url}) … close()` on such a tab hung until the timeout and reset the
   runtime. Close by tab id, through the entry in step 3, and prove it by the id disappearing from a
   fresh list — `closeManaged` in `scripts/lib/tab-open.mjs` does both.
-- Close every tab you open. List the tab URLs before and after the run (the
-  osascript `get URL` line in Quickstart step 1, wrapped in
-  `if application "Google Chrome" is running then …` so the check never starts
-  Chrome); a new URL in the after list
-  is a leak: close it and report it. A report of "closed my tab" is not a check.
+- Tab cleanup is part of completion, even after failure or timeout. Verify that each tab ID
+  this run owns is absent from a fresh list and that the original tabs remain. An explicit user
+  handoff is the only exception; state why the tab remains open.
+- A new URL, blank page, or collapsed group does not prove ownership or closure. Leave unknown
+  tabs alone and report unverified cleanup. If the browser budget is full, do not keep opening tabs.
 - For long web corpora, save the source text and process it locally; avoid accumulating huge transcripts in one conversation. Observe external generation on events or at sparse intervals, not tight polls.
 - For SPA searches, use a documented state/query URL when available before trying form controls.
 - Before claiming a viewport limit, list browser capabilities. Await `tab.capabilities.get("viewport")` before using its methods.

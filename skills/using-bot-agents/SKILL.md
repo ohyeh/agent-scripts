@@ -23,8 +23,12 @@ Chrome (owner's, logged in)            this Mac                          agents
 
 - The extension reads pages through the DOM on tabs it opened. Each watched site has one READ
   tab in the collapsed `bot-watch` group. The poller releases the tab after the site's last watch
-  ends. The bridge queues sends. Each send gets a new background
-  tab and closes it after checking the result. The owner's tabs stay out of both paths.
+  ends. Reuse the READ tab across target conversations. In single-slot mode, all sites share
+  one READ/SEND slot. Respect the browser's budget: when full, queue work instead of opening again.
+- Close temporary tabs after success, failure, or timeout. Verify closure by its owned tab ID.
+  A collapsed group is not closure. Unknown ownership or closure is unverified, not permission to close.
+- Keep user tabs out of both paths. On single-tab sites, defer targets already open in an unowned tab.
+  The managed list is not an inventory of all Chrome tabs.
 - The bridge (`bridge/bin/bridge.mjs`) runs as the LaunchAgent `com.ohyeh.bot-watch-bridge`
   and keeps its state in `~/.claude/bot-agent-watch/`: `watches.json`, `events.jsonl` (every
   reply, user message, send and status in order), `bridge.jsonl` (audit), `sends.json`

@@ -61,7 +61,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/codex-cu/SKILL.md",
-      "skillFolderHash": "03e9c652f600984920cbe7bc65c57672e05b1abe",
+      "skillFolderHash": "0499beee86a8d7b7cfdec2cb0400dea92d0ecbd3",
       "installedAt": "2026-10-08T17:59:00.705Z",
       "updatedAt": "2026-10-31T09:40:00.000Z"
     },
@@ -408,7 +408,7 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "skillPath": "skills/using-bot-agents/SKILL.md",
-      "skillFolderHash": "ff82ae34325b46a114f1b94842d386e5ac5c9908",
+      "skillFolderHash": "f5ff8e503f13c77b84f5b38735b9cc0a9529ba45",
       "installedAt": "2026-09-04T08:30:33.000Z",
       "updatedAt": "2026-12-09T16:45:00.000Z"
     },
