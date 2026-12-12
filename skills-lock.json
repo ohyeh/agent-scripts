@@ -24,9 +24,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/callstackincubator/agent-device.git",
       "skillPath": "skills/agent-device/SKILL.md",
-      "skillFolderHash": "bae5bd157eb880b6544b50474c3da946f4815fc1",
+      "skillFolderHash": "3c4e9485ad26448608b69280fd9f9e0260058ee4",
       "installedAt": "2026-07-18T20:47:33.875Z",
-      "updatedAt": "2026-12-10T16:28:26.479Z"
+      "updatedAt": "2026-12-12T14:37:40.953Z"
     },
     "apple-design": {
       "source": "emilkowalski/skills",
