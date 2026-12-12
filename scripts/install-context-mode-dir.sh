@@ -172,14 +172,21 @@ install_wrapper() {
 # gemini, agy and cursor launch the wrapper with args ["context-mode"], so that
 # name must resolve on PATH. The marketplace bundle is a stable absolute path;
 # a global npm install used to provide the name and died with its node version.
+# A regular file here is this host's own launcher (mini follows the newest cache
+# version): leave it, it already answers the name.
 install_cli_link() {
+  local link="${HOME}/.local/bin/context-mode"
   local bundle="${HOME}/.claude/plugins/marketplaces/context-mode/cli.bundle.mjs"
+  if [ -e "$link" ] && [ ! -L "$link" ]; then
+    echo "KEEP [context-mode-dir] $link is a file, not our link"
+    return 0
+  fi
   if [ ! -x "$bundle" ]; then
     echo "WARN [context-mode-dir] no marketplace bundle at $bundle; skipping CLI link" >&2
     return 0
   fi
   mkdir -p "${HOME}/.local/bin"
-  ln -sfn "$bundle" "${HOME}/.local/bin/context-mode"
+  ln -sfn "$bundle" "$link"
 }
 
 write_cursor_mcp() {
