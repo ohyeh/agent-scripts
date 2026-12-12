@@ -1,5 +1,16 @@
 # Changelog
 
+## bot-agent-watch 0.21.14, bot-watch extension 0.3.59: site-based READ admission, per-conversation coverage
+
+- `nextTarget`: an overdue target is served before another awaiting one once the minimum dwell has
+  passed, so one busy bot no longer holds its site's READ tab for the full 120 s.
+- `coverage` is a pure function again (extension generation, read age, loading, page state), and the
+  poller records per-target `lastOkAt` so the CLI can report `stale` per conversation, not per site.
+- `missingTab` reopens once per pending target instead of once per site, and a `no-tab: sending`
+  state retries on the next tick rather than waiting out `REOPEN_MS`.
+- The poller caches the parsed event file by dev/inode/size/mtime/ctime and skips re-parsing it when
+  nothing changed; the last parsed sequence guards the same-file case.
+
 ## bot-agent-watch 0.21.14, bot-watch extension 0.3.58, using-bot-agents 2.5.3: dead and compat code removed
 
 - Owner, 2026-12-11: 「只有我在用 需要相容啥」. Review findings F6, F11, F12, F13 applied; about 62 lines net removed.
