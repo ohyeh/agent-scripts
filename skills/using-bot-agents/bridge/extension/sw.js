@@ -9,7 +9,7 @@ const BRIDGE = 'ws://127.0.0.1:39240/ext'
 const GROUP = 'bot-watch'
 let ws = null
 const switchedAt = new Map() // tabId -> ms of the last navigation or bot switch by this extension
-const temporaryTabs = new Set()
+const temporaryTabs = new Map() // tab id -> site, including through redirects
 const TEMPORARY = 'temporaryTabIds'
 let reloading = false
 const RENDER_GRACE_MS = 10_000
@@ -30,8 +30,8 @@ async function managedTabs() {
   return (await Promise.all((await mine()).map(async (slot) => {
     const tab = await chrome.tabs.get(slot.id).catch(() => null)
     if (!tab) return null
-    // A slot keeps its site through redirects.
-    if (SITES[slot.site]?.prefix && siteOfUrl(tab.pendingUrl || tab.url) !== slot.site) return null
+    // Never repurpose a tab that left its registered site.
+    if (!Object.hasOwn(SITES, slot.site) || siteOfUrl(tab.pendingUrl || tab.url) !== slot.site) return null
     return { ...tab, site: slot.site }
   }))).filter(Boolean)
 }
@@ -74,11 +74,14 @@ async function closeTemporary(id) {
 }
 
 async function sweepTemporary() {
-  for (const id of temporaryTabs) await closeTemporary(id)
+  for (const id of temporaryTabs.keys()) await closeTemporary(id)
 }
 
 const startup = changeTabs(async () => {
-  for (const id of (await chrome.storage.session.get(TEMPORARY))[TEMPORARY] || []) temporaryTabs.add(id)
+  for (const entry of (await chrome.storage.session.get(TEMPORARY))[TEMPORARY] || []) {
+    const [id, site] = Array.isArray(entry) ? entry : [entry, null]
+    temporaryTabs.set(id, site)
+  }
   await sweepTemporary()
 })
 
@@ -89,9 +92,13 @@ async function withBackgroundTab(target, deadline, expired, use) {
     const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] })
     if (Date.now() >= deadline) return { error: 'send deadline reached' }
     // A single-tab site kills the second tab of a thread: free the READ tab first, the poller reopens it after the send.
-    if (SITES[siteOfTarget(target)].singleTab) await closeManaged({ target })
+    const site = siteOfTarget(target)
+    if (SITES[site].singleTab) {
+      if (await sending(site)) throw new Error('send tab still open')
+      await closeManaged({ target })
+    }
     const made = await chrome.tabs.create({ windowId: win.id, url: siteOf(target).url, active: false })
-    temporaryTabs.add(made.id)
+    temporaryTabs.set(made.id, site)
     try { await rememberTemporary() } catch (err) { await closeTemporary(made.id); throw err }
     return made
   }).catch((e) => ({ error: String(e.message).slice(0, 120) }))
@@ -106,22 +113,27 @@ async function withBackgroundTab(target, deadline, expired, use) {
   return { ...result, tabId: tab.id, tabClosed }
 }
 
+async function sending(site) {
+  for (const [id, owner] of temporaryTabs) {
+    if (owner && owner !== site) continue
+    const tab = await chrome.tabs.get(id).catch(err => {
+      if (!/No tab with id/i.test(err.message)) throw err
+      return null
+    })
+    if (tab) return true
+  }
+  return false
+}
+
 async function openManaged({ target }) {
   const { url, site } = siteOf(target)
   const managed = await managedTabs()
   // A READ tab must not open next to a SEND tab of a single-tab site: the site would close one of them.
-  if (SITES[site].singleTab) {
-    for (const id of temporaryTabs) {
-      const t = await chrome.tabs.get(id).catch(() => null)
-      if (t && siteOfUrl(t.pendingUrl || t.url) === site) return { state: 'queued', action: 'none', reason: 'sending' }
-    }
-  }
   const tab = managed.find((t) => t.site === site)
-  const ours = new Set(managed.map((t) => t.id))
-  const all = tab ? [] : await chrome.tabs.query({ windowType: 'normal' })
-  const d = budgetDecision({ normalTabs: all.filter((t) => !ours.has(t.id) && !temporaryTabs.has(t.id)).length, hasSiteTab: !!tab })
+  const d = budgetDecision({ hasSiteTab: !!tab, sending: SITES[site].singleTab && await sending(site) })
   if (d.reason === 'already-open') {
     if (showsTarget(tab.pendingUrl || tab.url, target)) return { action: 'already-open', tabId: tab.id }
+    if (tab.active) return { state: 'queued', action: 'none', reason: 'active' }
     await chrome.tabs.update(tab.id, { url })
     switchedAt.set(tab.id, Date.now())
     return { action: 'navigated', tabId: tab.id }
@@ -129,7 +141,12 @@ async function openManaged({ target }) {
   if (!d.open) return { state: 'queued', action: 'none', ...d }
   const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] })
   const made = await chrome.tabs.create({ windowId: win.id, url, active: false })
-  await remember([...managed.map(({ id, site }) => ({ id, site })), { id: made.id, site }])
+  try {
+    await remember([...managed.map(({ id, site }) => ({ id, site })), { id: made.id, site }])
+  } catch (err) {
+    await chrome.tabs.remove(made.id)
+    throw err
+  }
   await chrome.tabs.update(made.id, { autoDiscardable: false })
   switchedAt.set(made.id, Date.now())
   const [group] = await chrome.tabGroups.query({ title: GROUP, windowId: win.id })
@@ -181,6 +198,7 @@ async function closeManaged({ target, tabId }) {
     // Check registry membership even after a redirect.
     const tab = (await managedTabs()).find((item) => item.id === id)
     if (!tab) return { action: 'none', reason: 'not-managed', tabId }
+    if (tab.active || tab.status === 'loading') return { action: 'none', reason: 'busy', tabId: id }
     await chrome.tabs.remove(id)
     await remember((await mine()).filter((saved) => saved.id !== id))
     return { action: 'closed', tabId: id }
@@ -188,6 +206,7 @@ async function closeManaged({ target, tabId }) {
   const { site } = siteOf(target)
   const tab = await slotTab(site)
   if (!tab) return { action: 'none' }
+  if (tab.active || tab.status === 'loading') throw new Error('READ tab busy')
   await chrome.tabs.remove(tab.id)
   await remember((await mine()).filter((saved) => saved.id !== tab.id))
   return { action: 'closed', tabId: tab.id }
@@ -245,6 +264,7 @@ async function goto({ target, name = '' }) {
   const tab = await slotTab('grok')
   if (!tab) return open({ target })
   if (showsTarget(tab.pendingUrl || tab.url, target)) return { action: 'already-open', tabId: tab.id, ms: 0 }
+  if (tab.active) return { action: 'none', reason: 'active' }
   const t0 = Date.now()
   let why = 'no-name'
   if (name) {

@@ -1,11 +1,18 @@
-// Run: node skills/using-bot-agents/bridge/extension/budget.selfcheck.mjs
 import { budgetDecision } from './budget.js'
+import { SITES } from './target.js'
 import assert from 'node:assert/strict'
-const sites = new Set()
-for (const site of ['grok', 'dot']) {
-  assert.equal(budgetDecision({ normalTabs: 2, hasSiteTab: sites.has(site) }).open, true)
-  sites.add(site)
-  assert.deepEqual(budgetDecision({ normalTabs: 2, hasSiteTab: sites.has(site) }), { open: false, reason: 'already-open' })
+
+let cases = 0
+for (const site of Object.values(SITES)) {
+  for (const hasSiteTab of [false, true]) for (const send of [false, true]) {
+    const sending = !!site.singleTab && send
+    for (let normalTabs = 0; normalTabs <= 1024; normalTabs++) {
+      const r = budgetDecision({ normalTabs, hasSiteTab, sending })
+      assert.equal(r.open, !(hasSiteTab || sending))
+      assert.equal(r.reason, sending ? 'sending' : hasSiteTab ? 'already-open' : 'ok')
+      assert.equal(budgetDecision({ normalTabs, hasSiteTab: true, sending }).open, false)
+      cases++
+    }
+  }
 }
-assert.deepEqual(budgetDecision({ normalTabs: 3 }), { open: false, reason: 'normal-full', normalTabs: 3, limit: 3 })
-console.log('budget self-check: PASS')
+console.log('PASS READ admission:', cases)

@@ -231,6 +231,7 @@ ROUTES['POST /send'] = async function send(_t, _u, body) {
     try { keepReceipt(rid, receipt) } catch (e) { return { state: 'error', target, error: String(e.message) } }
     // Hold reply events until the sent cursor is recorded. Muse allows more time for the page to load.
     return await poller.exclusive(async () => {
+      poller.beforeSend(target)
       const r = await call('send', { target, text }, isThread(target) ? 90_000 : 65_000)
         .catch(e => ({ state: e.notSent ? 'ext-disconnected' : 'unconfirmed', error: String(e.message) }))
       const out = { target, ...r }
@@ -295,7 +296,7 @@ export function startBridge() {
     sock.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`)
     attach(sock)
   })
-  poller = startPoller({ dir: STATE_DIR, call, linked: () => !!link, audit })
+  poller = startPoller({ dir: STATE_DIR, call, linked: () => link?.generation, audit })
   for (const [rid, r] of Object.entries(receipts)) {
     if (r.state !== 'in-flight') continue
     const event = poller.sentEvent(r.attempt)

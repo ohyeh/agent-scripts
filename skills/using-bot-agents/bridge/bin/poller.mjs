@@ -5,10 +5,10 @@
 // Who watches a target: owners {owner: expiresAt}, 0 = until unwatched. A session that sends to a bot
 // owns it for SEND_TTL; a bot the sidebar shows working is owned by 'auto' for AUTO_TTL; `bawctl watch`
 // owns it as 'cli' until unwatched. A target with no owner left is dropped.
-import { appendFileSync, existsSync, readFileSync } from 'node:fs'
+import { appendFileSync, statSync, existsSync, readFileSync } from 'node:fs'
 import { SITES } from '../extension/target.js'
 import { loadJson, saveJson } from './json-store.mjs'
-import { afterSeq, awaiting, EMPTY_SETTLE_MS, freshSince, liveOwners, nextTarget, pageMessage, settled } from './poll-core.mjs'
+import { afterSeq, awaiting, coverage, EMPTY_SETTLE_MS, freshSince, liveOwners, nextTarget, pageMessage, settled } from './poll-core.mjs'
 
 const TICK_MS = 2000
 const SCAN_EVERY_MS = 10_000
@@ -26,13 +26,22 @@ export function startPoller({ dir, call, linked, audit }) {
   const watched = (site) => Object.keys(st.targets).filter(t => t.startsWith(site + ':'))
   st.seq ??= 0
   const badLines = new Set()
+  // Skip an idle cursor only after checking the same file and the last parsed sequence.
+  let snapshot
+  const fingerprint = () => {
+    const st = statSync(EVENTS, { throwIfNoEntry: false, bigint: true })
+    return st && [st.dev, st.ino, st.size, st.mtimeNs, st.ctimeNs].join(':')
+  }
   const logged = () => {
+    snapshot = undefined
+    const before = fingerprint()
     if (!existsSync(EVENTS)) return []
     const out = []
     for (const line of readFileSync(EVENTS, 'utf8').split('\n')) {
       if (!line) continue
       try { out.push(JSON.parse(line)) } catch { if (!badLines.has(line)) { badLines.add(line); audit({ ev: 'events-bad-line', line: line.slice(0, 120) }) } }
     }
+    if (before && before === fingerprint()) snapshot = { file: before, high: out.reduce((n, e) => Math.max(n, e.seq), 0) }
     return out
   }
   st.targets ??= {}
@@ -56,6 +65,8 @@ export function startPoller({ dir, call, linked, audit }) {
   }
   flushPending()
   const prev = {} // target -> last read
+  const lastOk = new Map()
+  let generation
   const lastStatus = {} // target -> last status kind, so a status is reported once
   const loading = new Set()
   let grok = { current: null, since: 0 }
@@ -116,6 +127,8 @@ export function startPoller({ dir, call, linked, audit }) {
   function drop(target, why) {
     delete st.targets[target]
     delete prev[target]
+    lastOk.delete(target)
+    delete stable[target]
     delete lastStatus[target]
     delete badSince[target]
     loading.delete(target)
@@ -141,8 +154,9 @@ export function startPoller({ dir, call, linked, audit }) {
     const state = o.tabId ? 'loading' : o.reason ? `no-tab: ${o.reason}` : 'no-tab'
     if (watched(site).length) {
       const recovering = o.tabId && noTab[site]?.state !== 'loading'
-      noTab[site] = { at, state }
-      for (const t of watched(site)) {
+      noTab[site] = { at, state, target }
+      for (const t of o.tabId ? [target] : watched(site)) {
+        if (!st.targets[t]) continue
         if (recovering) delete badSince[t]
         status(t, state)
       }
@@ -151,7 +165,9 @@ export function startPoller({ dir, call, linked, audit }) {
   }
 
   async function missingTab(site, target, now) {
-    if (now - (noTab[site]?.at ?? 0) > REOPEN_MS) {
+    const pending = noTab[site]
+    if (!pending || (pending.state === 'loading' && pending.target !== target) ||
+        now - pending.at >= (pending.state === 'no-tab: sending' ? TICK_MS : REOPEN_MS)) {
       const o = await openWatchedTab(site, target)
       audit({ ev: 'tab-reopen', target, ...o })
     }
@@ -163,7 +179,7 @@ export function startPoller({ dir, call, linked, audit }) {
     if (!Array.isArray(tabs)) return
     for (const t of tabs) {
       const site = t.site
-      if (site && watched(site).length) continue
+      if (t.active || t.loading || (site && watched(site).length)) continue
       // Give a manual open time to establish its watch.
       if (Date.now() - t.openedAt < 15_000) continue
       const r = await call('close', { tabId: t.tabId }).catch((e) => ({ state: 'error', error: String(e.message).slice(0, 120) }))
@@ -175,12 +191,14 @@ export function startPoller({ dir, call, linked, audit }) {
   function digest(target, r) {
     const w = st.targets[target]
     if (!w) return
+    if (!generation || generation !== linked()) return
     const p = prev[target]
     prev[target] = r
     if (r.state !== 'ok') return status(target, r.state)
-    readAt = r.at // every ok read counts, including one that finds no message
     // An empty read reports `no-messages` unless this target's first read has yet to baseline it (ledger F5).
     if (!r.msgs.length && ((w.cursor === undefined && !SITES[r.site]?.thread) || w.cursor?.length || w.sent)) return status(target, 'no-messages')
+    readAt = r.at
+    lastOk.set(target, { at: r.at, generation })
     status(target, 'ok')
     if (r.site === 'grok' && r.name && st.names[target.slice(5)] !== r.name) { st.names[target.slice(5)] = r.name; if (!w.name) w.name = r.name; save() }
     if (r.msgs.at(-1)?.who === 'user') w.userSeenAt ??= r.at
@@ -227,9 +245,9 @@ export function startPoller({ dir, call, linked, audit }) {
       digest(current, r)
     }
     const next = nextTarget(ws, current, since, now)
-    if (next !== current) {
-      rotations[site] = { current: next, since: now }
-      await missingTab(site, next, now)
+    if (next && next !== current && st.targets[next] === ws[next]) {
+      const state = await missingTab(site, next, now)
+      if (state === 'loading') rotations[site] = { current: next, since: now }
     }
   }
 
@@ -284,7 +302,11 @@ export function startPoller({ dir, call, linked, audit }) {
       return
     }
     delete noTab.grok
-    if (tab.loading) return Object.keys(ws).forEach((t) => status(t, 'loading'))
+    if (tab.loading) {
+      const target = Object.keys(ws).find(t => (tab.url || '').split(/[?#]/)[0].endsWith(t.slice(5)))
+      if (target) status(target, 'loading')
+      return
+    }
     if (/^https:\/\/grok\.com\/(sign-in|login)/.test(tab.url || '')) return Object.keys(ws).forEach((t) => status(t, 'auth-required'))
     // While a Grok tab is borrowed, scan the sidebar for work. A learn click may move the tab.
     if (await scan(now, tab)) tab = (await grokTab()) || tab
@@ -301,6 +323,7 @@ export function startPoller({ dir, call, linked, audit }) {
     if (next && next !== current && !tab.active) {
       const g = await call('goto', { target: next, name: nameOf(next) })
       audit({ ev: 'rotate', from: current, to: next, action: g.action, ms: g.ms })
+      if (!g.tabId || g.action === 'none') return
       ws[next].visitedAt = now
       delete prev[next]
       grok = { current: next, since: now }
@@ -313,11 +336,30 @@ export function startPoller({ dir, call, linked, audit }) {
     const now = Date.now()
     try {
       if (st.pending) flushPending()
-      if (!linked()) return
+      const live = linked()
+      if (!live) return
+      if (generation !== live) {
+        generation = live
+        readAt = 0
+        for (const t of Object.keys(st.targets)) {
+          delete prev[t]
+          delete stable[t]
+          delete badSince[t]
+          delete lastStatus[t]
+        }
+        loading.clear()
+        for (const site of Object.keys(noTab)) delete noTab[site]
+        for (const site of tickSites) lastRead[site] = 0
+      }
       prune(now)
-      for (const site of tickSites) await tickThreadSite(site, now)
+      const errors = []
+      for (const site of tickSites) {
+        try { await tickThreadSite(site, now) }
+        catch (e) { errors.push(site + ': ' + e.message) }
+      }
       const tabs = await call('tabs') // once per tick, after the reads, for grok and the idle release
-      await tickGrok(now, tabs); await releaseIdle(tabs)
+      try { await tickGrok(now, tabs) } finally { await releaseIdle(tabs) }
+      if (errors.length) throw new Error(errors.join(', '))
       pollError = null
     } catch (e) {
       const error = String(e.message || e).slice(0, 200)
@@ -336,7 +378,7 @@ export function startPoller({ dir, call, linked, audit }) {
       // grok: the poller moves the one tab to this bot in turn. A missing tab is opened now.
       if (!tabs.some((t) => t.site === site)) {
         const o = await openWatchedTab(site, target)
-        if (!o?.action) return { state: 'open-failed', target, owners: st.targets[target].owners, open: o }
+        if (!o?.tabId) return { state: 'open-failed', target, owners: st.targets[target].owners, open: o }
       }
       return { state: 'watching', target, owners: st.targets[target].owners }
     },
@@ -355,6 +397,13 @@ export function startPoller({ dir, call, linked, audit }) {
         while (busy) await new Promise((r) => setTimeout(r, 100))
         return await fn()
       } finally { held -= 1 }
+    },
+    beforeSend(target) {
+      const site = target.split(':')[0]
+      lastOk.delete(target)
+      if (!SITES[site]?.singleTab) return
+      delete noTab[site]
+      for (const t of watched(site)) lastOk.delete(t)
     },
     sentEvent(attempt) {
       if (st.pending) flushPending()
@@ -380,15 +429,20 @@ export function startPoller({ dir, call, linked, audit }) {
     nameOf,
     /** The log's last seq, without parsing the log unless a batch is pending. */
     seq: () => (st.pending ? (logged().at(-1)?.seq ?? 0) : st.seq),
-    list: () => Object.entries(st.targets).map(([t, w]) => ({ target: t, name: w.name, awaiting: !!w.awaiting, visitedAt: w.visitedAt || null, current: t === grok.current || Object.values(rotations).some((x) => x.current === t), owners: w.owners, status: loading.has(t) ? 'loading' : lastStatus[t] || null })),
+    list: () => Object.entries(st.targets).map(([t, w]) => ({
+      target: t, name: w.name, awaiting: !!w.awaiting, visitedAt: w.visitedAt || null,
+      current: t === grok.current || Object.values(rotations).some((x) => x.current === t),
+      owners: w.owners, lastOkAt: lastOk.get(t)?.at ?? null,
+      status: coverage(linked(), lastOk.get(t), lastStatus[t], loading.has(t), Date.now(), generation),
+    })),
     events(after = 0, limit = 200) {
-      // shortcut: reads the whole log per call; fine at a few thousand lines, rotate when it grows past ~5 MB.
-      const all = logged()
+      const idle = !st.pending && snapshot && after >= snapshot.high && snapshot.file === fingerprint()
+      const all = idle ? [] : logged()
       const events = afterSeq(all, after).slice(0, limit)
       const err = pollError || (scanError && Date.now() - scanError.since >= STUCK_MS ? { at: scanError.since, error: `sidebar: ${scanError.state}` } : null)
       // While a batch waits to be appended, the log ends earlier: never report a seq its log has not reached (ledger B1).
       const seq = st.pending ? (all.at(-1)?.seq ?? 0) : st.seq
-      return { seq, readAt: readAt || null, watched: Object.keys(st.targets).length, ...(err ? { pollError: err } : {}), ...(badLines.size ? { badLines: badLines.size } : {}), events }
+      return { seq, readAt: generation === linked() && readAt || null, watched: Object.keys(st.targets).length, ...(err ? { pollError: err } : {}), ...(badLines.size ? { badLines: badLines.size } : {}), events }
     },
   }
 }

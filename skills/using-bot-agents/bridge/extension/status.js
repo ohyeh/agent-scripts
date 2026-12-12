@@ -16,11 +16,11 @@ async function refresh() {
   const h = $('health')
   if (!m?.ok) { h.textContent = `bridge 沒有回應：${m?.error || '未知'}`; h.className = 'warn'; return }
   const s = m.result
-  h.className = s.health.ext === 'connected' ? 'ok' : 'warn'
+  h.className = s.health.ext === 'connected' && s.watches.every(w => w.status === 'ok') ? 'ok' : 'warn'
   h.textContent = `bridge pid ${s.health.pid} · extension ${s.health.ext} · 第 ${s.health.generation} 次連線${s.sending ? ` · 正在送訊息給 ${short(s.sending)}` : ''}`
   $('watches').replaceChildren(...(s.watches.length ? s.watches.map((w) => row(
     td(`${w.name || short(w.target)}${w.current ? '（分頁在這）' : ''}`),
-    td(w.status && w.status !== 'ok' ? w.status : w.awaiting ? '等回覆中' : '待命', w.status && w.status !== 'ok' ? 'warn' : ''),
+    td((w.status === 'ok' ? w.awaiting ? '等回覆中' : '待命' : w.status || '未核對') + (w.lastOkAt ? ` · ${Math.floor((Date.now() - w.lastOkAt) / 1000)} 秒前讀取` : ''), w.status === 'ok' ? '' : 'warn'),
     td(owners(w.owners), 'mono'),
   )) : [row(td('沒有 bot 在聽：送訊息、側欄顯示工作中，或 bawctl watch 才會加進來'))]))
   const now = Date.now()

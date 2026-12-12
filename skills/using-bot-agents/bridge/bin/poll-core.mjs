@@ -38,6 +38,15 @@ export function pageMessage(text) {
 
 export const afterSeq = (events, seq) => events.filter(e => e.seq > seq)
 
+export function coverage(live, ok, state, loading, now, pollGeneration) {
+  if (!live) return 'ext-disconnected'
+  if (live !== pollGeneration) return 'unverified'
+  if (state && state !== 'ok' && !loading) return state
+  if (!ok || ok.generation !== live) return 'unverified'
+  if (!(ok.at <= now && now - ok.at <= 300_000)) return 'stale'
+  return loading ? 'loading' : 'ok'
+}
+
 export function nextReceipts(receipts, id, receipt) {
   const next = { ...receipts }
   delete next[id]
@@ -48,7 +57,8 @@ export function nextReceipts(receipts, id, receipt) {
 
 /**
  * Pick the target the one grok tab should show next.
- * stay on `current` while it is awaiting (up to maxDwell); else the longest-unvisited awaiting target;
+ * After a minimum dwell, serve an overdue target before another awaiting target.
+ * Otherwise stay on the current awaiting target up to maxDwell, then serve the oldest awaiting target;
  * else round robin after `dwell` ms. `w` = {target: {awaiting, visitedAt}}.
  */
 export function nextTarget(w, current, since, now, { dwell = 15_000, maxDwell = 120_000 } = {}) {
@@ -56,8 +66,9 @@ export function nextTarget(w, current, since, now, { dwell = 15_000, maxDwell = 
   if (!ts.length) return null
   if (!current || !w[current]) return ts.sort((a, b) => (w[a].visitedAt || 0) - (w[b].visitedAt || 0))[0]
   const stayed = now - since
-  if (w[current].awaiting && stayed < maxDwell) return current
   const others = ts.filter((t) => t !== current).sort((a, b) => (w[a].visitedAt || 0) - (w[b].visitedAt || 0))
+  if (stayed >= dwell && others.length && now - (w[others[0]].visitedAt || 0) >= maxDwell) return others[0]
+  if (w[current].awaiting && stayed < maxDwell) return current
   const waiting = others.find((t) => w[t].awaiting)
   if (waiting) return waiting
   return stayed >= dwell && others.length ? others[0] : current
@@ -153,6 +164,14 @@ if (process.argv[2] === '--self-test') {
     assert.notDeepEqual(a, b)
   }
   const batch = Array.from({ length: 8 }, (_, i) => ({ seq: i + 1 }))
+  for (const live of [undefined, 1, 2]) for (const generation of [1, 2])
+    for (const age of [-1, 0, 299999, 300000, 300001]) for (const loading of [false, true])
+      for (const state of ['ok', 'challenge', 'tab-missing', 'stuck']) {
+        const result = coverage(live, { generation, at: 500000 - age }, state, loading, 500000, live)
+        assert.equal(result === 'ok', live === generation && age >= 0 && age <= 300000 && !loading && state === 'ok')
+        assert.notEqual(coverage(live, undefined, state, loading, 500000, live), 'ok')
+        assert.equal(coverage(2, { generation: 1, at: 1 }, state, loading, 2, 1), 'unverified')
+      }
   for (let stop = 0; stop <= batch.length; stop++) {
     assert.deepEqual([...batch.slice(0, stop), ...afterSeq(batch, stop)], batch)
   }
@@ -169,6 +188,20 @@ if (process.argv[2] === '--self-test') {
   assert.equal(nextTarget({ ...w, B: { awaiting: true, visitedAt: 2 } }, 'A', 0, 1_000), 'B')
   assert.equal(nextTarget({ ...w, A: { awaiting: true, visitedAt: 1 } }, 'A', 0, 60_000), 'A')
   assert.equal(nextTarget({ ...w, A: { awaiting: true, visitedAt: 1 } }, 'A', 0, 130_000), 'B')
+  // A pair of permanently awaiting threads must not starve a third thread.
+  for (let n = 1; n <= 8; n++) for (let mask = 0; mask < 2 ** n; mask++) {
+    const targets = Object.fromEntries(Array.from({ length: n }, (_, i) =>
+      ['t' + i, { awaiting: !!(mask & (1 << i)), visitedAt: 0 }]))
+    let current, since = 0
+    for (let now = 1; now <= 40; now++) {
+      const next = nextTarget(targets, current, since, now, { dwell: 1, maxDwell: 8 })
+      assert.ok(Object.hasOwn(targets, next))
+      if (current !== next) since = now
+      current = next
+      targets[current].visitedAt = now
+      if (now >= 8 + n) for (const t of Object.values(targets)) assert.ok(now - t.visitedAt <= 8 + n)
+    }
+  }
   assert.deepEqual(liveOwners({ cli: 0, a: 5, b: 20 }, 10, false), { cli: 0, b: 20 })
   assert.deepEqual(liveOwners({ a: 5 }, 10, true), { a: 5 }) // still working: kept past expiry
   assert.deepEqual(liveOwners(undefined, 10, false), {})
