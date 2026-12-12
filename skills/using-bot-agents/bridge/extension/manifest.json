@@ -1,34 +1,13 @@
 {
-  "manifest_version": 3,
-  "name": "bot-watch",
-  "version": "0.3.59",
+  "manifest_version": 3, "name": "bot-watch", "version": "0.3.60",
   "description": "Reads and sends on Grok, the ChatGPT dot, Muse, and Duet for the local bot-watch bridge.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3Jmu0Fx73xLtvP86cvtzQwMkjJiOO28Avsey6CTR4O6NjfNZSvv8UyWzvo33F8S9E0D/duRJhRZXNbH/3sisU4yF2SzQ0L3BL76fHEkoXmAAlgmbMgLhZN7gqW1e1rULmZAQT5EXAwFhqUw7fZvqy/uqxaI5c9HEcKDgys3I3HZhhPhQmVpGzd3Vl9Mlwh6aUwbyXjTQUjois98PhSkJw8Kr5AOMSg6PTejdJN/lV7WQ2c0uACiPLF+Y6ZfRLsGFbDIwOOztEVHH3JdpE7sJfD5gH6lAR4cPNmY8ADI/Xla3BT9ImULKNFlI0kKFNrzbwRjFJGD+SFufCDuBBf+NgwIDAQAB",
   "minimum_chrome_version": "116",
-  "permissions": [
-    "tabs",
-    "tabGroups",
-    "scripting",
-    "alarms",
-    "storage"
-  ],
-  "host_permissions": [
-    "https://grok.com/*",
-    "https://chatgpt.com/*",
-    "https://muse.ai/*",
-    "https://claude.ai/duet/*"
-  ],
-  "content_scripts": [
-    {
-      "matches": ["https://muse.ai/*"],
-      "include_globs": ["https://muse.ai/*#bot-watch-background"],
-      "js": ["muse-start.js"],
-      "run_at": "document_start",
-      "world": "MAIN"
-    }
-  ],
-  "background": {
-    "service_worker": "sw.js",
-    "type": "module"
-  }
+  "permissions": ["tabs", "tabGroups", "scripting", "alarms", "storage"],
+  "host_permissions": ["https://grok.com/*", "https://chatgpt.com/*", "https://muse.ai/*", "https://claude.ai/duet/*"],
+  "content_scripts": [{
+    "matches": ["https://muse.ai/*"], "include_globs": ["https://muse.ai/*#bot-watch-background"],
+    "js": ["muse-start.js"], "run_at": "document_start", "world": "MAIN"
+  }],
+  "background": { "service_worker": "sw.js", "type": "module" }
 }

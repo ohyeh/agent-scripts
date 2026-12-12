@@ -1,9 +1,9 @@
 ---
 name: using-bot-agents
 description: Read, watch, send tagged messages, and wait for replies from Grok bots, the ChatGPT dot, Muse, and Claude Duet through Google Chrome and the local bot-watch bridge (bot-watch). Use for Grok Bot, grok.com bots, NOVA, the agent front, the dot (chatgpt.com/dots), Muse (muse.ai), and Duet (claude.ai/duet). Excludes the grok-bot SSH host and the xAI API.
-allowed-tools: Bash(node:*), Bash(launchctl:*), Bash(bot-watch doctor), Bash(bot-watch health), Bash(bot-watch watches)
+allowed-tools: Bash(node:*), Bash(launchctl:*), Bash(bot-watch:*)
 metadata:
-  version: "2.5.5"
+  version: "2.6.0"
 ---
 
 # Using Grok, dot, Muse, and Duet through Chrome
@@ -16,15 +16,16 @@ second browser profile, never drive Arc (the owner's own browser).
 ```
 Chrome (owner's, logged in)            this Mac                          agents
  bot-watch extension  ──ws 127.0.0.1:39240──  bridge (LaunchAgent)  ←HTTP──  bot-watch
-  one READ tab per watched site,             poller: rotates each site's READ tab,
-  in a collapsed "bot-watch" group             settles replies, events.jsonl,
-                                               gated /send
+  1-slot READ tab across watched sites,       poller: rotates the 1 slot,
+  at index 0 in collapsed "bot-watch" group   settles replies, O(log N) events,
+                                              gated /send
 ```
 
-- The extension reads pages through the DOM on tabs it opened. Each watched site has one READ
-  tab in the collapsed `bot-watch` group. The poller releases the tab after the site's last watch
-  ends. Reuse the READ tab across target conversations. In single-slot mode, all sites share
-  one READ/SEND slot. Respect the browser's budget: when full, queue work instead of opening again.
+- The extension reads pages through the DOM on a single shared READ tab (`MAX_SLOTS = 1`) at
+  index 0 in the collapsed `bot-watch` group (`0.3.60+`). The poller rotates across all watched
+  sites and targets, pinning unsettled turns until two identical reads >= 1.5 s apart complete, and
+  releases the slot when the last watch ends. Respect the browser's budget (`Tab limit` / user tabs):
+  when full (`browser-cap`) or user-viewed (`owner-viewing` / `user-tab-open`), queue instead of looping.
 - Close temporary tabs after success, failure, or timeout. Verify closure by its owned tab ID.
   A collapsed group is not closure. Unknown ownership or closure is unverified, not permission to close.
 - Keep user tabs out of both paths. On single-tab sites, defer targets already open in an unowned tab.
