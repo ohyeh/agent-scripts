@@ -169,6 +169,19 @@ install_wrapper() {
   install -m 0755 "$WRAPPER_SRC" "$WRAPPER"
 }
 
+# gemini, agy and cursor launch the wrapper with args ["context-mode"], so that
+# name must resolve on PATH. The marketplace bundle is a stable absolute path;
+# a global npm install used to provide the name and died with its node version.
+install_cli_link() {
+  local bundle="${HOME}/.claude/plugins/marketplaces/context-mode/cli.bundle.mjs"
+  if [ ! -x "$bundle" ]; then
+    echo "WARN [context-mode-dir] no marketplace bundle at $bundle; skipping CLI link" >&2
+    return 0
+  fi
+  mkdir -p "${HOME}/.local/bin"
+  ln -sfn "$bundle" "${HOME}/.local/bin/context-mode"
+}
+
 write_cursor_mcp() {
   mkdir -p "${HOME}/.cursor"
   if [ ! -f "${HOME}/.cursor/mcp.json" ]; then
@@ -253,6 +266,7 @@ PY
 
 echo "==> pinning context-mode storage to $CANON"
 install_wrapper
+install_cli_link
 ensure_codex_mcp_env_section
 pin_toml "${HOME}/.codex/config.toml" "mcp_servers.context-mode.env"
 pin_toml "${HOME}/.codex/config.toml" "shell_environment_policy.set"

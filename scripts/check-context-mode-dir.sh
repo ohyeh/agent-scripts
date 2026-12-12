@@ -100,6 +100,14 @@ else
   say_pass "wrapper installed"
 fi
 
+# gemini, agy and cursor launch the wrapper with args ["context-mode"]; without
+# this name on PATH they fail at initialize, which the file checks above miss.
+if command -v context-mode >/dev/null 2>&1; then
+  say_pass "context-mode on PATH -> $(command -v context-mode)"
+else
+  say_fail "context-mode not on PATH (gemini/agy/cursor MCP args cannot resolve)"
+fi
+
 if [ -f "${HOME}/.codex/config.toml" ]; then
   if out="$(want_assignment "${HOME}/.codex/config.toml" "codex config.toml")"; then
     say_pass "$out"

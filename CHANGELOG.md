@@ -1,5 +1,19 @@
 # Changelog
 
+## context-mode-dir: the CLI name the gemini/agy/cursor MCP entries launch
+
+- Gemini, agy and Cursor launch the wrapper with `args: ["context-mode"]`, so that name must resolve
+  on PATH. It came from a global npm install whose symlink pointed at a plugin cache version that no
+  longer exists, and whose node version left the login PATH on 11-27. All three hosts failed at
+  `initialize` with `exec: context-mode: not found`; Codex was fine because its entry names an
+  absolute node and start.mjs.
+- `install-context-mode-dir.sh` now links `~/.local/bin/context-mode` to the marketplace bundle.
+  `check-context-mode-dir.sh` gains the missing gate: `command -v context-mode`, which the file-only
+  checks could not see.
+- Checked on the real host: installer idempotent (exit 0 twice); the gate passes live and exits 1
+  under `PATH=/usr/bin:/bin`; all four hosts answer `initialize` with version 1.0.169 and 11 `ctx_*`
+  tools.
+
 ## bot-agent-watch 0.21.14, bot-watch extension 0.3.59: site-based READ admission, per-conversation coverage
 
 - `nextTarget`: an overdue target is served before another awaiting one once the minimum dwell has
