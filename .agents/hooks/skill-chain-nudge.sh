@@ -32,7 +32,7 @@ if [ "$next" = none ]; then
 elif [ "$wait" = 1 ]; then
   c="station $S has no next station to start: $next. Its output is $art."
 else
-  c="when station $S ends, the next station is: $next. It takes $art. Start it in the same turn when its condition holds. Stop instead at a kernel hard-stop, a stop condition of $S, or the edge of the authorized scope."
+  c="After $S, use $art. Next: $next. Continue in scope when the condition holds. Use the built-in method if an optional skill is unavailable. Keep required gates, stop conditions and approval limits."
 fi
 jq -cn --arg c "[skill-chain] (using-decision-tree) $c If it does not apply, ignore this line silently." \
   '{hookSpecificOutput:{hookEventName:"PostToolUse", additionalContext:$c}}'

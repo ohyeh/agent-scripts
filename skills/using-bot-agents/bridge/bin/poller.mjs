@@ -8,7 +8,7 @@
 import { appendFileSync, statSync, existsSync, readFileSync } from 'node:fs'
 import { SITES } from '../extension/target.js'
 import { loadJson, saveJson } from './json-store.mjs'
-import { afterSeq, awaiting, coverage, EMPTY_SETTLE_MS, freshSince, liveOwners, nextTarget, pageMessage, settled } from './poll-core.mjs'
+import { afterSeq, anchorHash, awaiting, coverage, EMPTY_SETTLE_MS, freshSince, liveOwners, nextTarget, pageMessage, settled } from './poll-core.mjs'
 
 const TICK_MS = 2000
 const SCAN_EVERY_MS = 10_000
@@ -208,7 +208,8 @@ export function startPoller({ dir, call, linked, audit }) {
     if (w.cursor === undefined) {
       // Just sent by the bridge: the baseline ends at that message, so a reply that came before this first
       // read is still new. Not on the page yet: wait one more read (up to a minute).
-      const mine = w.sent ? r.msgs.findLastIndex((m) => m.who === 'user' && m.text === w.sent.text && m.h === w.sent.h) : -1
+      const mine = w.sent ? r.msgs.findLastIndex((m) => m.who === 'user' &&
+        (w.sent.anchor ? anchorHash(m) === w.sent.anchor : m.text === w.sent.text && m.h === w.sent.h)) : -1
       if (w.sent && mine < 0 && Date.now() - w.sent.at < 60_000) return
       // The pasted text never showed: the finished reply would become part of the baseline unseen (ledger F6).
       if (w.sent && mine < 0) status(target, 'send-not-seen')
@@ -413,7 +414,7 @@ export function startPoller({ dir, call, linked, audit }) {
     sent(target, ev) {
       const done = this.sentEvent(ev.attempt)
       if (done) return done.seq
-      const { sample, ...sentEv } = ev
+      const { sample, anchor, text: raw, ...sentEv } = ev
       const now = Date.now()
       const name = nameOf(target)
       const owner = ev.sid === '*' ? 'bcast' : ev.sid
@@ -422,8 +423,9 @@ export function startPoller({ dir, call, linked, audit }) {
       // The extension read the page just before its click: that transcript is the cursor, so a send cannot
       // hide a reply already on the page. No sample (or a cursor already set) keeps the old anchor guess.
       if (w.cursor === undefined && Array.isArray(sample)) { w.cursor = sample.slice(-KEEP); delete w.sent }
-      if (w.cursor === undefined) w.sent = { ...pageMessage(ev.text), at: now }
-      const { text, cut } = pageMessage(ev.text)
+      const message = pageMessage(raw ?? '')
+      if (w.cursor === undefined && (raw || anchor)) w.sent = { ...(anchor ? { anchor } : message), at: now }
+      const { text, cut } = message
       return commit([{ kind: 'sent', target, name, ...sentEv, text, ...(cut ? { cut } : {}) }], { ...st.targets, [target]: w })
     },
     nameOf,

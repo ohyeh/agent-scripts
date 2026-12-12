@@ -1,5 +1,6 @@
 // Pure logic of the poller: no I/O, so it runs under `node poll-core.mjs --self-test`.
 import { siteOfTarget } from '../extension/target.js'
+import { createHash } from 'node:crypto'
 
 const key = (m) => JSON.stringify([m.who, m.at || '', m.text, m.h, m.id])
 // A 0.20.0 cursor saved neither `cut` nor `h`; a missing hash on either side is the same message (ledger B2).
@@ -35,6 +36,9 @@ export function pageMessage(text) {
   for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0
   return { text: t.slice(0, 2000), cut: true, h: h.toString(36) }
 }
+
+// Match the extension's normalized and possibly clipped message without storing the prompt.
+export const anchorHash = ({ text, h }) => createHash('sha256').update(JSON.stringify([text, h])).digest('hex')
 
 export const afterSeq = (events, seq) => events.filter(e => e.seq > seq)
 
@@ -112,6 +116,9 @@ export function gateSend({ roles, rolesError, target, text }) {
 
 if (process.argv[2] === '--self-test') {
   const { strict: assert } = await import('node:assert')
+  assert.equal(anchorHash(pageMessage('one\n two')), anchorHash({ who: 'user', text: 'one two' }))
+  const prefix = 'a'.repeat(2000)
+  assert.notEqual(anchorHash(pageMessage(prefix + 'x')), anchorHash(pageMessage(prefix + 'y')))
   const { audienceOf } = await import('../../scripts/lib/core.ts')
   for (const sid of ['abcdef12', '01234567']) {
     assert.deepEqual([sid, '*', 'deadbeef'].map(tag => audienceOf(`[w:${tag}] reply`, sid)), ['mine', 'all', null])

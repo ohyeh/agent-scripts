@@ -19,6 +19,8 @@ for path in files:  # read all before SSH, so a bad path fails without a session
         codes.append(f.read())
 host, sid = os.environ.get("CU_HOST"), os.environ.get("CU_SID")
 local_socket = os.environ.get("CU_LOCAL_SOCKET")
+if host and local_socket:
+    sys.exit("FAIL codex-cu-remote: CU_HOST and CU_LOCAL_SOCKET are mutually exclusive")
 timeout_ms = int(os.environ.get("CU_TIMEOUT_MS", "90000"))
 if host:
     # sshd starts the command as a group leader, and exec keeps it, so $$ is the remote

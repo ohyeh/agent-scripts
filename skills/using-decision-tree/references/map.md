@@ -12,8 +12,9 @@ Loop-shaped work or a named recipe goes to the loops branch, which picks or
 bypasses; a fresh reviewer alone does not make a recipe. Not every skill is a
 link: tools, generators and constraint sets come from the map.
 `chain.tsv` holds the same edges, one row per skill; a hook prints the row when
-the skill loads. When a station ends, name the next station of its row and start it in the same
-turn with the artifact the row names. Stop at a kernel hard-stop, a stop
+the skill loads. Follow a suggested handoff only when its condition holds.
+Use the built-in method for optional skills that are unnecessary or unavailable.
+Stop at a kernel hard-stop, a stop
 condition of the current station, the edge of the authorized scope, or when
 the row's loop has closed.
 
@@ -25,14 +26,14 @@ the row's loop has closed.
 | Idea still fuzzy | `adhd` to diverge in parallel, `grilling` to stress-test, or neither → `unknowns-discovery` (its §2.1 lens and panel pass while the direction is open; a perspectives-only ask stops at the analysis) → the New feature row when implementation is authorized | scored survivors or confirmed decisions → stated defaults | the user confirms the direction |
 | Codebase hard to change | `improve-codebase-architecture` → the user picks a candidate → `grilling`, with `codebase-design` for the interface (terms unclear → `domain-modeling`) → `tdd` or implement → `defect-first-review` | ranked opportunities → interface and seam → tests and diff | the review has no confirmed finding |
 | Work too big for one session | `wayfinder` → each slice enters its own row (a slice that needs outside facts first runs `deep-research`) → `session-handoff` at each pause | map of slices → handoff doc | every slice is closed |
-| Docs for a project | `documentation-writing` → `stop-slop` → run every example | draft → clean draft | every example runs |
+| Docs for a project | Follow repo conventions, tighten inline and run every example. Use `documentation-writing` for structure or `stop-slop` for a dedicated edit when available | draft → checked examples | every example runs |
 | Reply draft for a teammate or a ticket | `match-my-writing-style` (the owner's voice card; it runs `stop-slop` on a plain reply), or `writing-artifacts` when the reply needs structure (it tightens its own text) → show the draft and stop; sending it is a kernel hard-stop. Voice samples from mail, Drive or chat, and background on the thread or event being answered, are read as the task needs, read-only, never written back | voice card → clean draft | the owner approves or sends it |
 | Pause or hand off | `session-handoff`; follow its Exit | handoff doc | the next session starts from the doc |
 
 Owner pointers (their chains stay with them): codebase-wide deepening →
 `improve-codebase-architecture`; interface, domain or visual design → the
 design branch; writing for people → `writing-artifacts`; CLI workers (built-in mod path, else hc, else tmux) →
-`using-tmux-agent-tools` → `delegation-templates` → this runtime's worker tool
+`using-tmux-agent-tools` → trunk §Delegation → this runtime's worker tool
 (first check which mod tools this runtime has loaded: with the tmux-agent mod, `mcp__tmux-agent__assign`, which picks hc or tmux itself, then `hc send` or `tell`; without one, an hc terminal started by hand; else `tmux-agent-commander assign`); loops and
 recipes → the loops branch; a skill edit →
 `skill-creator` (draft, eval), then rule `maintenance` §1 (exact diff, approval)
@@ -56,7 +57,7 @@ output feeds.
 |---|---|---|
 | diverge in parallel under different cognitive frames | `adhd` | Skill() |
 | stress-test a plan or decision in frontier rounds | `grilling` | Skill() |
-| pick a flow when the situation is fuzzy or cross-domain | `references/intent.md` Q2 | manual |
+| pick a flow when the situation is fuzzy or cross-domain | trunk §Discovery and `references/intent.md` §Built-in method | manual |
 | surface the map/territory gap in unfamiliar territory | `unknowns-discovery` | Skill() |
 | see an open decision through five lenses and a five-role panel, inline (one model; `adhd` for parallel branches) | `unknowns-discovery` §2.1 | Skill() |
 | build a throwaway prototype to answer a design question | `prototype` | Skill() |
@@ -87,7 +88,7 @@ output feeds.
 | I need to… | Skill | Mode |
 |---|---|---|
 | run a CLI as a worker (built-in mod path, else hc, else tmux), or decide inline versus worker | `using-tmux-agent-tools` | Skill() |
-| write any worker brief (GOAL/ACCEPTANCE/REPORT) | `delegation-templates` | Skill() |
+| write a worker brief with multiple owners, evidence sources or reporting channels | `delegation-templates` | Skill() |
 | drive tmux workers: mechanics and wrappers | `tmux-agent-tools` | via-router |
 | plan and run an explicitly orchestrated agent workflow | `codex-dynamic-workflows` | Skill() |
 

@@ -116,7 +116,7 @@ If only stills are available, report motion as unverified.
   its own deal. Inline, no fanout; the mockup has no Gate 0 and no round, so the shared
   cap of three stays as it is.
 - **Dispatch**: worker dispatch (built-in mod path, else hc, else tmux) goes through `using-tmux-agent-tools`; worker
-  prompts come from `delegation-templates`; tiers per rule `model-dispatch`
+  prompts follow the trunk's Delegation section. Use tiers from `model-dispatch`
   §4–§5, reviewer independence §6. Fanout and dialogue need the user's exact
   authorization. Worker-prompt addendum: "DESIGN CONTEXT: read
   `{repo}/DESIGN.md` first; conform to its tokens. SKILL: read and follow

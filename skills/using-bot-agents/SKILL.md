@@ -1,9 +1,9 @@
 ---
 name: using-bot-agents
 description: Read, watch, send tagged messages, and wait for replies from Grok bots, the ChatGPT dot, Muse, and Claude Duet through Google Chrome and the local bot-watch bridge (bot-watch). Use for Grok Bot, grok.com bots, NOVA, the agent front, the dot (chatgpt.com/dots), Muse (muse.ai), and Duet (claude.ai/duet). Excludes the grok-bot SSH host and the xAI API.
-allowed-tools: Bash(node:*), Bash(launchctl:*)
+allowed-tools: Bash(node:*), Bash(launchctl:*), Bash(bot-watch doctor), Bash(bot-watch health), Bash(bot-watch watches)
 metadata:
-  version: "2.5.4"
+  version: "2.5.5"
 ---
 
 # Using Grok, dot, Muse, and Duet through Chrome

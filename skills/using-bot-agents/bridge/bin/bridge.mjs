@@ -25,14 +25,14 @@ import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { homedir } from 'node:os'
 import { isThread, targetUrl } from '../extension/target.js'
-import { gateSend, HEADER_RE, nextReceipts } from './poll-core.mjs'
+import { anchorHash, gateSend, HEADER_RE, nextReceipts, pageMessage } from './poll-core.mjs'
 import { loadJson, saveJson } from './json-store.mjs'
 import { startPoller } from './poller.mjs'
 
 const PORT = Number(process.env.BOT_WATCH_BRIDGE_PORT || 39240)
 const EXT_ID = process.env.BOT_WATCH_EXT_ID || 'ookgljfkcljjcingkggiidnkkmmpknfm' // from manifest.json "key"
 const ORIGIN = `chrome-extension://${EXT_ID}`
-const STATE_DIR = `${homedir()}/.claude/bot-agent-watch`
+const STATE_DIR = process.env.BOT_WATCH_STATE_DIR || `${homedir()}/.claude/bot-agent-watch`
 const CALL_MS = 15_000
 const MAX_FRAME = 8 << 20
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
@@ -223,7 +223,8 @@ ROUTES['POST /send'] = async function send(_t, _u, body) {
     return send(_t, _u, body)
   }
   if (!link) return { state: 'ext-disconnected', target } // nothing typed: no receipt (review: L1 r2 F1)
-  const receipt = { state: 'in-flight', target, digest, sid, attempt: randomUUID(), at: new Date().toISOString() }
+  const receipt = { state: 'in-flight', target, digest, sid, attempt: randomUUID(), at: new Date().toISOString(),
+    anchor: anchorHash(pageMessage(text)) }
   let finish
   try {
     const finished = new Promise(resolve => { finish = resolve })
@@ -300,12 +301,17 @@ export function startBridge() {
   for (const [rid, r] of Object.entries(receipts)) {
     if (r.state !== 'in-flight') continue
     const event = poller.sentEvent(r.attempt)
+    // The click may have happened. Restore the watch without sending again.
+    const seq = event?.seq ?? poller.sent(r.target, {
+      sid: r.sid, requestId: rid, state: 'unconfirmed', attempt: r.attempt, anchor: r.anchor,
+    })
     keepReceipt(rid, {
       state: event?.state ?? 'unconfirmed',
       target: r.target,
       digest: r.digest,
       at: r.at,
-      ...(event ? { seq: event.seq } : { why: 'bridge stopped during the send' }),
+      seq,
+      ...(!event && { why: 'bridge stopped during the send' }),
     })
   }
   server.listen(PORT, '127.0.0.1', () => audit({ ev: 'listen', port: PORT, pid: process.pid }))

@@ -15,7 +15,9 @@ Other skills can deepen the work. No installation or lock file is required.
 2. Read `references/index.md`. Choose the outcome first. Apply a loop only
    when the task needs repeated checks. Use the selected branch's built-in
    method even when this is the only skill available.
-3. Use the member tables as optional extensions. Check only relevant names
+3. Stay with the built-in method when it covers the task and its checks.
+   Select an available specialist for a missing capability, domain constraint
+   or verification step. Check only relevant names
    against this turn's capabilities. A lock entry records provenance only.
    Read a selected skill before use. Respect manual invocation restrictions.
    Never install, register or dispatch anything just to complete a route.
@@ -23,6 +25,7 @@ Other skills can deepen the work. No installation or lock file is required.
    acceptance checks. Report material limits. Never simulate a required tool,
    approval, independent reviewer or receipt. Finish independent work and name
    the blocked part. A named method or mandatory gate still binds.
+   Deliver the requested work, not just the route or a list of steps.
 
 ## Discovery
 
@@ -30,6 +33,7 @@ Separate explicit requirements, facts you can check and decisions only the
 user can make. Look for a working example and a counterexample. State a
 reversible default and proceed. Ask when the choice changes scope, risk or
 acceptance and evidence cannot settle it. Follow all approval gates.
+For unresolved trade-offs across domains, consider `unknowns-discovery`.
 
 ## Delegation
 
@@ -38,6 +42,8 @@ authority, inputs, file ownership, model and effort limits, ACCEPTANCE and
 REPORT. Include a real check, a case that should fail, evidence location,
 stop condition and next owner. Resolve models from the live dispatch rules.
 Check the worker's first action and verify the result independently.
+For multiple owners, evidence sources or reporting channels, consider
+`delegation-templates`. The brief and authorization still apply without it.
 
 ## Four stages
 
