@@ -33,9 +33,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/apple-design/SKILL.md",
-      "skillFolderHash": "3faad6abfb3d0d30da1390651bd102f74318de86",
+      "skillFolderHash": "2c7cd38f7c24b7300cd4d724ae1179e92fab72bd",
       "installedAt": "2026-07-18T20:47:41.108Z",
-      "updatedAt": "2026-12-10T14:09:30.459Z"
+      "updatedAt": "2026-12-13T22:03:16.791Z"
     },
     "archify": {
       "commit": "fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f",
@@ -143,9 +143,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
       "skillPath": "skills/diagram-design/SKILL.md",
-      "skillFolderHash": "61e8f0639dd2c57a512a0b61202780a1e70a8bec",
+      "skillFolderHash": "b8712dcfa8b622a62ffbf950b3f1d732befa827d",
       "installedAt": "2026-08-13T03:09:56.853Z",
-      "updatedAt": "2026-12-12T09:38:40.883Z"
+      "updatedAt": "2026-12-13T22:03:25.059Z"
     },
     "documentation-writing": {
       "source": "nilecui/skillsbase",
