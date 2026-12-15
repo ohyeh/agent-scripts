@@ -230,18 +230,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "skillFolderHash": "c245a6074e9487be0b672a7590c62a27d3e132b8",
+      "skillFolderHash": "7ca1e37cae01e88e2eb298743607d8a04b41b223",
       "installedAt": "2026-07-18T20:48:31.460Z",
-      "updatedAt": "2026-12-10T21:15:04.951Z"
+      "updatedAt": "2026-12-15T22:07:20.345Z"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "skillFolderHash": "008e786d49ce1d7deac4d74ca3c39e95741d44a9",
+      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
       "installedAt": "2026-07-18T20:49:31.167Z",
-      "updatedAt": "2026-12-05T01:28:45.446Z"
+      "updatedAt": "2026-12-15T22:07:07.389Z"
     },
     "maintain-verification-skill": {
       "source": "backnotprop/pstack",
@@ -315,9 +315,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
       "skillPath": "skills/security-audit/SKILL.md",
-      "skillFolderHash": "c6fdebdf88c1098f17d5c1943f3c548547b20d56",
+      "skillFolderHash": "c84851562c857e20cfa80ed59bf5f5f10e336119",
       "installedAt": "2026-11-07T04:16:13.381Z",
-      "updatedAt": "2026-12-10T14:09:50.627Z"
+      "updatedAt": "2026-12-15T22:07:25.695Z"
     },
     "session-handoff": {
       "source": "ohyeh/agent-scripts",
