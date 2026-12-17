@@ -449,6 +449,7 @@ hook_install() {
   fi
 }
 hook_install "$SRC/.agents/hooks/claude-version-sentinel.sh"
+hook_install "$SRC/.agents/hooks/duet-mirrors-pointer.sh"
 hook_install "$SRC/.agents/hooks/session-title-sentinel.sh"
 hook_install "$SRC/.agents/hooks/bol-prompt-gate.sh"
 hook_install "$SRC/.agents/hooks/subagent-ledger.sh"
@@ -499,6 +500,7 @@ tmp_settings="$(mktemp)"
 # otherwise run it a second time next to its ~/.cursor/hooks.json copy.
 jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
    --arg vs "\"\$HOME/.agents/hooks/claude-version-sentinel.sh\"" \
+   --arg duet "\"\$HOME/.agents/hooks/duet-mirrors-pointer.sh\"" \
    --arg ts "\"\$HOME/.agents/hooks/session-title-sentinel.sh\"" \
    --arg bolold "\"\$HOME/.agents/hooks/bol-prompt-warn.sh\"" \
    --arg bol "\"\$HOME/.agents/hooks/bol-prompt-gate.sh\"" \
@@ -572,6 +574,7 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
   | wrapBare
   | dedupeFleet
   | ensure("SessionStart"; $vs)
+  | ensure("SessionStart"; $duet)
   | retire("Stop"; $only + " " + $ts)   # moved 2026-11-24: Stop systemMessage never reached the model
   | ensure("UserPromptSubmit"; $ts)
   | ensureMatched("PreToolUse"; "Agent"; $bol)
@@ -771,7 +774,7 @@ if [ -d ~/.grok ]; then
   apply "$t" ~/.grok/hooks/agent-scripts.json hooks
 fi
 
-for h in claude-version-sentinel session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate deny-replay-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit agent-device-target-gate tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
+for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate deny-replay-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit agent-device-target-gate tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
   if [ ! -x ~/.agents/hooks/$h.sh ] || ! grep -q "$h" "$SETTINGS"; then
     echo "FAIL [hooks] $h.sh not installed or not registered in settings.json" >&2
     exit 1

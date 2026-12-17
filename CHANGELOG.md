@@ -1,5 +1,13 @@
 # Changelog
 
+## duet-mirrors-pointer: SessionStart points Claude Code at the Duet A-zone mirror
+
+- Owner 2026-12-17: 「能弄一個 hook 是提醒 session start 去找 agent_automation/duet-mirrors/INDEX.md 就好？」
+  Local sessions never read the Duet preferences: no kernel line or rule named the mirror.
+- `.agents/hooks/duet-mirrors-pointer.sh` prints the INDEX.md path and the precedence line when the
+  clone exists, and nothing otherwise. deploy.sh installs it, registers it under SessionStart in
+  `~/.claude/settings.json`, and fails if it is missing.
+
 ## context-mode-dir: the CLI name the gemini/agy/cursor MCP entries launch
 
 - Gemini, agy and Cursor launch the wrapper with `args: ["context-mode"]`, so that name must resolve
