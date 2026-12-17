@@ -1,5 +1,12 @@
 # Changelog
 
+## using-bot-agents 2.7.0: read first, short setup messages, wait after every send
+
+- Owner 2026-12-17, three corrections in one session: a reply went unseen because no wait ran after
+  a send; a proposal ignored what the owner and the bot had already settled in the channel (second
+  time); a long credential explanation made the bot refuse its token and broke the doorbell.
+- The Send section gains "Before and after a send", which covers codex-cu and agent-chat paths too.
+
 ## duet-mirrors-pointer: SessionStart points Claude Code at the Duet A-zone mirror
 
 - Owner 2026-12-17: 「能弄一個 hook 是提醒 session start 去找 agent_automation/duet-mirrors/INDEX.md 就好？」

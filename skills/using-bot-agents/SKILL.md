@@ -3,7 +3,7 @@ name: using-bot-agents
 description: Read, watch, send tagged messages, and wait for replies from Grok bots, the ChatGPT dot, Muse, and Claude Duet through Google Chrome and the local bot-watch bridge (bot-watch). Use for Grok Bot, grok.com bots, NOVA, the agent front, the dot (chatgpt.com/dots), Muse (muse.ai), and Duet (claude.ai/duet). Excludes the grok-bot SSH host and the xAI API.
 allowed-tools: Bash(node:*), Bash(launchctl:*), Bash(bot-watch:*)
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
 ---
 
 # Using Grok, dot, Muse, and Duet through Chrome
@@ -159,6 +159,17 @@ target `roles.json` does not name is read-only for a session; sending is by role
 `~/.claude/bot-agent-watch/roles.json` is read by the bridge at each send (`$BOT_WATCH_ROLES` in the
 bridge's own environment, not the caller's). It stays on the machine: UUIDs differ per account
 and this repo is public. Send tests go to `sandbox` only, never to a working conversation.
+
+**Before and after a send.** These apply to every path to a bot, including codex-cu and an
+agent-chat room:
+
+- Before you propose or send, read the bot's conversation and every channel or room where the owner
+  and the bot already discussed the topic. Do not ask again what they already settled.
+- Send a setup or rule message as one message of at most 5 lines. Say where a credential is (for
+  example, the owner's announcement). Do not explain how credentials work.
+- In the same turn as the send, start a background wait for the reply: `bot-watch ask`, or
+  `bot-watch wait`. A path outside the bridge needs its own poll of the room or page. A send with
+  no wait is not finished.
 
 ## Message format
 
