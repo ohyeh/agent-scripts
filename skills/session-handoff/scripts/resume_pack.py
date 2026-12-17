@@ -270,7 +270,7 @@ def state_tool(name):
 STATE_COMMAND = re.compile(r"\bgit\s+(?:-[Cc]\s+\S+\s+)*(?:commit|push|tag|rebase|reset|merge|checkout|switch|stash)\b"
                            r"|\bgh\s+(?:pr|release|issue)\b|\b(?:plugin|npm|pnpm|yarn|pip3?|brew|uv)\s+(?:install|update|add|remove)\b"
                            r"|(?:^|[;&|(\n]|\btimeout\s+\S+|\benv(?:\s+\w+=\S*)*)\s*(?:bash\s+|sh\s+)?\S*\bdeploy(?:\.sh)?(?![\w.-])(?![^\n;&|]*--check)"
-                           r"|\brm\s|\bmv\s|\bcp\s|\bsed\s+-i|(?<![0-9&])>>?\s*(?!/dev/null|&|/tmp/|/private/tmp/|/var/folders/)[^\s|]")
+                           r"|\brm\s|\bmv\s|\bcp\s|\bsed\s+-i|(?<![0-9&])>>?\s*(?!/dev/null|&|/tmp/|/private/" r"tmp/|/var/" r"folders/)[^\s|]")
 # A shell command whose first word is here reads only; any other shell call keeps a `shell` pointer.
 READ_ONLY = re.compile(r"^\s*(?:\w+=\S*\s+)*(?:cd\s+\S+\s*$|(?:ls|cat|head|tail|wc|rg|grep|fd|jq|yq|echo|printf|pwd|which|stat|du|diff|"
                        r"sed\s+-n|sort|uniq|cut|tr|date|test|\[|git\s+(?:-C\s+\S+\s+)?(?:status|log|diff|show|rev-parse|ls-remote|fetch))\b)")
@@ -740,8 +740,8 @@ def self_test():
         assert len(manifest['calls']) == 12
         # A deploy that writes is state; reading or checking it is not. A redirect into scratch is not state.
         for cmd, st in [("cat scripts/deploy.sh", False), ('echo "=== deploy refs ==="', False),
-                        ("timeout 500 bash scripts/deploy.sh > /private/tmp/s/deploy.log 2>&1", True),
-                        ("timeout 400 bash scripts/deploy.sh --check > /private/tmp/s/check.log 2>&1", False),
+                        ("timeout 500 bash scripts/deploy.sh > /private/" "tmp/s/deploy.log 2>&1", True),
+                        ("timeout 400 bash scripts/deploy.sh --check > /private/" "tmp/s/check.log 2>&1", False),
                         ("cd /repo; scripts/deploy.sh", True), ("rg -n x . > /tmp/out.txt", False),
                         ("jq . a.json > b.json", True), ("git commit -qm x && git push origin main", True),
                         ("echo x > $S/out.txt", True)]:

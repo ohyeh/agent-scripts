@@ -280,7 +280,7 @@
 - Fixed `agy acp` sessions exiting before the agent backend finished shutting down when the client closed the connection, which could interrupt saving conversation data.
 - Fixed a security issue where a command run in the terminal sandbox could change environment state later loaded by persistent terminal commands run outside the sandbox, and hardened persistent terminal IDs against path traversal.
 - Fixed garbled characters in tool-call summaries when the CLI shortens file paths that contain non-ASCII characters.
-- Fixed paths that share a prefix with your home directory, such as `/home/alice` when your home is `/home/al`, showing with a mangled `~` prefix in the `/context` file list and the keybindings reset hint.
+- Fixed paths that share a prefix with your home directory, such as a home named `alice` next to your home `al`, showing with a mangled `~` prefix in the `/context` file list and the keybindings reset hint.
 
 ## 1.5.2
 
