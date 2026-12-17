@@ -18,7 +18,9 @@ This repo is one layer of a maintained ecosystem, not the whole of it. The ecosy
 three repos: this one, `ohyeh/tmux-agent-tools` (worker lifecycle) and
 `ohyeh/context-mode-local-insight` — plus the deployment surface it feeds
 (`~/.claude/CLAUDE.md` + `~/.codex/AGENTS.md`, `~/.agents/rules/`). Projects that merely install
-skills at a pinned version are consumers, not members.
+skills at a pinned version are consumers, not members. Weekly retro products live in the private
+`ohyeh/agent_automation` under `retro/<ISO-week>/`; this public repo keeps only the agenda and the
+measurement scripts.
 
 Rules for any discussion or change here:
 

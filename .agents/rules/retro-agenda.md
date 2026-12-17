@@ -9,8 +9,8 @@
 ## 不變式
 
 - 真相源是 GitHub remote（`gh api`、fetch 後的 log）；本地 clone 僅作線索。
-- 產物必須寫入 `agent-scripts/evals/retro-metrics/<ISO-week>/`，至少包含 `plan.md`、`motions.md`、`retro-report.md`、`next-week-backlog.md`。
-- `.gitignore` 忽略 `evals/retro-metrics/*`（`*.py` 例外進版控）；報告與量測檔只存在執行機。
+- 產物寫入私有 repo `agent_automation/retro/<ISO-week>/`，收尾時 commit 並 push `main`，至少包含 `plan.md`、`motions.md`、`retro-report.md`、`next-week-backlog.md`。原始 session 副本（`replay/`、`pack/`、`slices/`）與逾 1 MB 的檔只留在執行機。
+- 量測腳本留在 agent-scripts `evals/retro-metrics/*.py`；進 agent-scripts 的內容仍照公開衛生規則。
 - 開跑前必須在 `plan.md` 寫定窗口；終點必須是過去的時間，下一輪從該終點接續。
 - 每個手動查核數字必須附執行指令與輸出；每個 0 值必須附更寬窗口的正例對照，缺一標記 `UNCONFIRMED`。
 - 公開衛生：產物只寫機器鍵（`local-mbp14`、`remote-44`、`macmini`），不得出現 SSH 別名、IP、主機名、使用者名或憑證。
