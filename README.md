@@ -21,7 +21,8 @@ incrementally per a frozen, second-model-reviewed implementation plan. Key conte
   `delegation-templates.md` and `unknowns-discovery.md` are
   deliberately not carried over as rule files — their skills above are canonical instead.
 - `scripts/scrub.sh` — the pre-push secret/path/hostname/Tailscale-IP/commit-metadata scrub that
-  must PASS before any push to this repo's remote.
+  must PASS before any push to this repo's remote. The agent runs it itself before each push (under
+  a second); never hand it to the owner. `SCRUB_HISTORY=1` adds the slow full-history audit.
 
 For an agent that cannot use the deploy script — a web agent, or anything that was
 previously handed a ZIP or a Drive folder — the bootstrap prompt is a single URL:
