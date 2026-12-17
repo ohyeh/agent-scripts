@@ -341,7 +341,7 @@
     },
     "session-handoff": {
       "installedAt": "2026-07-18T20:48:39.017Z",
-      "skillFolderHash": "61a1bbf8d497c5c529f995f19adbe96c85f4e3cf",
+      "skillFolderHash": "7bed8e27c8be75881a214b02dedd4ba88869f0c6",
       "skillPath": "skills/session-handoff/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -425,12 +425,12 @@
     },
     "using-bot-agents": {
       "installedAt": "2026-09-04T08:30:33.000Z",
-      "skillFolderHash": "4c85479ec12fd06fd21dc1cda580de9720dc5181",
+      "skillFolderHash": "8484685983aca77d4098b8e74ab58b7f2f54db09",
       "skillPath": "skills/using-bot-agents/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
-      "updatedAt": "2026-12-09T16:45:00.000Z"
+      "updatedAt": "2026-12-17T16:24:41.000Z"
     },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
