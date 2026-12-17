@@ -7,7 +7,7 @@
 # with HOST_RE (hostnames + Tailscale 100.x IPs) + commit-metadata check."
 #
 # Scans the index (`git grep --cached`) and every commit this push would
-# publish (`origin/main..HEAD`); secrets are scanned across ALL history.
+# publish (`origin/main..HEAD`); SCRUB_HISTORY=1 also scans ALL history.
 # Other patterns over already-published history are REPORTED as debt
 # (history-*.txt), not blocked -- scope ruling 2026-09-15, see `git show 97e4b0d^:.agents/rules/lessons.md`. Exits 0 only on a
 # clean scan; any match, any unexpected `git grep` exit code, a dirty
@@ -64,7 +64,8 @@ HOST_RE='(oh''YEHs|MB''P|Mac''Book''Pro|Mac-''Mini|25006''93-paul|25006931Pa''ul
 TAILSCALE_RE='100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.'
 
 # --- W4 extension: the private company email this fleet must never publish ---
-PRIVATE_EMAIL_RE='paulyeh@econcord\.com\.tw'
+# The whole company domain, split so this file holds no address: any mention blocks.
+PRIVATE_EMAIL_RE='econ''cord\.com\.tw'
 
 # --- W42-3 addition: home paths in Claude's encoded project-key form
 #     (`/x/y` becomes `-x-y`), which PATH_RE cannot see ---
@@ -83,11 +84,17 @@ if git -C "$REPO" rev-parse --verify -q origin/main >/dev/null; then
 else
   git -C "$REPO" rev-list --all > "$EVIDENCE/scrub-commits.txt"
 fi
-git -C "$REPO" rev-list --all > "$EVIDENCE/history-commits.txt"
+# Owner 2026-12-17: a full-history scan on every push wastes time; SCRUB_HISTORY=1 opts in.
+if [ "${SCRUB_HISTORY:-0}" = 1 ]; then
+  git -C "$REPO" rev-list --all > "$EVIDENCE/history-commits.txt"
+else
+  cp "$EVIDENCE/scrub-commits.txt" "$EVIDENCE/history-commits.txt"
+fi
 
 set +e
-git -C "$REPO" grep -nEI "$SECRET_RE"        $(cat "$EVIDENCE/history-commits.txt") -- . > "$EVIDENCE/secret-scan.txt";        secret_rc=$?
-for kind in path host tailscale private-email encoded-home; do
+: > "$EVIDENCE/secret-scan.txt"; secret_rc=1
+[ -s "$EVIDENCE/history-commits.txt" ] && { git -C "$REPO" grep -nEI "$SECRET_RE" $(cat "$EVIDENCE/history-commits.txt") -- . > "$EVIDENCE/secret-scan.txt"; secret_rc=$?; }
+[ "${SCRUB_HISTORY:-0}" = 1 ] && for kind in path host tailscale private-email encoded-home; do
   case "$kind" in path) re="$PATH_RE";; host) re="$HOST_RE";; tailscale) re="$TAILSCALE_RE";; private-email) re="$PRIVATE_EMAIL_RE";; encoded-home) re="$ENCODED_HOME_RE";; esac
   git -C "$REPO" grep -nEI -e "$re" $(cat "$EVIDENCE/history-commits.txt") -- . > "$EVIDENCE/history-$kind-scan.txt"
   printf '%s history hits: %s (non-blocking debt)\n' "$kind" "$(wc -l < "$EVIDENCE/history-$kind-scan.txt" | tr -d ' ')"
@@ -139,9 +146,10 @@ test ! -s "$EVIDENCE/extra-scan.txt"
 
 # --- W4 extension: commit-metadata scan ---
 # Author/committer name+email over every commit, checked against every
-# pattern above. Every commit must carry either the accepted local identity,
-# JENHAO YEH <ohyeh0412@gmail.com> (user-approved 2026-07-17), or the exact
-# GitHub-authored identity produced when that same user's PR is merged.
+# pattern above. Every commit must carry either the accepted local identity
+# (user-approved 2026-07-17) or the exact GitHub-authored identity produced when
+# that same user's PR is merged. Both are stored as sha256 of "%an %ae %cn %ce",
+# so this file holds no address and an agent can run the scrub.
 # Any commit with any other identity blocks the scrub.
 git -C "$REPO" log --format='%H %an %ae %cn %ce' $(cat "$EVIDENCE/scrub-commits.txt") --no-walk 2>/dev/null > "$EVIDENCE/commit-metadata.txt" || : > "$EVIDENCE/commit-metadata.txt"
 
@@ -159,15 +167,15 @@ set -e
 test "$msg_rc" -eq 1
 test ! -s "$EVIDENCE/commit-messages-flagged.txt"
 
-LOCAL_IDENTITY='JENHAO YEH ohyeh0412@gmail.com JENHAO YEH ohyeh0412@gmail.com'
-GITHUB_MERGE_IDENTITY='JENHAO YEH ohyeh@users.noreply.github.com GitHub noreply@github.com'
+LOCAL_IDENTITY_SHA=04be691cf2857a0798315b9f050222dee7e7a4dd9d437b13959907d7ffc23cb0
+GITHUB_MERGE_IDENTITY_SHA=ea4dd9a3892f44b0cf71bc8d1a97adbc01ded1e88ff79c4a719c30593e0a06c8
 sort -u "$EVIDENCE/commit-metadata.txt" > "$EVIDENCE/commit-metadata-unique.txt"
 : > "$EVIDENCE/commit-metadata-unexpected.txt"
 while IFS= read -r line; do
   test -z "$line" && continue
   identity="${line#* }"
-  case "$identity" in
-    "$LOCAL_IDENTITY"|"$GITHUB_MERGE_IDENTITY") ;;
+  case "$(printf '%s' "$identity" | shasum -a 256 | cut -c1-64)" in
+    "$LOCAL_IDENTITY_SHA"|"$GITHUB_MERGE_IDENTITY_SHA") ;;
     *) printf '%s\n' "$line" >> "$EVIDENCE/commit-metadata-unexpected.txt" ;;
   esac
 done < "$EVIDENCE/commit-metadata-unique.txt"
@@ -175,7 +183,7 @@ test ! -s "$EVIDENCE/commit-metadata-unexpected.txt"
 
 # --- working-tree/object-graph sanity (unchanged from W1+W2) ---
 test -z "$(git -C "$REPO" status --porcelain)"
-git -C "$REPO" fsck --full --no-reflogs
+if [ "${SCRUB_HISTORY:-0}" = 1 ]; then git -C "$REPO" fsck --full --no-reflogs; else git -C "$REPO" fsck --connectivity-only --no-reflogs; fi
 
 printf 'VERDICT: PASS\n' > "$EVIDENCE/scrub-verdict.txt"
 echo "VERDICT: PASS"
