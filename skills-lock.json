@@ -155,39 +155,6 @@
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-22T02:17:40.000Z"
     },
-    "hyperframes": {
-      "installedAt": "2026-12-06T12:44:17.085Z",
-      "pluginName": "core-skills",
-      "ref": "v0.10.15",
-      "skillFolderHash": "432b7d756aded17f057230170996a44c446ea133",
-      "skillPath": "skills/hyperframes/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-06T12:44:17.085Z"
-    },
-    "hyperframes-cli": {
-      "installedAt": "2026-12-06T12:44:17.089Z",
-      "pluginName": "core-skills",
-      "ref": "v0.10.15",
-      "skillFolderHash": "e7395a6ae1193f3937aaf38bdd1cd7425d531051",
-      "skillPath": "skills/hyperframes-cli/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-06T12:44:17.089Z"
-    },
-    "hyperframes-registry": {
-      "installedAt": "2026-12-06T12:44:17.090Z",
-      "pluginName": "core-skills",
-      "ref": "v0.10.15",
-      "skillFolderHash": "a15870952d79c0ff9e74d18809aa07cbc576a66d",
-      "skillPath": "skills/hyperframes-registry/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-06T12:44:17.090Z"
-    },
     "impeccable": {
       "installedAt": "2026-07-18T20:48:31.460Z",
       "skillFolderHash": "7ca1e37cae01e88e2eb298743607d8a04b41b223",
@@ -215,17 +182,6 @@
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-26T18:40:00.000Z"
     },
-    "media-use": {
-      "installedAt": "2026-12-06T12:44:17.091Z",
-      "pluginName": "core-skills",
-      "ref": "v0.10.15",
-      "skillFolderHash": "b41042bded3fb31157487fd5e22c78323bc8bf3d",
-      "skillPath": "skills/media-use/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-06T12:44:17.091Z"
-    },
     "pdf": {
       "installedAt": "2026-07-18T20:45:54.145Z",
       "skillFolderHash": "ff7f37394819e5fa311324f953e3c0053a12309d",
@@ -243,17 +199,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-26T18:40:00.000Z"
-    },
-    "reverse-any-video": {
-      "installedAt": "2026-12-06T12:44:17.092Z",
-      "pluginName": "core-skills",
-      "ref": "v0.10.15",
-      "skillFolderHash": "b98307a50b11af3216c7ce20cf9ecfcc57273bff",
-      "skillPath": "skills/reverse-any-video/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-06T12:44:17.092Z"
     },
     "security-audit": {
       "commit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
@@ -302,17 +247,6 @@
       "sourceUrl": "https://github.com/hardikpandya/stop-slop.git",
       "updatedAt": "2026-07-24T12:00:39.780Z"
     },
-    "style-sampling": {
-      "installedAt": "2026-12-06T12:44:17.093Z",
-      "pluginName": "core-skills",
-      "ref": "v0.10.15",
-      "skillFolderHash": "b14fbc06e24cd0e2800749cbae193b096a58ed8c",
-      "skillPath": "skills/style-sampling/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
-      "updatedAt": "2026-12-06T12:44:17.093Z"
-    },
     "tmux-agent-tools": {
       "installedAt": "2026-07-18T20:48:24.825Z",
       "skillFolderHash": "7ffcbac4d569140d67a5e929224ae70f22275c76",
@@ -342,7 +276,7 @@
     },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
-      "skillFolderHash": "8243144b6debdddc6cfa65e298bb930bfb214a6c",
+      "skillFolderHash": "a6f4dd7b7c5a664f2ccee24ec030db1db14060d9",
       "skillPath": "skills/using-decision-tree/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",

@@ -52,11 +52,7 @@ When working standalone, keep the checks above and the motion checks below.
 - If the Artifact tool is unavailable, use the built-in format decision.
   For Motion, keep the requested format or default to MP4.
 
-**Optional HyperFrames tools.** For editable HTML video, use `hyperframes`
-for composition and `hyperframes-cli` for preview and rendering. Select
-`media-use` for source media, `style-sampling` for a style reference,
-`reverse-any-video` for authorized reconstruction and `hyperframes-registry`
-for reusable components. Check timing and source rights. No automatic installs.
+**Project-scoped HyperFrames tools.** HyperFrames skills are project-scoped (install per video project on demand, not in global `skills-lock.json`). Check timing and source rights. No automatic installs.
 
 **Code-driven animation.** Pick a tool that can deliver the shot and output.
 Use the project stack when it fits. Examples include Canvas or SVG for 2D,
@@ -239,6 +235,17 @@ and mobile against the slop test. A REV-WEB candidate audits the same frozen bui
 | SP-MOTION | Q3 | UI motion or gesture | `apple-design` (springs, gestures, interruptible motion) | design router | 2026-10-23 | absent from the lock | mechanical |
 | SP-CHART | Q3 | Any chart, stat tile or dashboard layout | `dataviz` (bundled); if it does not resolve, chart inline and say so | design router | 2026-10-23 | not in this turn's listing | mechanical |
 | SP-ARTIFACT | Q3 | Publishing any Artifact page | `artifact-design` (bundled), mandatory; `artifact-capabilities` only if the page calls connectors | design router | 2026-10-23 | not in this turn's listing | mechanical |
+
+## Page preset
+
+When building or redesigning a page, combine these roles without stacking visual authorities:
+
+- **Spine**: `using-decision-tree` 16-framework loop (root cause -> breakdown -> options -> risk -> build -> verify -> review).
+- **Anti-overengineering**: kernel minimalism (no unrequested abstractions, compatibility shims, or extra layers).
+- **Diagrams**: `diagram-design` (`DG-HOUSE`).
+- **Visual authority (single owner, never stacked)**: `design-taste-frontend` for a new web page (reviewed by `impeccable`), OR `impeccable` for an existing UI, native screen, or `DESIGN.md`; apply `apple-design` (`SP-MOTION`) only as a motion/gesture overlay when needed.
+- **Charts**: `dataviz` (`SP-CHART`, bundled if available; else chart inline and say so).
+- **Copy**: `stop-slop`.
 
 ## Web craft overlay
 

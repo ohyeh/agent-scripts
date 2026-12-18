@@ -61,28 +61,17 @@ line of goal and one checkable result, never as four meetings.
 Define an observable result and how to check it before building.
 If a method fails, keep the acceptance criteria and try another method in scope.
 
-Before each handoff, run the stage's blind-spot check. Each name is the MBTI
-function the stage uses least; it is a memory aid, not a claim about types or
-function theory.
+## Thinking loop (16 frameworks)
 
-- Diverge (Si): find what earlier work already tried.
-- Decide (Se): probe the real system once.
-- Build and verify (Ne): list the cases nobody considered, such as edge cases,
-  implicit invariants, and fixed bugs without a test.
-- Deliver (Ti): check that each claim has evidence.
+Scale all 7 stages silently to task size (one line for a small fix; full depth for non-trivial work). Name a framework only when it explains a choice:
 
-Four task dials can size the stages. They come from the four MBTI scales, read
-as task demands on a continuum, never as types of people or models. Name a dial
-in the plan only when it changes seat count, check depth, delivery, or time
-budget. A dial never lowers the acceptance bar.
-
-- Outside input or solo (E–I): how many seats diverge and review.
-- Evidence or possibilities (S–N): how deep stage 3 checks, or how wide stage 1
-  goes.
-- Correctness or audience (T–F): how much stage 4 shapes the result for its
-  audience.
-- Close or open (J–P): how long a stage stays open. An open stage needs a
-  budget.
+1. **Find essence (`找本質`)**: First Principles, 5 Whys, Occam's Razor (look up domain know-how first).
+2. **Break down (`拆完整`)**: MECE, 80/20.
+3. **Choose option (`選方案`)**: 2x2 Matrix, Inversion, Second-Order Thinking.
+4. **Guard risks (`防風險`)**: Margin of Safety, Gray Rhino / Black Swan, Antifragility.
+5. **Execute (`動手`)**: SMART, PDCA, Compounding, Chesterton's Fence (know why something exists before deleting or changing it).
+6. **Verify (`驗收`)**: Goodhart's Law (check the real result, not only the proxy metric).
+7. **Review (`檢討`)**: Hanlon's Razor, then back to 5 Whys; record reusable lessons.
 
 Handoff rules:
 
