@@ -32,8 +32,7 @@ When working standalone, keep the checks above and the motion checks below.
 ## Questions
 
 **Q1 Deliverable — who owns the output?**
-- Diagram → DG-REPO when it is one of that member's native types drawn from a
-  real repo or trace; else DG-HOUSE.
+- Diagram → DG-HOUSE.
 - Report, plan, comparison or explainer → use the built-in format decision.
   For new text, use the writing branch or `writing-artifacts` once. Reuse
   approved text and skip drafting for controls-only changes.
@@ -49,7 +48,7 @@ When working standalone, keep the checks above and the motion checks below.
   before any review. Keep one review round unless the user asks for more.
 - Module, API or domain shape → Pipeline D (PD rows, no visual authority).
 - Token work → DESIGN.md itself. Mockup only → a static HTML mockup, no build
-  loop. "Would this work?" → PROTO, alone, no loop.
+  loop. "Would this work?" → throwaway inline prototype, alone, no loop.
 - If the Artifact tool is unavailable, use the built-in format decision.
   For Motion, keep the requested format or default to MP4.
 
@@ -93,7 +92,7 @@ A bundled specialist that does not resolve this turn → say so and skip it.
 Gate 0 (for `Motion`, frames at start, middle and end). DESIGN.md only → document evidence (file
 hash or commit, token completeness, contrast math). Pipeline D → a design
 comparison judged against PD-DEPTH criteria by a fresh reviewer, verdict
-PASS or BLOCK. PROTO → none.
+PASS or BLOCK. Throwaway prototype → none.
 For Motion, play the rendered animation at delivery speed. Scrub contacts, cuts and loop
 seams for sliding, clipping or jumps. Keep the three frames as evidence.
 If only stills are available, report motion as unverified.
@@ -235,10 +234,8 @@ and mobile against the slop test. A REV-WEB candidate audits the same frozen bui
 | DIR-WEB | Q2 | A new web page or web app screen | `design-taste-frontend` (Taste v2), built on a Sonnet worker. State the token budget first; up to its max of 3 look-and-fix rounds by default (owner ruling 2026-10-30) | Owner ruling 2026-10-23 (lint 0 FAIL 0 WARN) | 2026-10-23 | absent from the lock, or a render it passed fails REV-WEB's slop test twice | owner |
 | REV-WEB | Q2 review | After a DIR-WEB build | `impeccable` audit, then polish; it reviews, it does not reset direction | Owner ruling 2026-10-23; community order Taste → impeccable | 2026-10-23 | absent from the lock | owner |
 | DIR-NATIVE | Q2 | Native iOS/Android screen, existing interface (audit first), DESIGN.md | `impeccable` | Owner ruling 2026-10-23 | 2026-10-23 | absent from the lock | owner |
-| DG-REPO | Q1 | One of its native types drawn from a real repo or trace | `archify`. `finalize --repo-root` ties repo facts to the code; run from a scratchpad folder with a relative `meta.output`; native diagrams only — never explainer mode, decline its offer to add an `[archify explainer: ...]` rules line; a passing `finalize` is not visual-quality proof. Static-first exception: with JS off its fine labels may hide (owner ruling 2026-10-23) | Owner ruling 2026-10-23 (finalize 4/4 gates, exit 0) | 2026-10-23 | absent from the lock, or its type list drops this diagram | owner |
-| DG-HOUSE | Q1 | Any other diagram | `diagram-design` (house style; mermaid, draw.io, excalidraw import; PNG/SVG export). It self-triggers: when another row owns the diagram, say so in the plan | former design router, 2026-10-13 | 2026-10-23 | absent from the lock | mechanical |
-| PROTO | Q1 | "Would this work?" — one design question | `prototype`, alone, no loop, no verifier | design router | 2026-10-23 | absent from the lock | mechanical |
-| PD-DEPTH | Q1, Q5 | Module, API or domain shape | `codebase-design` depth criteria; `domain-modeling` for terms and ADRs; applied inline as judging criteria | design router | 2026-10-23 | absent from the lock | mechanical |
+| DG-HOUSE | Q1 | Any diagram | `diagram-design` (house style; mermaid, draw.io, excalidraw import; PNG/SVG export). It self-triggers: when another row owns the diagram, say so in the plan | former design router, 2026-10-13 | 2026-10-23 | absent from the lock | mechanical |
+| PD-DEPTH | Q1, Q5 | Module, API or domain shape | inline deep-module criteria; `domain-modeling` for terms and ADRs; applied inline as judging criteria | design router | 2026-10-23 | absent from the lock | mechanical |
 | SP-MOTION | Q3 | UI motion or gesture | `apple-design` (springs, gestures, interruptible motion) | design router | 2026-10-23 | absent from the lock | mechanical |
 | SP-CHART | Q3 | Any chart, stat tile or dashboard layout | `dataviz` (bundled); if it does not resolve, chart inline and say so | design router | 2026-10-23 | not in this turn's listing | mechanical |
 | SP-ARTIFACT | Q3 | Publishing any Artifact page | `artifact-design` (bundled), mandatory; `artifact-capabilities` only if the page calls connectors | design router | 2026-10-23 | not in this turn's listing | mechanical |

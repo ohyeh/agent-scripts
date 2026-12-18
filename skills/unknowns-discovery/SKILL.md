@@ -102,7 +102,7 @@ stop. It runs inline, in one reply. (Adapted from the Gemini built-in skills `ge
 Limits: one model playing five roles is not a different-model verdict; a
 decision that needs one goes to the kernel consensus ladder or a second-model
 review. For isolated parallel branches with scoring, use `adhd`; to stress-test
-with the user, use `grilling`. For work that spans sessions, propose the open
+with the user, probe assumptions one question at a time. For work that spans sessions, propose the open
 points as the first `wayfinder` tickets; create tracker tickets only when the
 owner has authorized that write.
 
@@ -192,7 +192,7 @@ Apply: after a change far larger than the user expected, or when they ask.
 - Exit: when the defaults are stated, no §STOP condition holds, and any review
   that `model-dispatch` or the consensus ladder requires is done, start the next
   station in the same turn with the stated defaults as its input: `deep-research` first when a
-  known-unknown is a fact nobody in the session holds (docs, prior art, prices), `prototype` for a design question,
+  known-unknown is a fact nobody in the session holds (docs, prior art, prices), a throwaway inline prototype for a design question,
   `wayfinder` when the work is too big for one session (propose the §2.1 open
   points as its first tickets; create tracker tickets only when the owner has
   authorized that write), else the implementation.

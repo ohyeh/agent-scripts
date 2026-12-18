@@ -21,9 +21,8 @@ big pictures and few words. Simplify the language, never the facts: no jargon
 without a grounded term, no "simply/just/obviously".
 
 **Genre branch, decided here:** in-repo SOFTWARE documentation (README, API
-docs, tutorials, how-to guides — anything living under the repo) swaps the
-structure stage for `documentation-writing` when available. Otherwise follow
-the repo's location and linking conventions and use Stage 2.
+docs, tutorials, how-to guides — anything living under the repo) follows
+the repo's location and linking conventions and uses Stage 2.
 Everything else — problem writeups, incidents, decisions, long-form prose —
 takes the default line below.
 

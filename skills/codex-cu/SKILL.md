@@ -369,4 +369,4 @@ inside a browser app, and `claude setup-token` over SSH. Computer surface throug
 
 ## Exit
 
-When the browser or app step ends, return the observed state to the station that asked for it. A defect you found goes to `diagnosing-bugs` with the repro steps. Stop instead at a kernel hard-stop or the edge of the authorized scope.
+When the browser or app step ends, return the observed state to the station that asked for it. Include repro steps for any defect found. Stop instead at a kernel hard-stop or the edge of the authorized scope.

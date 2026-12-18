@@ -20,18 +20,17 @@ the row's loop has closed.
 
 | Situation | Handoff | Artifact per step | Loop closes when |
 |---|---|---|---|
-| New feature, acceptance unclear | `unknowns-discovery` (when its trigger holds) → `deep-research` when a gap is a fact nobody in the session holds (docs, prior art, prices), then back with its report → `prototype` for a design question, or `wayfinder` when too big for one session → implement (`tdd` when the user wants test-first) → a check executed and quoted before any done claim (kernel Done rule) → `defect-first-review` when risk or the user asks | stated defaults → design answer or decision tickets → diff and tests → quoted check output → findings | findings fixed and re-verified; a repeated finding → a gate, or a backlog row that names the file. The closing report names any decision first made during implementation that meets all three `domain-modeling` ADR criteria |
-| Bug or regression | `diagnosing-bugs` (many competing hypotheses → fan out via `using-tmux-agent-tools` under `model-dispatch`) → re-run the original scenario → `defect-first-review` on the fix diff when risk warrants | repro and failing signal → fix and regression test → original scenario re-run → findings | regression test stays in the repo |
-| Test plan | write the cases inline → only when execution is authorized: the browser row below (web) or the app row below (app) → a bug → Bug row; tracker issues → `triage` | cases → execution evidence → bug report | a missed case goes back into the plan |
-| Idea still fuzzy | `adhd` to diverge in parallel, `grilling` to stress-test, or neither → `unknowns-discovery` (its §2.1 lens and panel pass while the direction is open; a perspectives-only ask stops at the analysis) → the New feature row when implementation is authorized | scored survivors or confirmed decisions → stated defaults | the user confirms the direction |
-| Codebase hard to change | `improve-codebase-architecture` → the user picks a candidate → `grilling`, with `codebase-design` for the interface (terms unclear → `domain-modeling`) → `tdd` or implement → `defect-first-review` | ranked opportunities → interface and seam → tests and diff | the review has no confirmed finding |
+| New feature, acceptance unclear | `unknowns-discovery` (when its trigger holds) → `deep-research` when a gap is a fact nobody in the session holds (docs, prior art, prices), then back with its report → throwaway prototype for a design question, or `wayfinder` when too big for one session → implement (test-first when the user wants it) → a check executed and quoted before any done claim (kernel Done rule) → `defect-first-review` when risk or the user asks | stated defaults → design answer or decision tickets → diff and tests → quoted check output → findings | findings fixed and re-verified; a repeated finding → a gate, or a backlog row that names the file. The closing report names any decision first made during implementation that meets all three `domain-modeling` ADR criteria |
+| Bug or regression | reproduce at entry point, isolate first wrong transition, add failing check (many competing hypotheses → fan out via `using-tmux-agent-tools` under `model-dispatch`) → re-run the original scenario → `defect-first-review` on the fix diff when risk warrants | repro and failing signal → fix and regression test → original scenario re-run → findings | regression test stays in the repo |
+| Test plan | write the cases inline → only when execution is authorized: the browser row below (web) or the app row below (app) → a bug → Bug row; tracker issues → inline issue breakdown | cases → execution evidence → bug report | a missed case goes back into the plan |
+| Idea still fuzzy | `adhd` to diverge in parallel, or stress-test assumptions inline → `unknowns-discovery` (its §2.1 lens and panel pass while the direction is open; a perspectives-only ask stops at the analysis) → the New feature row when implementation is authorized | scored survivors or confirmed decisions → stated defaults | the user confirms the direction |
+| Codebase hard to change | trace callers and find deepening opportunities inline → the user picks a candidate → design deep interface seam inline (terms unclear → `domain-modeling`) → implement with tests → `defect-first-review` | ranked opportunities → interface and seam → tests and diff | the review has no confirmed finding |
 | Work too big for one session | `wayfinder` → each slice enters its own row (a slice that needs outside facts first runs `deep-research`) → `session-handoff` at each pause | map of slices → handoff doc | every slice is closed |
-| Docs for a project | Follow repo conventions, tighten inline and run every example. Use `documentation-writing` for structure or `stop-slop` for a dedicated edit when available | draft → checked examples | every example runs |
+| Docs for a project | Follow repo conventions, tighten inline and run every example. Use `stop-slop` for a dedicated edit when available | draft → checked examples | every example runs |
 | Reply draft for a teammate or a ticket | `match-my-writing-style` (the owner's voice card; it runs `stop-slop` on a plain reply), or `writing-artifacts` when the reply needs structure (it tightens its own text) → show the draft and stop; sending it is a kernel hard-stop. Voice samples from mail, Drive or chat, and background on the thread or event being answered, are read as the task needs, read-only, never written back | voice card → clean draft | the owner approves or sends it |
 | Pause or hand off | `session-handoff`; follow its Exit | handoff doc | the next session starts from the doc |
 
-Owner pointers (their chains stay with them): codebase-wide deepening →
-`improve-codebase-architecture`; interface, domain or visual design → the
+Owner pointers (their chains stay with them): interface, domain or visual design → the
 design branch; writing for people → `writing-artifacts`; CLI workers (built-in mod path, else hc, else tmux) →
 `using-tmux-agent-tools` → trunk §Delegation → this runtime's worker tool
 (first check which mod tools this runtime has loaded: with the tmux-agent mod, `mcp__tmux-agent__assign`, which picks hc or tmux itself, then `hc send` or `tell`; without one, an hc terminal started by hand; else `tmux-agent-commander assign`); loops and
@@ -47,8 +46,8 @@ output feeds.
 | Stage | Stations |
 |---|---|
 | 1 Diverge | `adhd`, `deep-research`, `unknowns-discovery` §2.1 lens and panel pass |
-| 2 Decide | `grilling`, `unknowns-discovery` stated defaults, `prototype`, `wayfinder`, `codebase-design`, `domain-modeling` |
-| 3 Build and verify | `tdd`, `diagnosing-bugs`, the loops branch recipes, `defect-first-review` |
+| 2 Decide | `unknowns-discovery` stated defaults, `wayfinder`, `domain-modeling` |
+| 3 Build and verify | the loops branch recipes, `defect-first-review` |
 | 4 Deliver | `writing-artifacts`, `match-my-writing-style`, the design branch, `session-handoff` |
 
 ## Shape an idea before building
@@ -56,27 +55,21 @@ output feeds.
 | I need to… | Skill | Mode |
 |---|---|---|
 | diverge in parallel under different cognitive frames | `adhd` | Skill() |
-| stress-test a plan or decision in frontier rounds | `grilling` | Skill() |
 | pick a flow when the situation is fuzzy or cross-domain | trunk §Discovery and `references/intent.md` §Built-in method | manual |
 | surface the map/territory gap in unfamiliar territory | `unknowns-discovery` | Skill() |
 | see an open decision through five lenses and a five-role panel, inline (one model; `adhd` for parallel branches) | `unknowns-discovery` §2.1 | Skill() |
-| build a throwaway prototype to answer a design question | `prototype` | Skill() |
 | chart work too big for one session as decision tickets | `wayfinder` | manual |
 
 ## Write and change code
 
 | I need to… | Skill | Mode |
 |---|---|---|
-| find deepening opportunities across a whole codebase | `improve-codebase-architecture` | manual |
-| design a deep module interface | `codebase-design` | Skill() |
 | build or sharpen the domain model, CONTEXT.md, an ADR | `domain-modeling` | Skill() |
-| build features test-first | `tdd` | Skill() |
 
 ## Diagnose and verify
 
 | I need to… | Skill | Mode |
 |---|---|---|
-| diagnose a hard bug or performance regression inline | `diagnosing-bugs` | Skill() |
 | review a diff defect-first, read-only, every finding | `defect-first-review` | Skill() |
 | review a codebase, API or service for vulnerabilities; full audit only on an explicit audit or pen-test ask | `security-audit` | Skill() |
 | review UI code: a11y, contrast, responsive, UX | `impeccable` (audit) | Skill() |
@@ -96,7 +89,6 @@ output feeds.
 
 | I need to… | Skill | Mode |
 |---|---|---|
-| read a pasted URL as clean markdown | `defuddle` | Skill() |
 | read, fill, merge, or produce a PDF | `pdf` | Skill() |
 | investigate a question against primary sources, write it up | `deep-research` (parallel subagents, no Workflow opt-in); `haiku-research-round` only when the user opted into a workflow and wants commander-picked rounds (loops branch) | Skill() |
 | drive a browser: navigate, fill forms, read a logged-in page, screenshot | `codex-cu` where it is installed: the user's own Chrome, background tab first. A host without it (no ChatGPT Computer Use plugin) goes straight to `agent-browser`, no setup unless the user asks; so does a step codex-cu cannot do. `agent-browser` runs one named session, reused and closed at the end, never several at once. Do not start headless Chrome for Testing when the task needs a page or session the owner already has open. | Skill() |
@@ -121,7 +113,6 @@ copy to the design branch once. Use its format decision for mixed requests.
 | I need to… | Skill | Mode |
 |---|---|---|
 | turn a fuzzy subject into a finished deliverable (entry point) | `writing-artifacts` | Skill() |
-| write in-repo software docs: README, API, tutorial | `documentation-writing` | Skill() |
 | remove AI writing patterns from any prose; for procedural English or a 「說白話」 re-explanation also apply rule `simplified-english` | `stop-slop` | Skill() |
 | draft in the owner's own voice from a reviewed voice card | `match-my-writing-style` | Skill() |
 
@@ -153,8 +144,6 @@ authorization.
 | locate or read another session's transcript by sid (resolve across hosts; report ambiguity rather than guessing) | `session-handoff` (`resume_pack.py`) | Skill() |
 | curate shared Codex memory, or submit findings to it | `shared-memory-intake` | Skill() |
 | create, edit, or eval a skill | `skill-creator` | Skill() |
-| move issues and external PRs through triage roles | `triage` | manual |
-| generate a bash wizard for steps only a human can do | `wizard` | Skill() |
 
 ## Plugin and bundled skills the fleet relies on
 

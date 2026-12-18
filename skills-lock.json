@@ -55,28 +55,9 @@
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-13T22:03:16.791Z"
     },
-    "archify": {
-      "commit": "fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f",
-      "installedAt": "2026-10-23T05:53:45.590Z",
-      "skillFolderHash": "daf4c4b8f234956f3fe267b5063780040e1e1c00",
-      "skillPath": "archify/SKILL.md",
-      "source": "tt-a1i/archify",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "updatedAt": "2026-12-07T02:21:48.017Z"
-    },
-    "codebase-design": {
-      "installedAt": "2026-07-18T20:49:31.166Z",
-      "skillFolderHash": "4cbe1c131e1ea54109cb1e4e5f3c505810db6606",
-      "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-10-29T17:27:51.181Z"
-    },
     "codex-cu": {
       "installedAt": "2026-10-08T17:59:00.705Z",
-      "skillFolderHash": "0499beee86a8d7b7cfdec2cb0400dea92d0ecbd3",
+      "skillFolderHash": "0d6dcbbfc01705d3e8b45763f7263a116328eb7f",
       "skillPath": "skills/codex-cu/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -119,19 +100,9 @@
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-09-17T09:48:23.095Z"
     },
-    "defuddle": {
-      "commit": "79e85b73ef041fdfb6437ab3824e2fe29eda9244",
-      "installedAt": "2026-07-18T20:47:55.256Z",
-      "skillFolderHash": "e9030ba14bbab9a6607160ef81c9cc4caff68acd",
-      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
-      "source": "kepano/obsidian-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "updatedAt": "2026-11-26T01:29:41.590Z"
-    },
     "delegation-templates": {
       "installedAt": "2026-07-18T20:48:21.471Z",
-      "skillFolderHash": "ad67e78cac374deb63afd8dcf24024d01c84683f",
+      "skillFolderHash": "52686e13c4d85c982457bac4a0416c46b2fab646",
       "skillPath": "skills/delegation-templates/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -147,15 +118,6 @@
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
       "updatedAt": "2026-11-07T13:03:13.799Z"
     },
-    "diagnosing-bugs": {
-      "installedAt": "2026-07-18T20:49:31.166Z",
-      "skillFolderHash": "5fdd6cc53385395441910b026c72d71768e993d4",
-      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-10-08T19:25:09.750Z"
-    },
     "diagram-design": {
       "commit": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
       "installedAt": "2026-08-13T03:09:56.853Z",
@@ -165,15 +127,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
       "updatedAt": "2026-12-16T22:08:27.886Z"
-    },
-    "documentation-writing": {
-      "installedAt": "2026-07-18T20:48:14.492Z",
-      "skillFolderHash": "5d953b0b300fb25ea9931758ddc7810efe05d10d",
-      "skillPath": ".cursor/skills/documentation-writing/SKILL.md",
-      "source": "nilecui/skillsbase",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nilecui/skillsbase.git",
-      "updatedAt": "2026-07-18T20:48:14.492Z"
     },
     "domain-modeling": {
       "installedAt": "2026-07-18T20:49:31.166Z",
@@ -201,15 +154,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-22T02:17:40.000Z"
-    },
-    "grilling": {
-      "installedAt": "2026-08-10T07:08:45.281Z",
-      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-10T14:09:32.436Z"
     },
     "hyperframes": {
       "installedAt": "2026-12-06T12:44:17.085Z",
@@ -252,15 +196,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
       "updatedAt": "2026-12-15T22:07:20.345Z"
-    },
-    "improve-codebase-architecture": {
-      "installedAt": "2026-07-18T20:49:31.167Z",
-      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
-      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-15T22:07:07.389Z"
     },
     "maintain-verification-skill": {
       "installedAt": "2026-10-23T10:44:31.765Z",
@@ -308,15 +243,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-26T18:40:00.000Z"
-    },
-    "prototype": {
-      "installedAt": "2026-07-18T20:49:31.168Z",
-      "skillFolderHash": "8772a89f74943327faafd692747b6cd778af7cca",
-      "skillPath": "skills/engineering/prototype/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-05T01:28:46.243Z"
     },
     "reverse-any-video": {
       "installedAt": "2026-12-06T12:44:17.092Z",
@@ -387,15 +313,6 @@
       "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
       "updatedAt": "2026-12-06T12:44:17.093Z"
     },
-    "tdd": {
-      "installedAt": "2026-07-18T20:49:31.169Z",
-      "skillFolderHash": "c1721392e602fd19c205036c1e79a375ffca7690",
-      "skillPath": "skills/engineering/tdd/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-12T09:38:17.672Z"
-    },
     "tmux-agent-tools": {
       "installedAt": "2026-07-18T20:48:24.825Z",
       "skillFolderHash": "7ffcbac4d569140d67a5e929224ae70f22275c76",
@@ -405,18 +322,9 @@
       "sourceUrl": "https://github.com/ohyeh/tmux-agent-tools.git",
       "updatedAt": "2026-12-12T09:38:43.104Z"
     },
-    "triage": {
-      "installedAt": "2026-07-18T20:49:31.170Z",
-      "skillFolderHash": "4cb951d62ecccaed601cdc5f9a1b7b3d8a799635",
-      "skillPath": "skills/engineering/triage/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-09-30T12:34:29.961Z"
-    },
     "unknowns-discovery": {
       "installedAt": "2026-07-18T20:48:21.472Z",
-      "skillFolderHash": "1681ee011c29535720a413682f58af05d8b0a423",
+      "skillFolderHash": "c8d595b9f8f70b9cd58af9bd18e89d0cf8f5fc55",
       "skillPath": "skills/unknowns-discovery/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -425,7 +333,7 @@
     },
     "using-bot-agents": {
       "installedAt": "2026-09-04T08:30:33.000Z",
-      "skillFolderHash": "8484685983aca77d4098b8e74ab58b7f2f54db09",
+      "skillFolderHash": "891fa58d3042db4bdf583ea37c7b1a3ff39d5446",
       "skillPath": "skills/using-bot-agents/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -434,7 +342,7 @@
     },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
-      "skillFolderHash": "d61e27cfd1d70c4f7c2da2cbec1609c67a9a4c0d",
+      "skillFolderHash": "8243144b6debdddc6cfa65e298bb930bfb214a6c",
       "skillPath": "skills/using-decision-tree/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -468,18 +376,9 @@
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-12T09:38:20.197Z"
     },
-    "wizard": {
-      "installedAt": "2026-08-08T03:30:00.000Z",
-      "skillFolderHash": "937925e7d23471881ab9cdd0c04cc61af9c36a4d",
-      "skillPath": "skills/engineering/wizard/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-05T01:28:47.796Z"
-    },
     "writing-artifacts": {
       "installedAt": "2026-08-01T11:44:27.233Z",
-      "skillFolderHash": "86b3cd7a7b90de5bb87541f1cd51292e4bfec10b",
+      "skillFolderHash": "c3dbb28e056a3d7bea504755ed766c77711326c6",
       "skillPath": "skills/writing-artifacts/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",

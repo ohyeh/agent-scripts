@@ -21,8 +21,7 @@ record the decisions, dependencies, evidence and next unresolved question.
 - **Other tasks** — use the closest real example, act within authority and
   inspect the requested effect. Never substitute an easier deliverable.
 
-Use MAP for optional specialists. Use INTERVIEW only for an explicit request
-to stress-test an idea. Probe the decision with one concrete counterexample.
+Use MAP for optional specialists. Probe any unsettled decision with one concrete counterexample.
 
 ## Member table
 
@@ -32,4 +31,3 @@ tree. `recheck` = the fact that makes the row stale, not a new winner.
 | id | question | when | choice | evidence | date | recheck | class |
 |---|---|---|---|---|---|---|---|
 | MAP | Q1 | One bounded job in one domain | The row of `references/map.md` whose "I need to…" fits | the former top-level skill router, folded in 2026-10-23 | 2026-10-23 | the named skill is absent from the lock | mechanical |
-| INTERVIEW | Q2 | The user asks to stress-test an unsettled idea | `grilling`, frontier rounds; never a default step | Owner ruling 2026-10-23 (the old flow picker retired) | 2026-10-23 | absent from the lock | owner |
