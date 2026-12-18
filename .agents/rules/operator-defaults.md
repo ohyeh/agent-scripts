@@ -19,6 +19,8 @@ output. Follow both by default.
   same message pasted or quoted. If neither fits, ask one line before you
   change anything.
 - Wait only when the unresolved choice affects scope, acceptance or authority.
+- Before proposing deletion or retirement of a service/tunnel, list active users and dependents; if offline, diagnose why first.
+- When `tmux` is absent on a host, check `herdr` (`hc`) first before falling back to ad-hoc runs.
 - Long-loop milestones: an open grant covers the work, not the reports.
 - Record each round locally. Apply the kernel's update rule to user messages.
 - During a wait, speak only at the kernel's allowed checkpoints. At the stall

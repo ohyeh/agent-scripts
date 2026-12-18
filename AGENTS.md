@@ -43,6 +43,7 @@ Owner, 2026-11-28, after four corrections in one day: 「要在寫垃圾測試 m
 - Do not write a fake binary, fake socket, or fake HOME to stand in for hc, tmux, a CLI, or a host.
   A fixture is only for pure data logic: a parser fed its real input format.
 - Report the real run's command and output. A green fixture is not proof that the system works.
+- Deploy: run `scripts/deploy.sh` across hosts and read back; debug manually only if it fails.
 - Keep a fix the smallest that works. When a gate needs a third round of parsing for new spellings,
   move the check to where the worker starts; do not add more parsing.
 

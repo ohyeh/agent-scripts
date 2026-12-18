@@ -71,6 +71,9 @@ Tab mechanics (each checked 2026-10-16 with `lsappinfo front` before and after):
 - For a rate-limited HTTP host, use one reader with serial requests, spaced by the host's documented limit or its Retry-After. Stop on the first Access Denied and report it; a serial retry in the same session failed 0/4 (flights, 2026-10-19). A serial schedule for codex-cu scouts does not protect the HTTP host.
 - Click with `tab.playwright.locator(sel).click()`, never `.click()` inside
   `evaluate`: it threw `el.click is not a function` (2026-10-19).
+- After clicking Send in a web chat SPA (Duet, Grok, Dot, Muse), never infer delivery from
+  message text appearing in the DOM; verify the row has no `Not delivered`, `Retry`, or `pending:`
+  indicator and survives a reload or server-assigned ID before reporting `sent`.
 - After a click that changes data (delete, submit), check the result with rung 1,
   not the page: `getAXState` timed out on `DOMSnapshot.captureSnapshot` right
   after a delete.

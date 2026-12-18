@@ -167,6 +167,9 @@ agent-chat room:
   and the bot already discussed the topic. Do not ask again what they already settled.
 - Send a setup or rule message as one message of at most 5 lines. Say where a credential is (for
   example, the owner's announcement). Do not explain how credentials work.
+- Prefer `bot-watch send` over raw `codex-cu` for Duet/Grok/Dot/Muse channels; when using raw
+  `codex-cu` (e.g. Duet Everything), verify no `Not delivered` or `Retry` indicator appears
+  before reporting `sent`.
 - In the same turn as the send, start a background wait for the reply: `bot-watch ask`, or
   `bot-watch wait`. A path outside the bridge needs its own poll of the room or page. A send with
   no wait is not finished.
