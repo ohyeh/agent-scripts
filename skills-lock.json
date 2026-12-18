@@ -110,13 +110,14 @@
       "updatedAt": "2026-11-06T14:27:43.000Z"
     },
     "design-taste-frontend": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
       "installedAt": "2026-10-23T05:53:48.470Z",
-      "skillFolderHash": "90f92ba7a3ce514cf85a2809583712dbd14106ea",
+      "skillFolderHash": "de5b177299737cfe1239e655fc0f38251b01bd3e",
       "skillPath": "skills/taste-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "updatedAt": "2026-11-07T13:03:13.799Z"
+      "updatedAt": "2026-12-18T02:12:51.667Z"
     },
     "diagram-design": {
       "commit": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
@@ -201,14 +202,14 @@
       "updatedAt": "2026-11-26T18:40:00.000Z"
     },
     "security-audit": {
-      "commit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
       "installedAt": "2026-11-07T04:16:13.381Z",
-      "skillFolderHash": "bac9f3c7159c8e4a8f8d6eaca3af9bc1dafe6bfa",
+      "skillFolderHash": "bf3bd9717224b862e74f370be9d34b163c6e3d67",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cloudflare/security-audit-skill.git",
-      "updatedAt": "2026-12-16T22:08:27.908Z"
+      "updatedAt": "2026-12-18T02:12:52.534Z"
     },
     "session-handoff": {
       "installedAt": "2026-07-18T20:48:39.017Z",
@@ -302,13 +303,14 @@
       "updatedAt": "2026-11-28T07:22:40.969Z"
     },
     "wayfinder": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
       "installedAt": "2026-07-18T20:49:31.170Z",
-      "skillFolderHash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "skillFolderHash": "d1a09107256c675ba10ad0947ca14f348e68accd",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-12T09:38:20.197Z"
+      "updatedAt": "2026-12-18T02:12:47.943Z"
     },
     "writing-artifacts": {
       "installedAt": "2026-08-01T11:44:27.233Z",
@@ -318,6 +320,34 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-10-23T00:00:00.000Z"
+    },
+    "archify": {
+      "source": "tt-a1i/archify",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/tt-a1i/archify.git",
+      "skillPath": "archify/SKILL.md",
+      "skillFolderHash": "d30c4c1501229edfcdd598c1d9f96044c2c4e65e",
+      "installedAt": "2026-10-23T05:53:45.590Z",
+      "updatedAt": "2026-12-18T18:42:43.700Z"
+    },
+    "improve-codebase-architecture": {
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "installedAt": "2026-07-18T20:49:31.167Z",
+      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-14T19:09:03.277Z"
+    },
+    "wizard": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/wizard/SKILL.md",
+      "skillFolderHash": "911dd23e736b0e9446790281d29c69e4413c7113",
+      "installedAt": "2026-08-08T03:30:00.000Z",
+      "updatedAt": "2026-12-18T18:42:45.507Z"
     }
   },
   "version": 3
