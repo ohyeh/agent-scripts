@@ -53,7 +53,8 @@ elif [ -z "$last" ]; then echo "skills-lock: no deploy log at $LOG, nothing can 
 else
   newer="$(jq -r --slurpfile g "$G" --arg last "$last" '
     .skills as $r | $g[0].skills | to_entries[]
-    | select((.value.updatedAt // "") > $last
+    | select(.value.source != "ohyeh/agent-scripts"
+             and (.value.updatedAt // "") > $last
              and ($r[.key] == null or ($r[.key].skillFolderHash != .value.skillFolderHash
                                        and (.value.updatedAt // "") > ($r[.key].updatedAt // ""))))
     | .key' "$R")"

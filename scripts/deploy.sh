@@ -148,8 +148,10 @@ skills_stale_pin() {
     skills_step release-match test "$(git -C "$repair" rev-parse HEAD)" = "$DEPLOYED_SHA" || return $?
   fi
   skills_step sync bash "$repair/scripts/sync-skills-lock.sh" || return $?
-  skills_step commit git -C "$repair" commit --only -m 'Sync skill pins after deploy upgrade' -- skills-lock.json || return $?
-  skills_step push git -C "$repair" push origin "HEAD:${RELEASE_REF#refs/heads/}" || return $?
+  if ! git -C "$repair" diff --quiet -- skills-lock.json; then
+    skills_step commit git -C "$repair" commit --only -m 'Sync skill pins after deploy upgrade' -- skills-lock.json || return $?
+    skills_step push git -C "$repair" push origin "HEAD:${RELEASE_REF#refs/heads/}" || return $?
+  fi
   if [ "$repair" != "$SRC" ]; then
     skills_step lock-copy cp "$repair/skills-lock.json" "$SRC/skills-lock.json" || return $?
   fi
