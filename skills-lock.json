@@ -65,13 +65,13 @@
       "updatedAt": "2026-10-31T09:40:00.000Z"
     },
     "codex-dynamic-workflows": {
-      "installedAt": "2026-07-18T20:47:39.088Z",
-      "skillFolderHash": "84a6b9d5b021a8ccc077b0adf50939cc239e2019",
-      "skillPath": "codex-dynamic-workflows/SKILL.md",
       "source": "dannymac180/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dannymac180/skills.git",
-      "updatedAt": "2026-10-08T19:25:24.025Z"
+      "skillPath": "codex-dynamic-workflows/SKILL.md",
+      "skillFolderHash": "819cbe8f92bec30cb0f8e8ba7a5df17f6e6e8ceb",
+      "installedAt": "2026-07-18T20:47:39.088Z",
+      "updatedAt": "2026-12-19T04:42:38.684Z"
     },
     "create-verification-skill": {
       "installedAt": "2026-10-23T10:44:31.760Z",
@@ -120,14 +120,13 @@
       "updatedAt": "2026-12-18T02:12:51.667Z"
     },
     "diagram-design": {
-      "commit": "f2013f5efdaedc65706aaf4fecedce7687c1223e",
-      "installedAt": "2026-08-13T03:09:56.853Z",
-      "skillFolderHash": "e310ac9ff4e3ebc4bbf9c3be9d974105df9e71ba",
-      "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-16T22:08:27.886Z"
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "skillFolderHash": "777bc461ae5ca0162dd9e59c18132eef073acb95",
+      "installedAt": "2026-08-13T03:09:56.853Z",
+      "updatedAt": "2026-12-19T04:42:48.009Z"
     },
     "domain-modeling": {
       "installedAt": "2026-07-18T20:49:31.166Z",
