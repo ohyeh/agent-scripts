@@ -267,7 +267,7 @@
     },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
-      "skillFolderHash": "221878af02512bd56831934fd3ac29cb35dcf8c6",
+      "skillFolderHash": "1b1609496e27b7e2e24fb0e7a6fa0a16cbc1ea97",
       "skillPath": "skills/using-decision-tree/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",

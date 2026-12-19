@@ -20,4 +20,5 @@ match-my-writing-style	none for a plain reply: show the draft and stop (sending 
 prep-for-meetings	none: show the brief and stop; replies and calendar changes are a kernel hard-stop	the brief
 focus-my-energy	none automatically: the owner picks; start workers only for tasks already authorized, through using-tmux-agent-tools	the ordered task list
 deep-research	the station that asked for it (unknowns-discovery, wayfinder, or the implementation); unknowns-discovery again when the findings change the plan	the research report, a source per claim
+ui-research	design-taste-frontend for a new web page, impeccable for an existing UI or native screen (design.md RES-UI)	the recommendation with exact values, or the handoff prompt
 design-taste-frontend	impeccable	the built page, for an audit, then polish

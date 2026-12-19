@@ -73,6 +73,7 @@ output feeds.
 | review a diff defect-first, read-only, every finding | `defect-first-review` | Skill() |
 | review a codebase, API or service for vulnerabilities; full audit only on an explicit audit or pen-test ask | `security-audit` | Skill() |
 | review UI code: a11y, contrast, responsive, UX | `impeccable` (audit) | Skill() |
+| research a UI component, pattern, flow or interaction before building (prior art, "how do the best apps do this?") | `ui-research` | Skill() |
 | give a project a verification skill and feature map that drive the app like a user (reuse its device or browser harness, e.g. healthgo's `device-hub-pro`) | `create-verification-skill` | manual |
 | keep that verification skill and feature map true after the code changes | `maintain-verification-skill` | manual |
 

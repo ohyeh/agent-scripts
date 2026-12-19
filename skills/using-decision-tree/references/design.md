@@ -227,6 +227,7 @@ and mobile against the slop test. A REV-WEB candidate audits the same frozen bui
 
 | id | question | when | choice | evidence | date | recheck | class |
 |---|---|---|---|---|---|---|---|
+| RES-UI | Q2 research | A UI question before building: how the best products, components and docs solve a component, pattern, flow or interaction | `ui-research` (one recommendation with exact values, or a handoff prompt); it feeds DIR-WEB or DIR-NATIVE and never owns the look | Owner added to the lock 2026-12-19 (cce63ea) | 2026-12-19 | absent from the lock | owner |
 | DIR-WEB | Q2 | A new web page or web app screen | `design-taste-frontend` (Taste v2), built on a Sonnet worker. State the token budget first; up to its max of 3 look-and-fix rounds by default (owner ruling 2026-10-30) | Owner ruling 2026-10-23 (lint 0 FAIL 0 WARN) | 2026-10-23 | absent from the lock, or a render it passed fails REV-WEB's slop test twice | owner |
 | REV-WEB | Q2 review | After a DIR-WEB build | `impeccable` audit, then polish; it reviews, it does not reset direction | Owner ruling 2026-10-23; community order Taste → impeccable | 2026-10-23 | absent from the lock | owner |
 | DIR-NATIVE | Q2 | Native iOS/Android screen, existing interface (audit first), DESIGN.md | `impeccable` | Owner ruling 2026-10-23 | 2026-10-23 | absent from the lock | owner |
@@ -243,6 +244,7 @@ When building or redesigning a page, combine these roles without stacking visual
 - **Spine**: `using-decision-tree` 16-framework loop (root cause -> breakdown -> options -> risk -> build -> verify -> review).
 - **Anti-overengineering**: kernel minimalism (no unrequested abstractions, compatibility shims, or extra layers).
 - **Diagrams**: `diagram-design` (`DG-HOUSE`).
+- **Prior art (before the visual authority, when the UI question is open)**: `ui-research` (`RES-UI`).
 - **Visual authority (single owner, never stacked)**: `design-taste-frontend` for a new web page (reviewed by `impeccable`), OR `impeccable` for an existing UI, native screen, or `DESIGN.md`; apply `apple-design` (`SP-MOTION`) only as a motion/gesture overlay when needed.
 - **Charts**: `dataviz` (`SP-CHART`, bundled if available; else chart inline and say so).
 - **Copy**: `stop-slop`.
