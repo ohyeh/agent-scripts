@@ -334,11 +334,10 @@
       "source": "ohyeh/agent-chat",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-chat.git",
-      "ref": "main",
-      "skillPath": "plugin/agent-chat/skills/agent-chat/SKILL.md",
-      "skillFolderHash": "61dccd9a32376f42570cc991432cc7d624e8201a",
+      "skillPath": "skills/agent-chat/SKILL.md",
+      "skillFolderHash": "11b3b53b4c033aa34fc8b03fba98d0127a2207eb",
       "installedAt": "2026-12-19T04:37:58.374Z",
-      "updatedAt": "2026-12-19T04:37:58.374Z"
+      "updatedAt": "2026-12-19T04:51:21.968Z"
     }
   },
   "version": 3
