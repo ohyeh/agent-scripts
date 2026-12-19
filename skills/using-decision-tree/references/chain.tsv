@@ -13,7 +13,7 @@ domain-modeling	the implementation, with the glossary terms in code	the glossary
 skill-creator	rule maintenance §1: exact diff, then approval	the drafted skill and its eval
 delegation-templates	dispatch the brief with this runtime's own tool (a subagent, or a CLI worker: `mcp__tmux-agent__assign` when the tmux-agent mod is loaded, else an hc terminal, else `tmux-agent-commander assign`), then re-run the report's check yourself	the filled brief
 codex-cu	none automatically: return to the station that asked for the browser or app step (repro and isolate any defect found)	the observed state
-using-bot-agents	none automatically: return to the station that asked for the bot read or send	the quoted bot text
+agent-chat	none automatically: return to the station that asked for the bot read or send	the quoted message and its seq
 gemini-web	none automatically: return the conversation URL, model, thinking level and Deep Research status to the station that asked	the Gemini conversation URL and status
 using-tmux-agent-tools	using-decision-tree §Delegation for an authorized worker. Use delegation-templates only for complex briefs when available. Skip dispatch for inline work	the worker choice and brief
 match-my-writing-style	none for a plain reply: show the draft and stop (sending is a kernel hard-stop); a reply that needs structure goes to writing-artifacts	the voice card and the draft

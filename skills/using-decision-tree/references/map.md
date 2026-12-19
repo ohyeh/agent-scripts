@@ -93,7 +93,7 @@ output feeds.
 | investigate a question against primary sources, write it up | `deep-research` (parallel subagents, no Workflow opt-in); `haiku-research-round` only when the user opted into a workflow and wants commander-picked rounds (loops branch) | Skill() |
 | drive a browser: navigate, fill forms, read a logged-in page, screenshot | `codex-cu` where it is installed: the user's own Chrome, background tab first. A host without it (no ChatGPT Computer Use plugin) goes straight to `agent-browser`, no setup unless the user asks; so does a step codex-cu cannot do. `agent-browser` runs one named session, reused and closed at the end, never several at once. Do not start headless Chrome for Testing when the task needs a page or session the owner already has open. | Skill() |
 | drive an iOS, Android, macOS, or TV app | macOS app: `codex-cu` where it is installed, else `agent-device`; iOS, Android, TV: `agent-device` | Skill() |
-| read or message the Grok bots on grok.com or the ChatGPT dot (through the owner's Chrome) | `using-bot-agents` | Skill() |
+| talk with bots or other agents (Duet, DOT, Muse, Grok bot, CLI sessions): read, send, @, route work, watch for mentions | `agent-chat` | Skill() |
 | drive Gemini web through `codex-cu`: send approved text, pick a model or thinking level, or start Deep Research the user asked for | `gemini-web` | Skill() |
 
 ## Write for people to read
@@ -132,9 +132,8 @@ read-only, never written back, and stop at a brief or a list.
 §Plugin and bundled skills below lists the Claude Code bundled entries
 (`dataviz`, `artifact-*`) for lookup.
 
-For the Grok Bot desktop app, `using-grok-bot-app` can verify the app and
-conversation UUID. Never infer identity from a display name or send without
-authorization.
+Bots talk through `agent-chat`. Never infer identity from a display name or send
+without authorization.
 
 ## Session and fleet upkeep
 

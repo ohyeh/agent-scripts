@@ -266,32 +266,14 @@
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-26T18:40:00.000Z"
     },
-    "using-bot-agents": {
-      "installedAt": "2026-09-04T08:30:33.000Z",
-      "skillFolderHash": "891fa58d3042db4bdf583ea37c7b1a3ff39d5446",
-      "skillPath": "skills/using-bot-agents/SKILL.md",
-      "source": "ohyeh/agent-scripts",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
-      "updatedAt": "2026-12-17T16:24:41.000Z"
-    },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
-      "skillFolderHash": "a6f4dd7b7c5a664f2ccee24ec030db1db14060d9",
+      "skillFolderHash": "221878af02512bd56831934fd3ac29cb35dcf8c6",
       "skillPath": "skills/using-decision-tree/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-11-26T18:40:00.000Z"
-    },
-    "using-grok-bot-app": {
-      "installedAt": "2026-09-04T08:30:33.000Z",
-      "skillFolderHash": "4372ca1e7a026f9099352230e03583725c6e94c8",
-      "skillPath": "skills/using-grok-bot-app/SKILL.md",
-      "source": "ohyeh/agent-scripts",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
-      "updatedAt": "2026-12-09T16:45:00.000Z"
     },
     "using-tmux-agent-tools": {
       "installedAt": "2026-07-18T20:48:24.826Z",
@@ -348,6 +330,16 @@
       "skillFolderHash": "911dd23e736b0e9446790281d29c69e4413c7113",
       "installedAt": "2026-08-08T03:30:00.000Z",
       "updatedAt": "2026-12-18T18:42:45.507Z"
+    },
+    "agent-chat": {
+      "source": "ohyeh/agent-chat",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ohyeh/agent-chat.git",
+      "ref": "main",
+      "skillPath": "plugin/agent-chat/skills/agent-chat/SKILL.md",
+      "skillFolderHash": "61dccd9a32376f42570cc991432cc7d624e8201a",
+      "installedAt": "2026-12-19T04:37:58.374Z",
+      "updatedAt": "2026-12-19T04:37:58.374Z"
     }
   },
   "version": 3

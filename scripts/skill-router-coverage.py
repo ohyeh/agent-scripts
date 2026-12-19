@@ -71,8 +71,8 @@ def used_in(rec):
                 acted.add("session-handoff")
             if re.search(r"\b(agent-tmux|tmux-agent-\w+)\b", cmd):
                 acted.add("delegation-templates")
-            if "agent-browser" in cmd and ("39231" in cmd or "GROK_BOT" in cmd):
-                acted.add("using-bot-agents")
+            if re.search(r"\bagent-chat(\.mjs)?\b", cmd):
+                acted.add("agent-chat")
     return out, acted | out
 
 
