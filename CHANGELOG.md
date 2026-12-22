@@ -15,6 +15,7 @@
   and hidden invariants.
 - Duet retro #4 and #34 (`design.md`): compare the build with the chosen design element by element; accept mobile web by native
   feel on a phone. Fail today: MBA claude 12-14 「我需要比稿啊」; MBPR claude 12-21 00:36 「不是這種半吊子」. Rollback: delete the two bullets.
+  「比稿」 now means only this comparison; the older line on several styles says "design variant" (found by Duet).
 - Not measured yet: old against new on six real tasks. The change adds 36 lines.
 
 ## Duet retro items in the routed rules; quick-say 0.8.13
