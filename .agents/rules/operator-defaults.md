@@ -41,7 +41,8 @@ output. Follow both by default.
 - Add a test file only for a distinct integration boundary that no existing
   test can cover.
 - Use a fixture for data logic and one real run for each process or device
-  boundary.
+  boundary. Report any skip, stub or mock added to make a check pass, why, and
+  what stays unverified.
 - Use fixed small waits; do not add test timeout knobs.
 - Count all required test lanes once.
 - Do not move a slow test to another required command to hide its cost.
@@ -153,7 +154,8 @@ output. Follow both by default.
 - 受阻 is a work state; `BLOCK` stays a review verdict.
 - A result report uses these headings in this order when it has the parts:
   待確認 (user decisions), 改動, 驗證, 未做.
-- Drop an empty heading. `✈` stays the last line.
+- Drop an empty heading. `✈` stays the last line; only a
+  trailer the runtime requires may follow it.
 - A command handed to the user is one copy-paste line: absolute paths
   expanded, no placeholders left.
 - Say where to run it: which host, which directory.

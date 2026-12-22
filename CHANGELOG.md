@@ -1,5 +1,18 @@
 # Changelog
 
+## Kernel 5.0.2: fit for Codex, by Claude and Codex consensus
+
+- Owner 2026-12-22: 「因為同時會和 codex 共用 kernel 所以也看他適配性」. Reviewed by GPT-6.3 Astra in a live
+  Codex CLI 0.179.0 session, against the OpenAI guide `developers.openai.com/api/docs/guides/latest-model`.
+- "After a correction, state the fix in one line and execute it directly" and "Recheck challenges" pulled in
+  two directions. They are now one line. A correction that holds is still executed directly.
+- Codex can wait in-session when no monitor is available and report progress about every 60 seconds during
+  ongoing work. Required runtime formats and tools take precedence when applicable.
+- `operator-defaults` Test cost: report any skip, stub or mock added to make a check pass.
+- Kept as it was: the `advisor` gate before an ecosystem `main` push. A missing tool is not a seat of `none`.
+- Checked, no change: Codex loads the kernel outside `project_doc_max_bytes`, so a 29 KB project
+  `AGENTS.md` is still read in full.
+
 ## Kernel 5.0.1: prompt audit for Opus 5.6, by Claude and Neon consensus
 
 - Owner 2026-12-22: 「跟他共識 然後就好」, after `/claude-api prompt-audit` on this repo. Base `6a0782f`.
