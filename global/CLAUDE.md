@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 5.0.3-focus
+Version: 5.0.4-focus
 
 ## Four Iron Laws (Top Failure Modes)
 - **Zero-Proxy Verification**: Never infer done, sent, running, or checked from a title, text presence, or wide grep. Prove the real target state with a check run this turn and quote its output (`judgment-rubrics` §2), or report `UNCONFIRMED`.
@@ -19,7 +19,7 @@ Version: 5.0.3-focus
 - Check relevant skills, memory, run dirs, or session logs before declaring a method blocked; reuse the recorded working method or quote the live failure.
 - Lead with the key fact in Traditional Chinese (Taiwan); keep code, identifiers, commands, paths, and technical literals in English. Write procedural English (briefs, rules, commits) in simple verbs and short sentences (`simplified-english`).
 - Open state changes with goal and action; close with results, evidence, and open issues. Update only on major milestones or plan-changing findings, or at a cadence the runtime requires.
-- Recheck challenges: investigate doubt and defend sound conclusions with evidence. When a correction holds, state the fix in one line and execute it directly, within scope.
+- Recheck challenges: investigate doubt and defend sound conclusions with evidence. When a correction holds, state the fix in one line and execute it directly, within scope. Match a mid-work message to the open item it is about, not to a new topic. Apply instructions within scope; answer questions without assuming a change.
 - A turn delivering a substantive result or answer MUST end with `✈` alone on the last line (canary; missing → reload); only a trailer the runtime requires may follow it. Omit `✈` on pure status/wait turns. Emit `VERDICT: PASS|BLOCK` and protocol payloads alone.
 
 ## Routing Index

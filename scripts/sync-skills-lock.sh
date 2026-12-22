@@ -13,6 +13,9 @@
 # was superseded by a 10-13 repo pin). Any other difference is the repo moving
 # (a new pin, or a skill retired upstream):
 # deploy.sh installs or removes it, and this script leaves it alone.
+# A skill the repo does not have is local only if it was INSTALLED since the last deploy. `upgrade -g`
+# moves updatedAt of a skill the repo just retired, and that put archify, wizard and
+# improve-codebase-architecture back four minutes after the owner cut them (2026-12-19).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 R="$ROOT/skills-lock.json"
@@ -54,9 +57,10 @@ else
   newer="$(jq -r --slurpfile g "$G" --arg last "$last" '
     .skills as $r | $g[0].skills | to_entries[]
     | select(.value.source != "ohyeh/agent-scripts"
-             and (.value.updatedAt // "") > $last
-             and ($r[.key] == null or ($r[.key].skillFolderHash != .value.skillFolderHash
-                                       and (.value.updatedAt // "") > ($r[.key].updatedAt // ""))))
+             and (if $r[.key] == null then (.value.installedAt // "") > ($last | sub("(?<s>:[0-9]{2})Z$"; "\(.s).000Z"))
+                  else (.value.updatedAt // "") > $last
+                       and $r[.key].skillFolderHash != .value.skillFolderHash
+                       and (.value.updatedAt // "") > ($r[.key].updatedAt // "") end))
     | .key' "$R")"
 fi
 local_only="$(comm -23 <(printf '%s\n' $newer | sort -u) <(printf '%s\n' $stale | sort -u))"

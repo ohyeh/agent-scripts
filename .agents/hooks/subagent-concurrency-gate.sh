@@ -76,6 +76,8 @@ if [ "$live" -ge "$HARD_CAP" ]; then
   exit 2
 fi
 if [ "$live" -ge "$SOFT_CAP" ]; then
-  echo "subagent-concurrency-gate: $live subagents live (soft cap $SOFT_CAP, hard cap $HARD_CAP). Each extra concurrent worker is the top friction source on record (lesson 2026-08-21); prefer feeding a running worker." >&2
+  # stderr with exit 0 never reaches the model (probe 2026-12-22, CLI 2.1.354)
+  jq -cn --arg m "subagent-concurrency-gate: $live subagents live or pending (soft cap $SOFT_CAP, hard cap $HARD_CAP). Prefer a running worker over a new one." \
+    '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:$m}}'
 fi
 exit 0

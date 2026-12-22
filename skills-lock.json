@@ -212,7 +212,7 @@
     },
     "session-handoff": {
       "installedAt": "2026-07-18T20:48:39.017Z",
-      "skillFolderHash": "bb6440ac1fc8da238d14be501f09035b96086a70",
+      "skillFolderHash": "4fb1c5253910231ad196a846a147e3ac28271f5f",
       "skillPath": "skills/session-handoff/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -267,7 +267,7 @@
     },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
-      "skillFolderHash": "3aacdfbeaed5dd37a7b3e8af90eb39eb7ea1e6c4",
+      "skillFolderHash": "7e848f5067aae138df13811682b5aacd4c66fd3c",
       "skillPath": "skills/using-decision-tree/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -301,34 +301,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
       "updatedAt": "2026-10-23T00:00:00.000Z"
-    },
-    "archify": {
-      "source": "tt-a1i/archify",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "skillPath": "archify/SKILL.md",
-      "skillFolderHash": "d30c4c1501229edfcdd598c1d9f96044c2c4e65e",
-      "installedAt": "2026-10-23T05:53:45.590Z",
-      "updatedAt": "2026-12-18T18:42:43.700Z"
-    },
-    "improve-codebase-architecture": {
-      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
-      "installedAt": "2026-07-18T20:49:31.167Z",
-      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
-      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-14T19:09:03.277Z"
-    },
-    "wizard": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/wizard/SKILL.md",
-      "skillFolderHash": "911dd23e736b0e9446790281d29c69e4413c7113",
-      "installedAt": "2026-08-08T03:30:00.000Z",
-      "updatedAt": "2026-12-18T18:42:45.507Z"
     },
     "ui-research": {
       "source": "emilkowalski/skills",

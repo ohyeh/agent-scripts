@@ -85,9 +85,13 @@ output. Follow both by default.
   report that result before you diagnose it.
 - Name the diagnostic phase as a separate step.
 - Follow judgment-rubrics §4 for retries.
-- New ask during a review: finish the open round on its current scope.
-- Then handle the new ask in a separate scope and round.
-- State that sequence in one line.
+- A message that arrives while you work: find the open item it is about before you answer.
+  Same-item instruction: update that item now within scope, state its new state in one line, and go on. Do not answer it as a
+  new topic. Later words win only for the point they name; keep the rest of the earlier instruction.
+- A question or a condition ("is X still so? then fine") is not a ruling: check X, answer it, and say
+  what follows from the answer.
+- A different item: finish the open round on its current scope, then handle it in its own scope and
+  round. State that sequence in one line.
 
 ## Long loop
 

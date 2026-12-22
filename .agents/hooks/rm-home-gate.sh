@@ -116,6 +116,6 @@ esac
 dest=""
 case "$arg" in *'$'*|*'`'*|-) ;; *) dest="$(cd "$cwd" 2>/dev/null && cd -- "$arg" 2>/dev/null && pwd -P)" ;; esac
 [ -n "$dest" ] && [ "$dest" = "$(cd "$root" && pwd -P)" ] && exit 0
-jq -cn --arg m "WARNING: this command starts with cd ${arg} (resolves to '${dest:-unknown}'), which moves this session's working directory away from the repo root $root. Use absolute paths or git -C instead, and cd back to $root if you meant to move." \
+jq -cn --arg m "WARNING: cd ${arg} may leave the shell outside the repo root $root. If the shell stays there, later relative paths use that directory. Use absolute paths, git -C, or a subshell." \
   '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:$m}}'
 exit 0

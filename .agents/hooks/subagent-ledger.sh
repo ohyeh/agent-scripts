@@ -5,7 +5,7 @@
 # content is the agent_type + start timestamp, so `ls` of the dir is a live
 # roster. State is per session_id, so a crashed session leaves no phantom
 # count for the next one.
-# Also (W44-2): SubagentStart counts workflow agents per run (W43-1 cap; exit 2 past the cap);
+# Also (W44-2): SubagentStart counts workflow agents per run (W43-1 cap; a stop message past the cap);
 # PostToolUse(TaskStop), forwarded by context-ledger.sh, drops the markers of a stopped workflow.
 set -u
 
@@ -100,8 +100,10 @@ case "$EVENT" in
     N="$(find "$STATE/workflow-runs/$KEY" -type f | wc -l | tr -d ' ')"
     if [ "$N" -gt "$CAP" ]; then
       log capped "$KEY" "$N" "$NAME"
-      echo "CAPPED (W43-1): this workflow run ($NAME) already started $CAP subagents; you are number $N. The owner capped one run at $CAP. Do no work and call no tools. Reply with exactly one line: CAPPED: W43-1 $NAME agent $N/$CAP" >&2
-      exit 2
+      # exit 2 at SubagentStart reaches only the user (probe 2026-12-22, CLI 2.1.354); additionalContext reaches the subagent
+      jq -cn --arg m "CAPPED (W43-1): this workflow run ($NAME) is past the owner's cap of $CAP subagents ($N on record). Stop now. Do no work and call no tools, the structured-output tool included. Reply only with: CAPPED: W43-1 $NAME $N/$CAP" \
+        '{hookSpecificOutput:{hookEventName:"SubagentStart",additionalContext:$m}}'
+      exit 0
     fi
     log counted "$KEY" "$N" "$NAME"
     ;;

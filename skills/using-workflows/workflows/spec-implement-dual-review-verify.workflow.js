@@ -322,7 +322,8 @@ ladder: for (const [li, L] of LADDER.entries()) {
 }
 if (!frozen) {
   const open = [...ledger.values()].filter(BLOCKING)
-  return { ...stop(`review ladder exhausted (L2 still blocks after ${maxRounds} rounds) with ${open.length} Critical/Major open — stop and ask the user`, open.map(f => `${f.id} ${f.severity}: ${f.issue}`)), needsUser: true }
+  const top = LADDER[LADDER.length - 1]
+  return { ...stop(`review ladder exhausted (${top.tier} still blocks after ${top.max} rounds) with ${open.length} Critical/Major open — stop and ask the user`, open.map(f => `${f.id} ${f.severity}: ${f.issue}`)), needsUser: true }
 }
 const minors = [...ledger.values()].map(f => `${f.id}: ${f.issue}`)
 

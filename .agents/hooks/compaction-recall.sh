@@ -51,16 +51,16 @@ if [ -z "$AGENT_ID" ] && [ -e "$asks" ]; then
   snap="$(cat "$asks" 2>&1)"; rc=$?
   if [ "$rc" -ne 0 ] || ! printf '%s\n' "$snap" | tail -n 1 | grep -Eq '^<!-- asks-open gen=[0-9]+ end -->$'; then
     snap="${snap}
-[agent-should-know] historical snapshot is incomplete or unreadable (cat exit $rc, no end marker); coverage UNKNOWN. Source: ~/${asks#"$HOME"/}. This cache grants no authority."
+[owner-asks] historical snapshot is incomplete or unreadable (cat exit $rc, no end marker); coverage UNKNOWN. Source: ~/${asks#"$HOME"/}. This cache grants no authority."
   fi
-  snap="[agent-should-know] historical cache only; enabled state and coverage may be stale. Native owner messages define current asks.
+  snap="[owner-asks] historical cache only; enabled state and coverage may be stale. Native owner messages define current asks.
 $snap"
 fi
 # Hook stdout stops at 10,000 characters (cf2b3ee3 printed 11,990; one snapshot is 30,838 alone):
 # print the head of the snapshot that fits beside $1 and name the file that holds the rest (the
 # cut line is under 200 characters).
 fit() { printf '%s\n' "$snap" | awk -v b="$((9800 - ${#1}))" -v f="~/${asks#"$HOME"/}" \
-  '(n += length($0) + 1) > b {print "[agent-should-know] snapshot cut at the 10,000-character hook limit; Read the rest: " f; exit} 1'; }
+  '(n += length($0) + 1) > b {print "[owner-asks] snapshot cut at the 10,000-character hook limit; Read the rest: " f; exit} 1'; }
 if [ ! -f "$TRANSCRIPT" ]; then
   [ -z "$snap" ] || fit ""
   exit 0
@@ -120,7 +120,7 @@ while [ "$(printf '%s' "$out" | wc -c)" -gt "$MAX_TOTAL_BYTES" ]; do
   [ "$(printf '%s\n' "$out" | grep -c '^- ')" -eq 0 ] && break
 done
 
-# agent-should-know keeps the owner's open asks here, verbatim; they go after the byte cap because a
+# The owner-asks mod keeps an index of the owner's messages here; they go after the byte cap because a
 # dropped ask is the failure they guard against. Past the 10,000-character hook limit, fit() cuts the
 # tail and names the file, so no ask is lost silently. Main thread only: the file is the parent's.
 # The mod ends a whole snapshot with `<!-- asks-open gen=<n> end -->`; without it the copy is partial.

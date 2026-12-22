@@ -29,7 +29,10 @@
 - `.workflow/*` task artifacts: write freely.
 - Show the exact old→new text and the trigger when proposing an edit.
 - Before you send a diff for approval (consensus or owner), make sure each advisor and reviewer
-  sign-off is newer than the last edit to that diff.
+  sign-off is newer than the last edit to that diff. Keep a sign-off across a
+  verbatim edit only if that signer explicitly accepted the replacement or authorized that exact
+  class of edit. Quote the authorization and replacement. Recheck only affected sign-offs. Owner
+  approval of the exact diff still applies.
 - For user approval rows, stop before applying.
 - For consensus rows, apply after consensus and report.
 - Quote the saved pre-edit file; if unavailable, say so instead of treating HEAD as the original.

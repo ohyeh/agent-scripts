@@ -9,22 +9,33 @@ Creates a new handoff document with auto-detected metadata:
 - Recent git log
 - Modified/staged files
 - Handoff chain linking
+- Working Methods rows and Standing Authorizations of the continued handoff
+- Timeline `user` rows from this session's own log
 
 Usage:
     python3 create_handoff.py [task-slug] [--continues-from <previous-handoff>]
     python3 create_handoff.py "implementing-auth"
     python3 create_handoff.py "auth-part-2" --continues-from 2024-01-15-auth.md
     python3 create_handoff.py  # auto-generates slug from timestamp
+    python3 create_handoff.py --self-test
 """
 
 import argparse
+import hashlib
 import os
 import re
 import socket
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
+
+import resume_pack
+from validate_handoff import (FENCE, NONE_ROW, PREV_ROW, RETIRED_ROW, chain_method_rows, check_timeline,
+                              check_working_methods, norm, record, scan_for_secrets)
+
+QUOTE = 200  # characters of a user message kept in its Timeline row; the log holds the rest
 
 
 def run_cmd(cmd: list[str], cwd: str = None) -> tuple[bool, str]:
@@ -52,6 +63,80 @@ def writer() -> str:
     if len(writers) == 1:
         return writers[0]
     return "UNCONFIRMED (expected exactly one of CLAUDE_CODE_SESSION_ID or CODEX_THREAD_ID)"
+
+
+def carried_methods(prev: Path) -> tuple[list[str], list[str]]:
+    """Method rows of the continued handoff's chain, once each, plus the rows that cite no run record."""
+    rows, unrecorded = {}, []
+    chain, errors = chain_method_rows(prev.read_text(), prev.parent)
+    if errors:
+        raise SystemExit("; ".join(errors))
+    gone = {(norm(m["what"]), record(m["old"])) for m in map(RETIRED_ROW.fullmatch, chain) if m}
+    for row in chain:
+        if NONE_ROW.fullmatch(row) or RETIRED_ROW.fullmatch(row):
+            continue
+        m = PREV_ROW.fullmatch(row)
+        if not m or not record(m["rec"]):
+            unrecorded.append(row)
+            continue
+        if (norm(m["what"]), record(m["rec"])) in gone:
+            continue
+        rows.setdefault(norm(row), row if m["cond"] else f"{row} · unknown")
+    return [f"- {r}" for r in rows.values()], unrecorded
+
+
+def write_ledger(prev: Path, rows: list[str]) -> str:
+    """Write an immutable methods snapshot and return its link."""
+    if not rows:
+        return ""
+    data = ("# Methods ledger\n\n## Working Methods\n\n" + "\n".join(rows) + "\n").encode()
+    name = f"methods/{hashlib.sha256(data).hexdigest()}.md"
+    ledger = prev.parent / name
+    ledger.parent.mkdir(exist_ok=True)
+    try:
+        with ledger.open("xb") as out:
+            out.write(data)
+    except FileExistsError:
+        if ledger.read_bytes() != data:
+            raise SystemExit(f"Damaged methods ledger: {ledger}")
+    return f"Methods ledger: [{ledger.name[:12]}](./{name}) · {len(rows)} rows\n\n"
+
+
+def carried_authorizations(prev: Path) -> str:
+    """Standing Authorizations of the continued handoff, word for word, under one heading however long the chain is."""
+    raw = prev.read_text()
+    masked = re.sub(FENCE, lambda m: re.sub(r"[^\n]", " ", m[0]), raw)
+    head = re.search(r"^(#{2,6})[ \t]*Standing Authorizations[ \t#]*$", masked, re.M | re.I)
+    if not head:
+        return ""
+    end = re.search(rf"^#{{1,{len(head[1])}}}[ \t]", masked[head.end():], re.M)
+    body = raw[head.end():head.end() + end.start() if end else None]
+    return re.sub(r"^### Carried forward\n+", "", body.strip(), flags=re.M).strip()
+
+
+def own_log():
+    """This session's log, when exactly one CLI names the session and exactly one log matches."""
+    claude, codex = os.environ.get("CLAUDE_CODE_SESSION_ID"), os.environ.get("CODEX_THREAD_ID")
+    if bool(claude) == bool(codex):
+        return None
+    home = Path.home()
+    logs = (list(home.glob(f".claude/projects/*/{claude}.jsonl")) if claude
+            else list(home.glob(f".codex/sessions/*/*/*/rollout-*-{codex}.jsonl*")))
+    return logs[0] if len(logs) == 1 else None
+
+
+def user_rows(user_txt: str) -> tuple[str, list[str]]:
+    """The COUNT line and one Timeline row per user message of a pack's user.txt."""
+    *messages, count = user_txt.splitlines()
+    rows = []
+    for line in messages:
+        when, _, text = line.partition("  ")
+        if scan_for_secrets(text):
+            rows.append(f"| {when} | user | [TODO: this message looks like it holds a secret; quote it by hand, redacted] |")
+            continue
+        text = text.strip().replace("|", "\\|")
+        rows.append(f"| {when} | user | 「{text[:QUOTE]}{'…' if len(text) > QUOTE else ''}」 |")
+    return count, rows
 
 
 def get_git_info(project_path: str) -> dict:
@@ -155,6 +240,7 @@ def get_previous_handoff_info(project_path: str, continues_from: str = None) -> 
                 return {
                     "exists": True,
                     "filename": h["filename"],
+                    "path": h["path"],
                     "title": h["title"],
                 }
         sys.exit(f"--continues-from {continues_from}: no such handoff in .claude/handoffs/")
@@ -232,6 +318,30 @@ def generate_handoff(
 
 > This is the first handoff for this task."""
 
+    methods, auth = "", ""
+    if prev_handoff.get("exists"):
+        rows, unrecorded = carried_methods(Path(prev_handoff["path"]))
+        methods = write_ledger(Path(prev_handoff["path"]), rows)
+        carried = carried_authorizations(Path(prev_handoff["path"]))
+        auth = f"\n\n### Carried forward\n\n{carried}" if carried else ""
+        print(f"Methods ledger holds {len(rows)} row(s); carried the Standing Authorizations of {prev_handoff['filename']}.")
+        for r in unrecorded:
+            print(f"NOT carried, cites no run record: {r[:160]}")
+
+    count_line = "[TODO: the `COUNT <n>` line from `resume_pack.py` (SKILL.md RESUME Step 3b) run on this session's own log]"
+    message_rows = "| [TODO: time] | user | [TODO: one row per line the filter printed, in order] |"
+    log = own_log()
+    if log:
+        try:
+            _, files, _ = resume_pack.prepare(log, None)
+            count, rows = user_rows(files["user.txt"])
+            count_line, message_rows = f"`{count}`", "\n".join(rows)
+            print(f"Filled {len(rows)} Timeline user row(s) from {log}.")
+        except (Exception, SystemExit) as e:
+            print(f"Timeline user rows NOT filled ({type(e).__name__}: {e}); run resume_pack.py on this session's log.")
+    else:
+        print("Timeline user rows NOT filled (no single log for this session); run resume_pack.py on it.")
+
     # Generate the document
     content = f"""# Handoff: [TASK_TITLE - replace this]
 
@@ -271,13 +381,13 @@ def generate_handoff(
 
 ## Working Methods
 
-- [TODO: what it does, on which device or env] · [TODO: worked | failed] · [TODO: YYYY-MM-DD] · [TODO: one run record: path:line or commit sha] · [TODO: conditions it held under, or unknown]
+{methods}- [TODO: what it does, on which device or env] · [TODO: worked | failed] · [TODO: YYYY-MM-DD] · [TODO: one run record: path:line or commit sha] · [TODO: conditions it held under, or unknown]
 
-[TODO: Copy every row of the continued handoff's Working Methods whole; drop one only as `- retired: <what> · <old record> · <record that replaced it>`. Write `- none · <reason>` only when the task used no method worth repeating.]
+[TODO: Add this session's rows, and copy from the ledger the rows the next step uses; then delete this line. Do not copy the rest. Drop a ledger row only as `- retired: <what> · <old record> · <record that replaced it>`. Write `- none · <reason>` only when the task used no method worth repeating.]
 
 ## Standing Authorizations
 
-[TODO: Each standing approval the user gave, quoted with its date and the scope it covers; revoked or used-up ones with the user's words; "None" if there are none]
+[TODO: Each standing approval the user gave this session, quoted with its date and the scope it covers; revoked or used-up ones with the user's words; "None" if there are none]{auth}
 
 ## Timeline
 
@@ -289,11 +399,11 @@ def generate_handoff(
 
 ### Rows
 
-`user.txt` of this session: [TODO: the `COUNT <n>` line from `resume_pack.py` (SKILL.md RESUME Step 3b) run on this session's own log]
+`user.txt` of this session: {count_line}
 
 | Time (UTC) | Who | Event (user quote verbatim, or the state change and its evidence) |
 |------------|-----|------------------------------------------------------------------|
-| [TODO: time] | user | [TODO: one row per line the filter printed, in order] |
+{message_rows}
 | [TODO: time] | agent | [TODO: commit / push / deploy / worker start or stop, with its evidence] |
 
 ## Codebase Understanding
@@ -394,7 +504,57 @@ def generate_handoff(
     return str(filepath)
 
 
+def self_test():
+    with tempfile.TemporaryDirectory() as tmp:
+        hd = Path(tmp) / ".claude" / "handoffs"
+        hd.mkdir(parents=True)
+        link = "## Handoff Chain\n- **Continues from**: [prev.md](./prev.md)\n\n"
+        full, old = "CDP · worked · 2026-11-23 · run/s.md:2 · Android", "adb · failed · 2026-11-20 · run/s.md:9"
+        (hd / "prev.md").write_text(
+            "## Handoff Chain\n- **Continues from**: None (fresh start)\n\n"
+            f"## Working Methods\n### a\n- {full}\n### b\n- {full}\n- {old}\n- proxy · worked · 2026-11-20 · used before · x\n\n"
+            "## Standing Authorizations\n\n「可以」 (12-01)\n\n### Carried forward\n\n「好」 (11-30)\n\n## Timeline\n")
+        rows, unrecorded = carried_methods(hd / "prev.md")
+        assert rows == [f"- {full}", f"- {old} · unknown"] and len(unrecorded) == 1
+        # the validator accepts exactly what was carried, and refuses it with one row missing
+        doc = lambda r: link + "## Working Methods\n" + "\n".join(r) + "\n\n## Next\n"
+        assert check_working_methods(doc(rows), hd) == [] and check_working_methods(doc(rows[:1]), hd)
+        # with the ledger the new handoff needs none of the rows, and the next one still gets them
+        line = write_ledger(hd / "prev.md", rows)
+        new = line + "- adb v2 · worked · 2026-12-01 · run/s.md:20 · Android\n- retired: adb · run/s.md:9 · run/s.md:20\n"
+        assert check_working_methods(link + "## Working Methods\n\n" + new, hd) == []
+        (hd / "next.md").write_text(link + "## Working Methods\n\n" + new)
+        again, _ = carried_methods(hd / "next.md")
+        assert again == ["- adb v2 · worked · 2026-12-01 · run/s.md:20 · Android", f"- {full}"], again
+        assert "· 2 rows" in write_ledger(hd / "next.md", again)
+        # another handoff that continues prev.md cannot change what next.md links
+        write_ledger(hd / "prev.md", rows[:1])
+        assert check_working_methods((hd / "next.md").read_text(), hd) == []
+        # a missing snapshot stops the next handoff instead of shortening the chain
+        snap = hd / re.search(r"methods/\w+\.md", line)[0]
+        kept = snap.read_bytes()
+        snap.unlink()
+        try:
+            carried_methods(hd / "next.md")
+            raise AssertionError("missing ledger was accepted")
+        except SystemExit:
+            snap.write_bytes(kept)
+        (hd / "n.md").write_text("## Working Methods\n- None fallback · worked · 2026-12-01 · run/s.md:5 · API\n\n"
+                                 "## Standing Authorizations\n\n```\nDo not deploy.\n```\n\n## Next\n")
+        assert len(carried_methods(hd / "n.md")[0]) == 1
+        assert "Do not deploy." in carried_authorizations(hd / "n.md")
+        secret = "password" + ' = "hunter2hunter2"'
+        assert "hunter2" not in "".join(user_rows(f"2026-12-22T01:00:00  {secret}\nCOUNT 1\n")[1])
+        assert carried_authorizations(hd / "prev.md") == "「可以」 (12-01)\n\n「好」 (11-30)"
+        count, lines = user_rows("2026-12-22T01:00:00  a | b COUNT 9\n2026-12-22T01:01:00  " + "x" * 300 + "\nCOUNT 2\n")
+        assert count == "COUNT 2" and len(lines) == 2 and lines[1].endswith("…」 |")
+        assert check_timeline(f"## Timeline\n`{count}`\n" + "\n".join(lines) + "\n") == []
+    print("self-test ok")
+
+
 def main():
+    if sys.argv[1:] == ["--self-test"]:
+        return self_test()
     parser = argparse.ArgumentParser(
         description="Create a new handoff document with smart scaffolding"
     )

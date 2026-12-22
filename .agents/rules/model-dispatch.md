@@ -196,6 +196,8 @@
 - Low is prose docs only; executable, test, skill, rule, and config files cannot be low.
 - Keep the full ladder for low until workload evidence supports L0 + L2; cite it before reduction.
 - Run the full code ladder once per PR or push checkpoint on the accumulated diff; use L0 between.
+  This covers every route: `Agent`, the mod, and `hc send`. Do not start or resume a reviewer for a
+  change that can wait for that checkpoint; if it cannot wait, say why in the brief (`BATCH: <why>`).
 - L0 agents run routine checks; fixers run the narrowest edit check. Before blocking on behavior
   that can run, reviewers must run the relevant check on the real system within scope or name
   the exact run they need and why they could not run it.

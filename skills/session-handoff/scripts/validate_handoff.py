@@ -15,6 +15,7 @@ Usage:
     python validate_handoff.py .claude/handoffs/2024-01-15-143022-auth.md
 """
 
+import hashlib
 import json
 import os
 import re
@@ -104,7 +105,9 @@ def check_timeline(content: str) -> list[str]:
     if not m:
         return []  # a missing section is already reported by check_required_sections
     body = re.split(rf'\n#{{2,{len(m.group(1))}}}\s+', content[m.end():])[0]
-    counts = [int(n) for n in re.findall(r'COUNT\s+(\d+)', body)]
+    # a user message can quote a COUNT line, so table rows do not count
+    prose = '\n'.join(x for x in body.splitlines() if not x.lstrip().startswith('|'))
+    counts = [int(n) for n in re.findall(r'COUNT\s+(\d+)', prose)]
     if not counts:
         return ["Timeline has no `COUNT <n>` line from the session-log filter"]
     rows = sum(
@@ -155,12 +158,12 @@ FENCE = r'(?ms)^[ \t]*(`{3,}|~{3,}).*?(?:^[ \t]*\1[`~]*[ \t]*$|(\Z))'
 REC = r'(?:[\w./~-]+\.\w+:\d+(?:-\d+)?|[0-9a-fA-F]{7,40})'
 NOT_RUN = re.compile(r'(?:^|/)(?:briefs?/|brief[^/]*$|plan[^/]*$)', re.I)
 METHOD_ROW = re.compile(
-    r'(?!\[|none |retired:)(?P<what>\S.*?) · (?:worked|failed) · \d{4}-\d{2}-\d{2} · (?P<rec>[^·]*?) · (?P<cond>.*\w.*)',
+    r'(?!\[|none · |retired:)(?P<what>\S.*?) · (?:worked|failed) · \d{4}-\d{2}-\d{2} · (?P<rec>[^·]*?) · (?P<cond>.*\w.*)',
     re.I)
 RETIRED_ROW = re.compile(r'retired: (?P<what>.+?) · (?P<old>[^·]*?) · (?P<new>[^·]*)', re.I)
 # A predecessor row may predate the required conditions field.
 PREV_ROW = re.compile(
-    r'(?!\[|none |retired:)(?P<what>\S.*?) · (?P<out>worked|failed) · (?P<date>\d{4}-\d{2}-\d{2}) · (?P<rec>[^·]*?)'
+    r'(?!\[|none · |retired:)(?P<what>\S.*?) · (?P<out>worked|failed) · (?P<date>\d{4}-\d{2}-\d{2}) · (?P<rec>[^·]*?)'
     r'(?: · (?P<cond>.*\w.*))?', re.I)
 
 
@@ -196,6 +199,29 @@ def section_rows(content: str, name: str):
     """List rows of a section, or None when the section is missing; fenced examples do not count."""
     body = section_body(content, name)
     return None if body is None else re.findall(r'^[ \t]*[-*][ \t]+(.*\S)', body, re.M)
+
+
+LEDGER = re.compile(r'^Methods ledger: \[[^\]]*\]\(\./(methods/[\w.-]+\.md)\) · (\d+) rows$', re.M)
+
+
+def chain_method_rows(content: str, handoff_dir: Path) -> tuple[list[str], list[str]]:
+    """Method rows a handoff answers for: its own section plus the immutable snapshot it links."""
+    rows = section_rows(content, "Working Methods") or []
+    body = section_body(content, "Working Methods") or ""
+    links = list(LEDGER.finditer(body))
+    if not links and "Methods ledger:" not in body:
+        return rows, []
+    if len(links) != 1 or body.count("Methods ledger:") != 1:
+        return rows, ["Invalid or duplicate methods ledger link"]
+    m = links[0]
+    ledger = handoff_dir / m[1]
+    if not ledger.is_file():
+        return rows, [f"Methods ledger {m[1]} is not in {handoff_dir}"]
+    data = ledger.read_bytes()
+    kept = section_rows(data.decode(), "Working Methods") or []
+    if ledger.stem != hashlib.sha256(data).hexdigest() or len(kept) != int(m[2]):
+        return rows, [f"Methods ledger changed: {ledger}"]
+    return rows + kept, []
 
 
 def record_file_problems(recs: set, base_path: Path, warnings: list) -> list[str]:
@@ -249,6 +275,8 @@ def check_working_methods(content: str, handoff_dir: Path, base_path: Path = Non
     problems = [f"Working Methods row needs one run record (file path:line or sha, not a brief or plan), "
                 f"a different newer record when retired, and its conditions or `unknown`: {r[:90]}"
                 for r in rows if not row_ok(r)]
+    chain_rows, ledger_problems = chain_method_rows(content, handoff_dir)
+    problems += ledger_problems
     if sum(bool(NONE_ROW.fullmatch(r)) for r in rows) > 1:
         problems.append("Working Methods has more than one `none` row")
     recs = {x for x in [record(m['rec']) for m in methods]
@@ -272,11 +300,14 @@ def check_working_methods(content: str, handoff_dir: Path, base_path: Path = Non
     def key(m):
         return norm(m['what']), m['out'].lower(), m['date'], same_record(m['rec'])
     kept = {}
-    for m in map(PREV_ROW.fullmatch, rows):
+    for m in map(PREV_ROW.fullmatch, chain_rows):
         if m and m['cond']:
             kept.setdefault(key(m), set()).add(norm(m['cond']))
     gone = {(norm(m['what']), same_record(m['old'])) for m in retired}
-    for r in section_rows(prev_path.read_text(), "Working Methods") or []:
+    prior, errors = chain_method_rows(prev_path.read_text(), handoff_dir)
+    problems.extend(errors)
+    gone.update((norm(t["what"]), same_record(t["old"])) for t in map(RETIRED_ROW.fullmatch, prior) if t and row_ok(t.group(0)))
+    for r in prior:
         m = PREV_ROW.fullmatch(r)
         if not m or not record(m['rec']) or (norm(m['what']), same_record(m['rec'])) in gone:
             continue
@@ -640,6 +671,19 @@ def self_test():
         (root / "run" / "alias.md").symlink_to(root / "run" / "state.md")
         assert bad("retired: CDP · run/state.md:2 · run/alias.md:2", chain=chained)    # symlink to the same line
         assert ok("retired: CDP · run/state.md:2 · run/alias.md:3", chain=chained)     # a different line passes
+        (hd / "methods").mkdir()
+        (hd / "prev.md").write_text(wm(cdp))
+        snap = f"## Working Methods\n- {cdp}\n".encode()
+        sha = hashlib.sha256(snap).hexdigest()
+        (hd / "methods" / f"{sha}.md").write_bytes(snap)
+        led = lambda n: chained + f"## Working Methods\n\nMethods ledger: [c](./methods/{sha}.md) · {n} rows\n\n- none · no new method\n"
+        assert check_working_methods(led(1), hd) == []                                 # carried in the ledger
+        assert check_working_methods(led(2), hd)                                       # another row count
+        assert check_working_methods(led(1).replace(f"{sha}.md)", "gone.md)"), hd)     # ledger file missing
+        assert check_working_methods(led(1) + "\nMethods ledger: gone\n", hd)          # a second, broken link
+        (hd / "methods" / f"{sha}.md").write_text("## Working Methods\n- junk · worked · 2026-12-01 · run/s.md:1 · x\n")
+        assert check_working_methods(led(1), hd)                                       # same count, other rows
+        (hd / "methods" / f"{sha}.md").write_bytes(snap)
         (root / "other" / "inner").mkdir(parents=True)
         (root / "other" / "state.md").write_text("y\n" * 5)
         (root / "run" / "hop").symlink_to(root / "other" / "inner")

@@ -106,17 +106,22 @@ if (clustered == null) {
   }
 }
 
-const actionOf = new Map(clustered.normalized.map(n => [n.idx, n]))
-const askUser = clustered.normalized.filter(n => n.action === 'ask-user').map(n => ({ idx: n.idx, why: n.askUserWhy || '', finding: FINDINGS[n.idx] }))
-const noOp = clustered.normalized.filter(n => n.action === 'no-op').map(n => ({ idx: n.idx, finding: FINDINGS[n.idx] }))
+// The prompt asks for every idx exactly once; code checks it. A skipped or repeated idx has no single action, so it stays unclassified.
+const actionOf = new Map()
+for (const n of clustered.normalized) if (n.idx in FINDINGS) actionOf.set(n.idx, actionOf.has(n.idx) ? null : n)
+const normalized = [...actionOf.values()].filter(Boolean)
+const missing = FINDINGS.map((finding, idx) => ({ idx, finding })).filter(m => !actionOf.get(m.idx))
+if (missing.length) log(`WARNING: the clusterer skipped or repeated idx ${missing.map(m => m.idx).join(', ')} — returned as unclassified, NOT dropped`)
+const askUser = normalized.filter(n => n.action === 'ask-user').map(n => ({ idx: n.idx, why: n.askUserWhy || '', finding: FINDINGS[n.idx] }))
+const noOp = normalized.filter(n => n.action === 'no-op').map(n => ({ idx: n.idx, finding: FINDINGS[n.idx] }))
 const clusters = (clustered.clusters || [])
-  .map(c => ({ ...c, memberIdxs: c.memberIdxs.filter(i => actionOf.get(i)?.action === 'auto-fix') }))
+  .map(c => ({ ...c, memberIdxs: [...new Set(c.memberIdxs)].filter(i => actionOf.get(i)?.action === 'auto-fix') }))
   .filter(c => c.memberIdxs.length >= CLUSTER_MIN)
 const briefClusters = clusters.slice(0, MAX_BRIEFS)
 const overflow = clusters.slice(MAX_BRIEFS)
 if (overflow.length) log(`maxBriefs=${MAX_BRIEFS} hit — ${overflow.length} cluster(s) overflow into directFix (not dropped)`)
 const inBrief = new Set(briefClusters.flatMap(c => c.memberIdxs))
-const directFix = clustered.normalized
+const directFix = normalized
   .filter(n => n.action === 'auto-fix' && !inBrief.has(n.idx))
   .map(n => ({ idx: n.idx, finding: FINDINGS[n.idx] }))
 
@@ -132,7 +137,7 @@ ${JSON.stringify(c.memberIdxs.map(i => FINDINGS[i]))}
 
 Return ONLY the brief text — no preamble.`,
     { label: `brief:${c.rootCause}`.slice(0, 60), phase: 'Brief', effort: 'medium' }
-  ).then(text => ({ rootCause: c.rootCause, memberIdxs: c.memberIdxs, brief: text }))
+  ).then(text => text?.trim() ? { rootCause: c.rootCause, memberIdxs: c.memberIdxs, brief: text } : null)   // a dead or blank writer must stay null, or nullIndices below cannot see it
 )) : []
 const unbriefed = nullIndices(briefs).map(i => briefClusters[i])
 const okBriefs = briefs.filter(Boolean)
@@ -144,7 +149,7 @@ return {
   directFix,                            // → partitioned fix run (disjoint ownership, SKIP+report, never invent — see design-vs-code-audit header)
   askUser,                              // → the human; the machine never decides intent
   noOp,
-  unclassified: [],                     // non-empty only when the clusterer died — re-run triage, never auto-fix
+  unclassified: missing,                // findings without exactly one action — re-run triage on them, never auto-fix
   degraded: { clusterFailed: false, unbriefedClusters: unbriefed, overflowClusters: overflow },
   nextStep: 'after fixes: re-run the ORIGINATING audit with the SAME args — zero confirmed AND zero unverified/unaudited = loop converged (connector 2)',
 }

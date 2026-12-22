@@ -143,7 +143,7 @@ if [ "$TOOL" = "mcp__tmux-agent__tell" ]; then
   [ "$V" = ERR ] && { log error "$D" "$NAME" "$R"; exit 0; }   # unreadable result: never deny on it
   if [ "$R" -ge "$CAP" ] && [ "$V" != "PASS" ]; then
     log round-cap "$D" "$NAME" "$R"
-    echo "BLOCKED (review round cap): $NAME has run $R review rounds without PASS; the cap is $CAP (model-dispatch.md §Review ladder). Ask yourself: why does this not converge? Is the brief missing the owner-accepted risk or the scope contract? Call advisor, then either escalate with a new assign whose brief has \`LAYER: L3\`, or stop and report the open disagreement." >&2
+    echo "BLOCKED (review round cap): $NAME has run $R review rounds without PASS; the cap is $CAP (model-dispatch.md §Review ladder). Ask yourself: why does this not converge? Is the brief missing the owner-accepted risk or the scope contract? Consult the advisor unless the owner chose none, then stop and report the open disagreement to the owner. There is no L3." >&2
     exit 2
   fi
   log allow "$D" "$NAME" "$R"
@@ -193,7 +193,7 @@ if [ "$PV" != "PASS" ]; then
   ANS="$(line LAYER)"; [ -n "$ANS" ] || ANS="$(line 'NEW SCOPE')"; [ -n "$ANS" ] || ANS="$(line SEAT)"
   if [ -z "$ANS" ]; then
     log shopping "$DIR" "$PN" "$PR"
-    echo "BLOCKED (reviewer shopping): $PN reviewed this dir and has not returned PASS (last verdict: $PV). Ask yourself: why a new reviewer? A fix re-check goes back to the same reviewer: $RECHECK (judgment-rubrics §4). If you escalate a layer, add a line \`LAYER: <L2|L3> — <reason>\`; if this is a new, unrelated scope, add \`NEW SCOPE: <what>\`; if the owner changed this seat, add \`SEAT: <layer> → <agent> — \"<owner's words>\"\`." >&2
+    echo "BLOCKED (reviewer shopping): $PN reviewed this dir and has not returned PASS (last verdict: $PV). Ask yourself: why a new reviewer? A fix re-check goes back to the same reviewer: $RECHECK (judgment-rubrics §4). For an authorized move from L1 to L2, add a line \`LAYER: L2 — <reason>\`; if this is a new, unrelated scope, add \`NEW SCOPE: <what>\`; if the owner changed this seat, add \`SEAT: <layer> → <agent> — \"<owner's words>\"\`." >&2
     exit 2
   fi
   log allow-answered "$DIR" "$PN" "$PR" "$ANS"

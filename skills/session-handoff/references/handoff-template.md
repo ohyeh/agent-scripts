@@ -75,7 +75,7 @@ How this task is done here, from this and every earlier session. One row per met
 - [what it does, on which device or env] · worked | failed · [YYYY-MM-DD] · [one run record: path:line or commit sha] · [conditions it held under, or unknown]
 - none · [reason] (only when the task used no method worth repeating)
 
-The record is the run record (state.md, evidence file, log, commit), never a brief, a plan, or "used before". The last field is required: the conditions the result holds under (device, build, what it proved), or `unknown`. The validator compares carried rows whole, conditions included. Copy every row of the handoff this one continues from whole; drop a row only as `- retired: <what> · <old record> · <record that replaced it>`. A retired row can drop at the next handoff; the row that replaced it carries on.
+The record is the run record (state.md, evidence file, log, commit), never a brief, a plan, or "used before". The last field is required: the conditions the result holds under (device, build, what it proved), or `unknown`. The validator compares carried rows whole, conditions included. The scaffold keeps the rows of earlier handoffs in the ledger file linked at the top of this section (`Methods ledger: [file](./methods/file) · N rows`). Copy only the ledger rows the next step uses. Drop a row only as `- retired: <what> · <old record> · <record that replaced it>`. A retired row can drop at the next handoff; the row that replaced it carries on.
 
 ## Standing Authorizations
 
@@ -91,7 +91,7 @@ The record is the run record (state.md, evidence file, log, commit), never a bri
 
 ### Rows
 
-`user.txt` of session [SESSION-ID]: `COUNT [n]` (one `user` row below per line)
+`user.txt` of session [SESSION-ID]: `COUNT [n]` (one `user` row below per line; the scaffold fills both from this session's log)
 
 | Time (UTC) | Who | Event (user quote verbatim, or the state change and its evidence) |
 |------------|-----|------------------------------------------------------------------|

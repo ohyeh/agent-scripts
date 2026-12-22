@@ -103,8 +103,9 @@ Workflow({ scriptPath: "<abs path>/consensus-gate.workflow.js", args: {...} })
   done-criteria) and returned as briefs for you to turn into a plan; a singleton
   finding goes into the directFix list for a direct partitioned-fix. The
   fail-closed floor is "never drop a finding, never auto-fix an unknown": a
-  dead clusterer returns everything in `unclassified` (re-run triage; nothing
-  goes to directFix — judgment-rubrics §9.2); a
+  dead clusterer returns all findings in `unclassified`. Otherwise, only
+  skipped or repeated indices go there. Re-run triage on those findings
+  (judgment-rubrics §9.2). Other findings keep their assigned actions. A
   dead brief writer puts the cluster into `unbriefedClusters`; overflow past
   `maxBriefs` goes to directFix. Closed-loop connector ② (the re-audit stop
   condition) lives on the caller's side: after fixes land, re-run the

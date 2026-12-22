@@ -522,7 +522,6 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
    --arg postcompact "\"\$HOME/.agents/hooks/postcompact-handoff.sh\"" \
    --arg conc "\"\$HOME/.agents/hooks/subagent-concurrency-gate.sh\"" \
    --arg hostload "\"\$HOME/.agents/hooks/host-load-gate.sh\"" \
-   --arg deny "\"\$HOME/.agents/hooks/deny-replay-gate.sh\"" \
    --arg arttitle "\"\$HOME/.agents/hooks/artifact-title-gate.sh\"" \
    --arg router "\"\$HOME/.agents/hooks/skill-router-nudge.sh\"" \
    --arg chain "\"\$HOME/.agents/hooks/skill-chain-nudge.sh\"" \
@@ -620,7 +619,9 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
   | ensureMatched("PreToolUse"; "Agent|Bash|mcp__tmux-agent__assign"; $hostload)
   # earlier deploys registered "Agent|Bash"; widen it in place so the mod assign tool is gated too
   | .hooks.PreToolUse |= map(if any(.hooks[]?; .command == ($only + " " + $hostload)) then .matcher = "Agent|Bash|mcp__tmux-agent__assign" else . end)
-  | ensureMatched("PreToolUse"; "*"; $deny)
+  # Claude Code writes a denial as "PreToolUse:<tool> hook error: ...", which this gate does not match,
+  # while any tool output that says "PreToolUse hook" counts as one. Codex and Cursor keep the gate.
+  | retireScript("deny-replay-gate\\.sh")
   | ensureMatched("PreToolUse"; "Artifact"; $arttitle)
   | ensure("UserPromptSubmit"; $router)
   | retireScript("compaction-cap-gate\\.sh")   # retired 2026-11-28: no compaction cap
@@ -776,7 +777,7 @@ if [ -d ~/.grok ]; then
   apply "$t" ~/.grok/hooks/agent-scripts.json hooks
 fi
 
-for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate deny-replay-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit agent-device-target-gate tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
+for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit agent-device-target-gate tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
   if [ ! -x ~/.agents/hooks/$h.sh ] || ! grep -q "$h" "$SETTINGS"; then
     echo "FAIL [hooks] $h.sh not installed or not registered in settings.json" >&2
     exit 1
@@ -786,6 +787,7 @@ done
 # The gate fails closed: a missing validator would deny every dispatch, so its presence is a deploy check.
 [ -x ~/.agents/hooks/check-bol-prompt.sh ] || { echo "FAIL [hooks] check-bol-prompt.sh (bol-prompt-gate validator) not installed" >&2; exit 1; }
 [ -x ~/.agents/hooks/evidence-tokens.sh ] || { echo "FAIL [hooks] evidence-tokens.sh (used by context-ledger) not installed" >&2; exit 1; }
+[ -x ~/.agents/hooks/deny-replay-gate.sh ] || { echo "FAIL [hooks] deny-replay-gate.sh (Codex, Cursor) not installed" >&2; exit 1; }
 [ -x ~/.agents/hooks/cursor-adapt.sh ] || { echo "FAIL [hooks] cursor-adapt.sh not installed" >&2; exit 1; }
 [ -x ~/.agents/hooks/claude-only.sh ] || { echo "FAIL [hooks] claude-only.sh (settings.json hook wrapper) not installed" >&2; exit 1; }
 [ -x ~/.agents/hooks/agy-adapt.sh ] || { echo "FAIL [hooks] agy-adapt.sh not installed" >&2; exit 1; }

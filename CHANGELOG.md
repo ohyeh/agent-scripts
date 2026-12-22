@@ -1,5 +1,25 @@
 # Changelog
 
+## Kernel 5.0.4, faster handoffs, caps that reach the model, and a skill cut that stays cut
+
+- Owner 2026-12-22: 「session-handoff 優化、加速 這需要改 最嚴重」, 「ＳＴＥＥＲ 處理 欠佳 明明同件事 已讀亂回」, 「常犯的反而是 小改動就無意義的跑 而不是大段落一次跑」,
+  「你們共識就好啊」. Base `758980b`. Agreed by Claude, Neon and Codex.
+- `session-handoff`: 79% of the newest real handoff (110 KB) was a copy of the one before. `create_handoff.py` now keeps the chain's
+  method rows in immutable ledger snapshots shared when unchanged (a scaffold from that handoff: 110 KB before, 30 KB now, 278 of 278 rows kept), copies the Standing Authorizations, and fills the Timeline `user` rows and COUNT from the
+  session's own log (Claude Code, Codex). The validator still refuses a lost row. No agent-written handoff has been timed yet.
+- Mid-work messages (kernel, `operator-defaults`): find the open item the message is about and change that item. The old rule
+  sent every new ask to a separate scope.
+- Reviews (`model-dispatch`, `maintenance`): one review per checkpoint on every route, `hc send` included. Only signers who
+  authorized the verbatim edit keep their sign-offs.
+- Subagent caps (soft 3, workflow 25): the messages move to `additionalContext`. A probe on Claude Code 2.1.354 showed that the
+  model saw neither the exit-0 stderr nor the `SubagentStart` exit 2. In a live two-agent workflow with the cap at 1, the second
+  agent now stops and replies `CAPPED`. The numbers do not change. The message asks; it does not force.
+- `sync-skills-lock.sh`: a skill the repo does not have counts as local only when it was installed since the last deploy.
+  `archify`, `wizard` and `improve-codebase-architecture` leave the lock again (owner cut, 2026-12-19).
+- `findings-triage`: a dead or blank brief writer and a skipped or repeated finding now surface. Before, both were lost silently.
+- `deny-replay-gate.sh` leaves Claude Code: it matched 0 real denials and 9 other outputs in one session. Codex and Cursor keep it.
+- Texts: the `cd` warning, the owner-asks label after compaction, the ladder stop message, no L3 offer, and the MCP route to `agent-chat`.
+
 ## Kernel 5.0.3: wording fixes from Neon's review of 5.0.2
 
 - Owner 2026-12-22: 「agy 有幫看用字了嗎」. Neon had not reviewed 5.0.2; it found three gaps.

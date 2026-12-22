@@ -44,6 +44,8 @@ The script will:
 - Generate timestamped filename
 - Pre-fill: timestamp, writer (CLI and session id), model, host name, project path, git branch, recent commits, modified files
 - Add handoff chain links if continuing from previous
+- With `--continues-from`: put every method row of the chain in a ledger snapshot (`.claude/handoffs/methods/<sha256>.md`), link it, and copy the Standing Authorizations
+- Fill the Timeline `user` rows and the `COUNT` line from this session's own log (Claude Code, Codex)
 - Output file path for editing
 
 ### Step 2: Complete the Handoff Document
@@ -53,7 +55,7 @@ Open the generated file and fill in all `[TODO: ...]` sections. Prioritize these
 1. **Current State Summary** - State the last proven result with its evidence, work in progress, and what is blocked. Prefer the user's own words.
 2. **Immediate Next Steps** - Put one next action beside the summary. Check it against the latest user corrections and authorization. Give its Source: a dated verbatim user quote (including a filled `Q-n` `ans:`) or a user-reviewed work record. Put ideas with no Source under "Agent Proposals (not requested)".
 3. **Blockers/Open Questions** - Name what is still unverified or may look settled. Before you finish, ask: what might the next agent wrongly think is settled? Record the answer here. End with "Start here": the artifacts the next step needs first. List every other required read in Artifacts.
-4. **Working Methods** - One row per method or tool the task used, in this or earlier sessions: what it does, `worked` or `failed`, the date, the run record (`path:line` or commit sha, never a brief or "used before"), and the conditions the result holds under (write `unknown` when they are not known). The record field holds one record only. Open each record before you cite it. Copy every row of the continued handoff whole; drop one only as `retired: <what> · <old record> · <newer record>`. A method that ran never goes under Assumptions Made.
+4. **Working Methods** - One row per method or tool the task used, in this or earlier sessions: what it does, `worked` or `failed`, the date, the run record (`path:line` or commit sha, never a brief or "used before"), and the conditions the result holds under (write `unknown` when they are not known). The record field holds one record only. Open each record before you cite it. The rows of earlier handoffs are in the linked methods ledger: add this session's rows and copy only the ledger rows the next step uses. Replace a ledger row only as `retired: <what> · <old record> · <newer record>`. A method that ran never goes under Assumptions Made.
 5. **Important Context** - Critical info the next agent MUST know
    - Every approach the user REJECTED, quoted in the words they rejected it with.
    - Every correction the user made to a claim, and what the corrected claim was.
@@ -62,10 +64,10 @@ Open the generated file and fill in all `[TODO: ...]` sections. Prioritize these
    - Every claim still UNCONFIRMED (no run this session), labelled as such.
 6. **Decisions Made** - Choices with rationale (not just outcomes). Record the main rejected options, why each was rejected, and what new evidence would reopen it. Use the task's own decision or handoff file; do not create a standing DECISIONS.md.
 7. **Mistakes and Corrections** - Wrong turns and user corrections, with evidence. Link an existing proposal by filename. For a correction of a class of behavior (for example, not reading earlier work), write the user's words, the record they pointed at, the check the next session does first, and where maintenance §2 put it; make that check an Immediate Next Step.
-8. **Timeline** - First the nodes: one row per stretch of work from a user request to its verified outcome — time span, what was asked (user quote), what was achieved (files, behavior), the evidence that closed it (sha, test output, page), and status (`verified` / `open` / `dropped`). A resuming agent reads the nodes as the map and checks them against the rows below. Then the rows: each user message, ruling and correction as a `user` row (UTC time, short verbatim quote), and each state change (commit, push, deploy, worker start/stop) with its evidence. Run `resume_pack.py` (RESUME Step 3b) on this session's own log, or the Step 3b filter for a CLI it does not cover. Copy the `COUNT <n>` line of `user.txt` into the section and write one `user` row per line, from the full output, not from memory or a summary.
+8. **Timeline** - First the nodes: one row per stretch of work from a user request to its verified outcome — time span, what was asked (user quote), what was achieved (files, behavior), the evidence that closed it (sha, test output, page), and status (`verified` / `open` / `dropped`). A resuming agent reads the nodes as the map and checks them against the rows below. Then the rows: each user message, ruling and correction as a `user` row (UTC time, short verbatim quote), with secrets redacted before you write the quote, and each state change (commit, push, deploy, worker start/stop) with its evidence. The scaffold fills the `COUNT` line and the `user` rows. Only when it printed `NOT filled`: run `resume_pack.py` (RESUME Step 3b) on this session's own log, or the Step 3b filter for a CLI it does not cover, and write one `user` row per line, from the full output, not from memory or a summary.
    Copy each resumed session's `<pack>/<sid8>/timeline.md` to `<project>/.claude/footprints/<sid8>.md` (RESUME Step 3b.2d).
 9. **Sources Read** - Copy this session's resume status lines exactly as the reply printed them (`full · COUNT …` / `partial (…)` / `not read (…)` / `inherited full (from …)`). Never rewrite an `inherited full` line as `full`. In RESUME Step 3b, skip repacking sessions marked `full` or `inherited full` here.
-10. **Standing Authorizations** - Every standing approval or scope grant the user gave, quoted verbatim with its date, each with the scope it covers. Copy every entry from earlier handoffs and compaction summaries forward unchanged; never restate one as "needs approval". List revoked or used-up ones with the user's words. Write "None" if there are none.
+10. **Standing Authorizations** - Every standing approval or scope grant the user gave, quoted verbatim with its date, each with the scope it covers. The scaffold copied the entries of the continued handoff; add this session's, and those of compaction summaries, unchanged. Never restate one as "needs approval". List revoked or used-up ones with the user's words. Write "None" if there are none.
 11. **Artifacts** - Every product of this session, one row each: `- <path or URL> · artifact|md|memory|run-dir|other · must-read: yes|no · <what it holds>`. Include published Artifact pages, `.md` reports and specs, shared-memory submissions, and run dirs. Mark `must-read: yes` when the next step depends on it. Write `- none · <reason>` only when there is no product. The validator blocks a handoff without a filled row.
 
 Use the template structure in [references/handoff-template.md](references/handoff-template.md) for guidance.
@@ -84,7 +86,7 @@ The validator checks:
 - [ ] No potential secrets detected (API keys, passwords, tokens)
 - [ ] Referenced files exist
 - [ ] The Timeline has one `user` row per message its `COUNT <n>` line(s) counted
-- [ ] Each Working Methods row cites a run record, and every row of the continued handoff is carried or retired
+- [ ] Each Working Methods row cites a run record, and every row of the continued handoff is in the ledger, carried or retired
 - [ ] Each Sources Read `full` line's pack dir exists and its `manifest.json` has the same COUNT and TOOLS (dir name = sid8); each `inherited full (from <file>)` names an existing handoff
 
 **Do not finalize a handoff while the validator reports BLOCKED.** It blocks on
@@ -94,6 +96,8 @@ record or a dropped carried row, or a missing or unfilled Artifacts row, and exi
 Everything else is a warning.
 
 ### Step 4: Confirm Handoff
+
+Report the handoff and linked ledger paths together. For a transfer, include both and verify the ledger on the destination before declaring it resumable. Do not force-add ignored files.
 
 Report to user:
 - Handoff file location
@@ -128,7 +132,7 @@ In R1, first list every source in scope. Read them in this order: the handoff an
 #### Step 1: Find the task (R1–R2)
 
 - **R1.** List recent CREATE handoffs and run dirs. Check in-scope hosts for newer handoffs before selecting one, and mark freshness unconfirmed if a host is inaccessible. Match the latest handoff and run dir by task, files and chain links. Use the handoff the user names. Ignore retired `compact` copies. `Written by` identifies the writer, which can be a previous session. With no handoff match, use the sessions on the same task from the last 24 hours. Find the latest user ruling. Report an uncertain match as unconfirmed.
-- **R2.** Read, whole: the chosen handoff and its Working Methods; the handoff it continues from; each "Start here" item and every `must-read: yes` artifact (open a page's body); in each run dir the handoff, a Working Methods row or the Sourced next step cites, `plan.md`, `state.md` and every file they cite; the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `.agents/rules/`), task notes, tools (`scripts/` and the commands its docs name) and the project's own memory and notes (locations differ by project: find and list them first, for example `MEMORY.md`, `USER-MEMORY*.md`, `.claude/memory/`, `.specify/memory/`, `memory/`, `notes/`; read the entries for this task); each `~/.agents/rules/` file the handoff cites and the routed rule files for the next step (the kernel is already loaded); and, only as a lead after the project's memory, shared memory (`read_memory.py` with the task's tools and topic as keywords, not the project name; narrow the keywords if the output is large). Report each one read, or not read with the reason, and each pointer that leads nowhere.
+- **R2.** Search the methods ledger that Working Methods links (`rg`) for the tools, hosts and topic of the next step, and read every matching row; a full catch-up reads it whole. Read, whole: the chosen handoff and its Working Methods; the handoff it continues from; each "Start here" item and every `must-read: yes` artifact (open a page's body); in each run dir the handoff, a Working Methods row or the Sourced next step cites, `plan.md`, `state.md` and every file they cite; the project's own instructions (`AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `.agents/rules/`), task notes, tools (`scripts/` and the commands its docs name) and the project's own memory and notes (locations differ by project: find and list them first, for example `MEMORY.md`, `USER-MEMORY*.md`, `.claude/memory/`, `.specify/memory/`, `memory/`, `notes/`; read the entries for this task); each `~/.agents/rules/` file the handoff cites and the routed rule files for the next step (the kernel is already loaded); and, only as a lead after the project's memory, shared memory (`read_memory.py` with the task's tools and topic as keywords, not the project name; narrow the keywords if the output is large). Report each one read, or not read with the reason, and each pointer that leads nowhere.
 
 #### Step 2: Check freshness (R3)
 
