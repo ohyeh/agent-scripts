@@ -322,8 +322,7 @@
 
 ## §6 Reviewer independence
 
-- For irreversible or outward-facing effects, use an independent verifier under
-  judgment-rubrics §2/§2b; classify by effect, not file count.
+- Apply judgment-rubrics §2b to choose the verifier by effect, not file count.
 - File changes need fresh read-back: Claude sonnet medium or a cheap fresh Codex worker.
 - Code needs the real test, build, or flow.
 - For high-risk judgment, use Claude opus, fresh Codex Sol,

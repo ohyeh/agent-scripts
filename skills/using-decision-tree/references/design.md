@@ -74,6 +74,9 @@ Never stack two authorities, also not across variants: each 比稿 variant is on
 the authority deals, built with its full run (written critique and look-and-fix rounds);
 peer reviews advise the user, and REV-WEB reviews only the accepted version or mix.
 An unknown skill never becomes an authority.
+After the chosen design is built (比稿), compare it side by side with the implementation, element by
+element. Fix differences within the authorized scope and report the rest. Ask the owner to resolve
+conflicting design decisions.
 
 Whenever you create or change any web deliverable, apply §Web craft overlay.
 
@@ -248,6 +251,8 @@ When building or redesigning a page, combine these roles without stacking visual
 - **Visual authority (single owner, never stacked)**: `design-taste-frontend` for a new web page (reviewed by `impeccable`), OR `impeccable` for an existing UI, native screen, or `DESIGN.md`; apply `apple-design` (`SP-MOTION`) only as a motion/gesture overlay when needed.
 - **Charts**: `dataviz` (`SP-CHART`, bundled if available; else chart inline and say so).
 - **Copy**: `stop-slop`.
+- **Mobile web UI**: accept it by native feel on a phone (touch response, scroll, sheets, keyboard,
+  safe areas), not by a desktop screenshot.
 
 ## Web craft overlay
 

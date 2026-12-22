@@ -38,17 +38,17 @@ recipes → the loops branch; a skill edit →
 `skill-creator` (draft, eval), then rule `maintenance` §1 (exact diff, approval)
 before any install or deploy.
 
-### Stations by stage
+### Stations by role
 
-Stages and handoff rules: trunk §Four stages. A station serves the stage its
+Roles and handoff rules: trunk §Four roles. A station serves the role its
 output feeds.
 
-| Stage | Stations |
+| Role | Stations |
 |---|---|
-| 1 Diverge | `adhd`, `deep-research`, `unknowns-discovery` §2.1 lens and panel pass |
-| 2 Decide | `unknowns-discovery` stated defaults, `wayfinder`, `domain-modeling` |
-| 3 Build and verify | the loops branch recipes, `defect-first-review` |
-| 4 Deliver | `writing-artifacts`, `match-my-writing-style`, the design branch, `session-handoff` |
+| Diverge | `adhd`, `deep-research`, `unknowns-discovery` §2.1 lens and panel pass |
+| Decide | `unknowns-discovery` stated defaults, `wayfinder`, `domain-modeling` |
+| Build and verify | the loops branch recipes, `defect-first-review` |
+| Deliver | `writing-artifacts`, `match-my-writing-style`, the design branch, `session-handoff` |
 
 ## Shape an idea before building
 

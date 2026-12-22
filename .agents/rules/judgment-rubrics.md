@@ -28,9 +28,7 @@
   `${PIPESTATUS[0]}` (bash) / `${pipestatus[1]}` (zsh), or run alone, and match syntax checks to the
   shebang (`bash -n` does not check zsh).
 - [ ] Evidence came from execution this session, not memory or expectation.
-- [ ] Verify independently by effect, not file count or diff size: author-run command/test with
-  quoted exit code suffices for reversible changes (§2b); a fresh-context agent verifies
-  irreversible or outward-facing changes (files: read-back; code: tests/run; claims: spot-check).
+- [ ] Verify the actual effect under §2b. Quote the executed check and its result.
 - [ ] A review or verification verdict names the exact input judged (commit sha, or uncommitted file
   list + sha256 per file) and does not carry over after content changes.
 - [ ] Judge closure by the issue body's acceptance criteria and later changes the owner approved.
@@ -77,9 +75,13 @@
 ### §2b Verification budget — enough evidence is a stopping condition too
 - Scale verification with the cost of a wrong answer: verify ACCEPTANCE once with one check that
   would fail if false, and record non-acceptance findings as NOTEs rather than a new fix round.
-- Reserve fresh second-opinion reviews for irreversible or outward-facing changes (deploy, delete,
-  publish, architecture); for reversible edits, the author's executed check with quoted evidence is
-  the whole bar.
+- Require independent verification for irreversible or outward-facing changes (deploy, delete,
+  publish, architecture), and for production, permissions or data-access rules, money, or batch
+  scale-up, even when reversible. The verifier checks original evidence and may reject the
+  classification. For other reversible edits, the author's quoted result from a repeatable objective
+  check suffices for each isolated change with no cross-item dependency or external effect. Judge
+  isolation by effect, not file count. Group any required independent verification at the next
+  checkpoint before acceptance.
 - Treat verification turns or wall-time exceeding the build as a wrong-direction signal (§4): stop,
   report gathered evidence, and let the user decide whether to keep checking.
 - On a malformed report (missing `VERDICT:` or evidence token), re-ask the same reviewer rather than
@@ -215,6 +217,10 @@
   budget.
 - Run at most three rounds per approach, each one tier up (`rules/model-dispatch.md` §5), counting
   every call at the same goal as a round and applying §4 earlier when triggered.
+- Unless the task sets another stop rule, stop the approach after two consecutive rounds without new
+  evidence. Keep §4 and the three-round ceiling. State the blocker and what would justify retrying.
+  Carry counts across workers, sessions and context resets. Recover missing counts from the original
+  record.
 - Share the task budget across new hypotheses without resetting by renaming or splitting work; if no
   budget is set, report at the approach cap and ask for a continuation budget.
 - Before delivery, check the answer against the original request once and test its weakest material

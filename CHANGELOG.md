@@ -1,5 +1,22 @@
 # Changelog
 
+## Kernel 5.0.5: the decision tree follows the golden workflow v2.3
+
+- Owner 2026-12-22: 「using-decision-tree  整體鏈路 搭配 dot 那個工作流」, 「你們有共識就套用 部署啊 問啥笨問題」. Agreed by Claude, Neon and Codex on
+  `16cad544471ccd56`; this entry is outside that hash.
+- `using-decision-tree`: steps follow the problem. The four stages are now four switchable roles with the same decision rights and
+  "Do not" list; independent steps run in parallel. The seven checkpoints and 16 frameworks stay, as questions and not as steps.
+  Kernel line 57 says the same.
+- `judgment-rubrics` §8: two rounds in a row without new evidence stop an approach, inside the three-round ceiling; a new worker,
+  session or context keeps the count.
+- `judgment-rubrics` §2b, `model-dispatch` §6: the author checks a small isolated edit; other required checks are grouped at the next
+  checkpoint. Production, permissions, money and batch scale-up always need an independent check, also when reversible.
+- New `references/engineering-contracts.md`: pass conditions for a speed target, a large deletion, property tests from past bugs
+  and hidden invariants.
+- Duet retro #4 and #34 (`design.md`): compare the build with the chosen design element by element; accept mobile web by native
+  feel on a phone. Fail today: MBA claude 12-14 「我需要比稿啊」; MBPR claude 12-21 00:36 「不是這種半吊子」. Rollback: delete the two bullets.
+- Not measured yet: old against new on six real tasks. The change adds 36 lines.
+
 ## Duet retro items in the routed rules; quick-say 0.8.13
 
 - Owner 2026-12-22: 「ＤＵＥＴ上那些 ＲＥＴＲＯ片段的吸收呢？」, 「都搞定收工就幫我部署到各台啊」. Source: the Duet weekly of 12-22 07:25 (`4c722dba`

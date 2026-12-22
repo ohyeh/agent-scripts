@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 5.0.4-focus
+Version: 5.0.5-focus
 
 ## Four Iron Laws (Top Failure Modes)
 - **Zero-Proxy Verification**: Never infer done, sent, running, or checked from a title, text presence, or wide grep. Prove the real target state with a check run this turn and quote its output (`judgment-rubrics` §2), or report `UNCONFIRMED`.
@@ -54,7 +54,7 @@ Version: 5.0.4-focus
 - Before scaling repeated work, verify one representative case end to end. For a new/changed check, show it accepts a valid case and catches the target failure.
 - Stay on current branch/checkout unless asked or targeting a protected branch. Before overlapping writes with another active session, coordinate first; read other refs via `git show <ref>:<path>`.
 - Show `git status`/`git diff` after edits; keep linear history (rebase onto base, ff-merge, bottom-up stacks).
-- Non-trivial work runs in four stages (`using-decision-tree`): diverge, decide, build and verify, deliver. Record worker `sent`, `active`, `first product`, and `accepted` separately; check first product before ending a turn, then arm a monitor or (without a monitor tool) wait in-session, with a stall limit (else 10m); never `sleep N`. Write scratch files to the session scratchpad, never repo root or `/tmp`.
+- Non-trivial work uses four switchable roles (`using-decision-tree`): diverge, decide, build and verify, deliver. Record worker `sent`, `active`, `first product`, and `accepted` separately; check first product before ending a turn, then arm a monitor or (without a monitor tool) wait in-session, with a stall limit (else 10m); never `sleep N`. Write scratch files to the session scratchpad, never repo root or `/tmp`.
 
 ## Tools & Continuity
 - Prefer `fd`, `rg`, `ast-grep`, `jq`, `yq`, official CLIs; use native edit tools for file writes. Route analysis, >20-line output, web (`ctx_fetch_and_index` + `ctx_search`), and recall through `ctx_*` unless a runtime rule requires another tool. Run bulk-output tools (browser AX tree/dump) in a worker, or filter output before it enters context.
