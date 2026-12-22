@@ -81,9 +81,12 @@
 ## §2 Delegate only when it buys leverage
 
 - The commander decomposes, decides, integrates, and talks to the user.
-- Delegate or sandbox for more than three file reads, unknown ownership, isolated synthesis,
-  unpredictable output or output over 20 lines, one solved edit across three or more files,
-  or independent verification under §6 (reviewer independence).
+- Delegate large, independent work, such as a wide investigation over many files, or independent
+  slices that can run in parallel. Use one subagent when one can finish the work.
+- Delegate the independent verification that §6 (reviewer independence) requires.
+- Work directly when a handful of tool calls finishes the job: a few file reads, a few edits, a
+  simple search, or a check that §6 lets the author run.
+- Sandbox unpredictable output or output over 20 lines.
 - Do not delegate one-call facts or work whose coordination costs more than execution.
 - Read project files in full only before editing; gate files and user-mandated reads are exempt.
 - Run a user-named tool, app, host, or access path in this session, not through a worker that turn.

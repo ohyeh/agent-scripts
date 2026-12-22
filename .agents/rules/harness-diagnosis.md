@@ -7,10 +7,12 @@
   `jq '.model, .effortLevel, .modelSettings' ~/.claude/settings.json`); they change with each
   model release.
 - Claude Code Agent tool: takes `model` (`sonnet` | `opus` | `haiku` | `fable`) and `effort`
-  (`low|medium|high|xhigh|max`), defaulting to `.claude/agents/*.md` frontmatter then session;
+  (`low|medium|high|xhigh|max`). Omitted values come from `.claude/agents/*.md` frontmatter first.
+  After that, `model` uses the configured default subagent model, else the session's; `effort`
+  uses the session's.
   `Workflow` scripts use `agent(..., {effort})`, and other runtimes must check their live schema.
 - Current model IDs live in `model-dispatch` §1; `/config` toggle "Switch models when a message is
-  flagged" controls fallback to an older model on flagged Opus 5.5 messages (`settings.json` key
+  flagged" controls fallback to an older model on flagged messages (`settings.json` key
   `UNCONFIRMED`).
 - Memory: built-in auto-memory is disabled (`CLAUDE_CODE_DISABLE_AUTO_MEMORY=true`); search prior
   sessions via `ctx_search(sort: "timeline")` after resume or compaction before asking the user.
@@ -25,15 +27,15 @@
   every tool round re-reads the entire context.
 - Route commands with >20 expected or unpredictable lines through `ctx_batch_execute` or
   `ctx_execute` and print only the derived answer.
-- Use a `general-purpose` subagent (`model-dispatch` §4) when reading >3 files or searching
-  unknown locations so only conclusions and `file:line` references return.
+- Read a few files directly, by line range. For a wide search over many files, use one
+  `general-purpose` subagent (`model-dispatch` §2, §4) that returns conclusions and `file:line` references.
 - Use `Read` only on the needed line range of a project file you are about to `Edit`, except for
   mandatory `~/.agents/rules/` reads (`CLAUDE.md` §Routing Index) and files the user orders read in full.
-- Fetch web content via `ctx_fetch_and_index` or skill `defuddle` rather than raw page fetches.
+- Fetch web content via `ctx_fetch_and_index` rather than raw page fetches.
 
 ### §2 Focus loss: conflicting always-on styles + skill-trigger sprawl
 - Conflicting injected styles (Ponytail, Explanatory, Learning) and broad skill triggers cause
-  style thrashing and mid-task detours; follow `CLAUDE.md` §Overview & Precedence first:
+  style thrashing and mid-task detours; follow `CLAUDE.md` §Precedence & Scope first:
   1. Ponytail governs code: build the minimal solution that fully works.
   2. Explanatory governs prose: include at most one `★ Insight` block per response.
   3. Learning-style ("ask the user to write this part"): skip unless the user opted in.

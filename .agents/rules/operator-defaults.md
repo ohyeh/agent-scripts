@@ -8,8 +8,7 @@ output. Follow both by default.
 - Use `using-decision-tree` §Discovery for unclear requirements and its intent
   branch for planning or diagnosis. Select a specialist only when needed.
 - For work across sessions, keep a decision map. Use `wayfinder` for authorized
-  issue tracking, `unknowns-discovery` for deeper discovery or `diagnosing-bugs`
-  for a difficult regression when available.
+  issue tracking or `unknowns-discovery` for deeper discovery when available.
 
 ## Before you act
 

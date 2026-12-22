@@ -18,9 +18,9 @@
 //       "./scripts/foo/bar.sh --help"
 //     ],
 //     model: "opus",                               // optional, implementer/fixer model (default opus; 'sonnet' allowed HERE only — implementation)
-//     effort: "low",                               // optional, implementer effort (default medium)
+//     effort: "high",                              // optional, implementer effort (default high)
 //     l2: true,                                    // optional: run L2 after L1 converges (default off; owner 2026-11-06 「他是選填 不是必須」)
-//     reviewEffort: "high",                        // optional, L2 effort: medium|high|xhigh|max (default high)
+//     reviewEffort: "high",                        // optional, L2 effort: high|xhigh|max (default high)
 //     maxReviewRounds: 3,                          // optional, L2 rounds, integer 1–3 (L1 2 is fixed)
 //     luna: true,                                  // optional: add gpt-6-luna to L1 as a substitute seat (default off)
 //     toolkit: ["silent-failure-hunter"],          // optional pr-review-toolkit agents that join L1 round 1 (default all

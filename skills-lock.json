@@ -102,7 +102,7 @@
     },
     "delegation-templates": {
       "installedAt": "2026-07-18T20:48:21.471Z",
-      "skillFolderHash": "52686e13c4d85c982457bac4a0416c46b2fab646",
+      "skillFolderHash": "ded0e3fdd5d99bc0cc2eaca4b9eae1b540a12046",
       "skillPath": "skills/delegation-templates/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -212,7 +212,7 @@
     },
     "session-handoff": {
       "installedAt": "2026-07-18T20:48:39.017Z",
-      "skillFolderHash": "7bed8e27c8be75881a214b02dedd4ba88869f0c6",
+      "skillFolderHash": "bb6440ac1fc8da238d14be501f09035b96086a70",
       "skillPath": "skills/session-handoff/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",
@@ -267,7 +267,7 @@
     },
     "using-decision-tree": {
       "installedAt": "2026-10-23T00:00:00.000Z",
-      "skillFolderHash": "1b1609496e27b7e2e24fb0e7a6fa0a16cbc1ea97",
+      "skillFolderHash": "3aacdfbeaed5dd37a7b3e8af90eb39eb7ea1e6c4",
       "skillPath": "skills/using-decision-tree/SKILL.md",
       "source": "ohyeh/agent-scripts",
       "sourceType": "github",

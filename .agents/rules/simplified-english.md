@@ -7,10 +7,10 @@ Follow this rule in three cases:
 - The user asks you to simplify or re-explain your last message
   ("說白話", "explain simpler", "in plain words").
 
-## Always: controlled English
+## Controlled English for procedural text
 
-- ASD-STE100 governs English terms. One term, one meaning, one form per
-  session ("start", never "initiate").
+- In procedural English (brief, rule, commit, skill text), ASD-STE100 governs the terms. One term,
+  one meaning, one form per session ("start", never "initiate").
 - Traditional Chinese prose stays colloquial, with six limits: one point per
   sentence; condition before action; a concrete verb (修改, not 進行修改); no
   double negative; 必須／不得／可以 as the only modal words in a Chinese rule

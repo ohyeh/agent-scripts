@@ -1,6 +1,6 @@
 ---
 name: delegation-templates
-description: Fill-in-the-blank prompt templates for delegating work to subagents or CLI workers (built-in mod path, else hc, else tmux) - SEARCH/LOCATE, IMPLEMENT, REFACTOR, RESEARCH, REVIEW/VERIFY. Invoke BEFORE writing any delegation prompt (Agent tool, hc or agent-tmux worker, or fanout task), including when the user names a model or worker for a job (「派 sol」「讓 agy 跑」「deepseek 審」「haiku 一起」), so the prompt ships with explicit GOAL, MODEL, ACCEPTANCE, and REPORT sections instead of a vague ask. Not for deciding WHETHER to delegate or for driving workers after launch (see the using-tmux-agent-tools and tmux-agent-tools skills for those).
+description: Fill-in-the-blank prompt templates for delegating work to subagents or CLI workers (built-in mod path, else hc, else tmux) - SEARCH/LOCATE, IMPLEMENT, REFACTOR, RESEARCH, REVIEW/VERIFY. Use for a worker brief with multiple owners, evidence sources or reporting channels, or when the user names a model or worker for a job (「派 sol」「讓 agy 跑」「deepseek 審」「haiku 一起」). Every brief carries GOAL, MODEL, ACCEPTANCE and REPORT, with or without this skill. Not for deciding WHETHER to delegate or for driving workers after launch (see the using-tmux-agent-tools and tmux-agent-tools skills for those).
 ---
 
 # Delegation Prompt Templates
@@ -232,18 +232,15 @@ mark the check `UNVERIFIED`. Give the next action.
 
 ## Acceptance examples
 
-**Pass for package delivery (#22).** Use base `9ef8145` and candidate `f3fb1a83…`.
-In a clean copy, `git apply --check r22-candidate.patch` exits `0`.
-After you apply the patch, check for all three files and the three required exports.
-The same isolated harness reports `18/18`. With the new file missing, the import reports
-`MODULE_NOT_FOUND`. Accept patch reproducibility for this slice. Leave real Chrome support
-for two distinct queries in one run open.
+**Pass for one slice.** In a clean copy at the stated base, `git apply --check <patch>` exits `0`.
+After you apply the patch, check for every named file and required export. Then run the same
+isolated harness. With the new file missing, the import fails for that reason. Accept only what
+this proves (the patch can be reproduced). Leave the real-system check open.
 
-**Return four-way performance evidence (#16).** Recompute the intervals from `windows.jsonl`
-for revision r19. Two CLI intervals overlap in `100/100` windows. All four overlap in `4/100`.
+**Return combined evidence that was not measured together.** Recompute the intervals from the raw log.
 Equal window IDs give a false pass. Use actual start and end times and test
 `max(start) < min(end)`. Check rendered rows, collection and publication counts, and revisions.
-Check that the four entry points exercise distinct paths. Keep the failed comparison as
+Check that the entry points exercise distinct paths. Keep the failed comparison as
 per-entry-point observations. Withhold acceptance for the combined result.
 
 ## Verification contract

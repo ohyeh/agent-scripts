@@ -14,7 +14,7 @@ Rule edits follow `maintenance.md` §1.
 ## 3-Step Loop (Target < 1 Hour)
 
 ### 1. Signal Intake (Reuse, Never Re-scan)
-- Reuse judged W-current signals in `agent_automation/retro/<ISO-week>/judged.jsonl` (CLI + Duet channel messages) produced by the fixed `ex.py` + single-pass judge rubric.
+- Reuse judged W-current signals in `agent_automation/retro/<ISO-week>/judged.jsonl` (CLI + Duet channel messages) produced by `evals/retro-metrics/extract-candidates.py` + single-pass judge rubric.
 - Do NOT re-run full-week scans on already-judged data. Spot-check 10 rows (5 owner, 5 agent) against raw transcripts; check `author` and `kind` alignment. If candidate extraction has gaps, mark those cells `UNCONFIRMED` and fix the extractor once.
 - Check local and remote `retro-inbox/pending/` counts read-only over SSH; flag any host >20 items for cleanup without blocking the loop.
 

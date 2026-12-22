@@ -61,7 +61,7 @@ dispatcher already routed; workers follow their brief.
    location. One task = one run dir, shared by convention and recipe alike.
 
 **Q2 Select — which recipe (RECIPE row).**
-Discover live — never recite the recipe list from memory (the `ls` above).
+Discover live — never recite the recipe list from memory (look in the workflow directories named above).
 
 The inner loop. Each recipe returns its next station (`next` or `nextStep`); run
 it in the same turn. An outer ring exists only when the owner starts one with
@@ -146,10 +146,8 @@ these points, and the verdict is recorded in the run dir before the next action:
    plan clean → build) — the plan itself, its size, and whether to build.
 3. BEFORE any resume / relaunch after an abort (usage limit, exhausted
    ladder) — same run or narrower.
-No independent verdict → do not launch, resume, or build. The 2026-09-02
-quick-share run (32 plan agents, 182M input tokens, 64 KB plan, zero code
-for 3.5 h) went uncaught because no gate sat between "plan rev N" and
-"critic round N+1".
+No independent verdict → do not launch, resume, or build. Without this gate,
+plan revisions and critic rounds can spend the whole budget before any code exists.
 
 **Cross-runtime.** Claude Code executes `.workflow.js` natively with
 `Workflow()`. Codex executes via `ADAPTED: claude-workflow-runner` (one
@@ -195,8 +193,7 @@ the loop. Do not claim completion.
 | `consensus-gate` (as recipe; it drives a tmux-agent mod worker inside and waits with `await`, so it needs a tmux worker; untested when assign starts it on hc) | `UNAVAILABLE-NATIVE` until nested-runner (depth-2) tests pass — stop and report; do not improvise | `UNAVAILABLE` |
 
 **Defer.**
-- Chain recipes from the TOP level only — `workflow()` nesting cap is 1, and
-  the lifecycle shell spends it.
+- Chain recipes from the TOP level only: the `workflow()` nesting cap is 1.
 - Run dir (`.workflow/<slug>/`) ONLY when work spans days, has 2+ phases, or
   must survive interruption/handoff. Within-chat work: a single results file,
   or nothing.

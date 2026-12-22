@@ -18,10 +18,11 @@
 - Use vercel-labs/skills `npx skills`; provenance lives in `~/.agents/.skill-lock.json` fields
   `source`, `sourceUrl`, and `skillPath`.
 - List global skills with `npx skills list -g`; without `-g`, it lists project skills only.
-- Prefer repo-root `skills-lock.json` as the fleet union contract and restore from `$HOME`:
+- Use repo-root `skills-lock.json`, a byte-identical copy of the reference machine's lock, as the
+  fleet's skill set and restore from `$HOME`:
   `cd ~`
   `curl -fsSL -O https://raw.githubusercontent.com/ohyeh/agent-scripts/main/skills-lock.json`
-  `npx -y skills experimental_install`
+  `npx -y skills@1.7.2 experimental_install`
   `rm skills-lock.json`
 - Keep the lock in the current directory; restore installs `.agents/skills/` relative to it.
   Fast-path layer 4 performs this restore.

@@ -111,7 +111,7 @@
 - For decisions remaining after the known-answer test, run the consensus ladder:
   1. Default: run up to 3 adversarial self-rounds (state, attack, revise) or one `advisor` call.
   2. High risk (kernel/rules semantics, public contract, data shape, hard to undo): add one external
-     reviewer from `model-dispatch` §1 Advisor row via the mod.
+     reviewer from `model-dispatch` §1 Tiers via the mod.
   3. Ask the user only when the ladder splits, the question is an unrecorded preference (cost, risk
      appetite, priority), or acting overrides an explicit user instruction.
 - Report the decision, who agreed, and the evidence so the user can override after the fact.

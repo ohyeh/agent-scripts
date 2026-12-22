@@ -1,6 +1,6 @@
 ---
 name: session-handoff
-description: "Creates comprehensive handoff documents for seamless AI agent session transfers. Triggered when: (1) user requests handoff/memory/context save, (2) context window approaches capacity, (3) major task milestone completed, (4) work session ending, (5) user says 'save state', 'create handoff', 'I need to pause', 'context is getting full', (6) resuming work with 'load handoff', 'resume from', 'continue where we left off'. Proactively suggests handoffs after substantial work (multiple file edits, complex debugging, architecture decisions). Solves long-running agent context exhaustion by enabling fresh agents to continue with zero ambiguity."
+description: "Creates handoff documents that let another agent session continue the work, and resumes work from one. Use when the user wants to save or hand off the current state (handoff, context save, pause, end of a work session, context running out), or wants to continue earlier work from a handoff ('load handoff', 'resume from', 'continue where we left off')."
 ---
 
 # Handoff
@@ -17,9 +17,6 @@ Determine which mode applies:
 **Resuming from a handoff?** User wants to continue previous work, load context, or mentions an existing handoff.
 - Follow: RESUME Workflow below
 
-**Proactive suggestion?** After substantial work (5+ file edits, complex debugging, major decisions), suggest:
-> "We've made significant progress. Consider creating a handoff document to preserve this context for future sessions. Say 'create handoff' when ready."
-
 ## CREATE Workflow
 
 ### Step 1: Generate Scaffold
@@ -30,7 +27,7 @@ Run the smart scaffold script to create a pre-filled handoff document:
 python3 ~/.agents/skills/session-handoff/scripts/create_handoff.py [task-slug] --model <your model ID>
 ```
 
-Example: `python3 ~/.agents/skills/session-handoff/scripts/create_handoff.py implementing-user-auth --model claude-opus-5-5`
+Example: `python3 ~/.agents/skills/session-handoff/scripts/create_handoff.py implementing-user-auth --model <your model ID>`
 
 Pass `--model` with the model ID you run as: no CLI puts it in the environment. Without it, the Model line stays a `[TODO]` and the validator blocks.
 

@@ -1,8 +1,8 @@
 # Claude Code Dynamic Workflows (this directory's guide)
 
-This directory is **where Claude Code natively discovers saved dynamic
-workflows**. Workflow scripts placed here can be invoked directly with
-`/<name>` by anyone who clones this repo.
+This directory holds the **canonical copies** of the workflow recipes.
+`skills/using-workflows/scripts/install.sh` deploys them to `~/.claude/workflows/`,
+where Claude Code discovers them. After deployment, invoke one with `/<name>`.
 
 > This file is the reference manual for each recipe.
 
@@ -14,8 +14,8 @@ workflows**. Workflow scripts placed here can be invoked directly with
 
 | Location | Scope | Visibility |
 | --- | --- | --- |
-| `.claude/workflows/` (this directory, project-level) | Shared with the repo, version-controlled | Everyone who clones it |
-| `~/.claude/workflows/` (home directory, personal-level) | Available in every project | Only you |
+| `.claude/workflows/` (project-level) | Shared with the repo, version-controlled | Everyone who clones it |
+| `~/.claude/workflows/` (home directory, personal-level; these recipes are deployed here) | Available in every project | Only you |
 
 - Both locations are invoked with `/<name>`; **on a name collision, project-level wins** (it shadows the personal-level one).
 - **Deriving the command name**: the official docs don't explicitly define how `<name>` is derived from the filename. A script's `meta.name` (e.g. `consensus-gate`) is its stable anchor. This file keeps the `.workflow.js` suffix to make its purpose explicit.
@@ -31,7 +31,7 @@ workflows**. Workflow scripts placed here can be invoked directly with
 ## How to use
 
 ```text
-# Shorthand (once this directory is discovered)
+# Shorthand (once the recipes are deployed)
 /consensus-gate
 
 # With structured parameters (the script reads them via the global `args`)
@@ -57,10 +57,10 @@ Workflow({ scriptPath: "<abs path>/consensus-gate.workflow.js", args: {...} })
   pipeline: implement the spec → review the change through the ladder: L0
   `verifyCommands` + manifest → L1 `pr-review-toolkit:code-reviewer` on sonnet
   (+ Luna via `luna: true`) → TK one-pass `pr-review-toolkit` report (`toolkit`,
-  default all four agents; findings fixed once) → L2
+  default all four agents; findings fixed once) → optional L2 (`l2: true`, default off):
   `pr-review-toolkit:code-reviewer` on opus (fable first only with `l2Model: 'fable'`, a seat the user approved; ≤3);
-  still blocking → stop and ask the user (no L3). The implementer model fixes every finding between rounds; the
-  finalizer only runs the verify commands and the deviation gate, it never
+  last layer still blocking → stop and ask the user (no L3). The implementer model fixes every finding between rounds; the
+  finalizer reuses the last L0 run as check evidence and applies the deviation gate, it never
   edits. A layer with no reviewer left aborts at review (P2-A5); a failed L1
   seat is a logged warning. **See the file header for args examples.**
 

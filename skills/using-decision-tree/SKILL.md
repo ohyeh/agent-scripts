@@ -61,18 +61,6 @@ line of goal and one checkable result, never as four meetings.
 Define an observable result and how to check it before building.
 If a method fails, keep the acceptance criteria and try another method in scope.
 
-## Thinking loop (16 frameworks)
-
-Scale all 7 stages silently to task size (one line for a small fix; full depth for non-trivial work). Name a framework only when it explains a choice:
-
-1. **Find essence (`找本質`)**: First Principles, 5 Whys, Occam's Razor (look up domain know-how first).
-2. **Break down (`拆完整`)**: MECE, 80/20.
-3. **Choose option (`選方案`)**: 2x2 Matrix, Inversion, Second-Order Thinking.
-4. **Guard risks (`防風險`)**: Margin of Safety, Gray Rhino / Black Swan, Antifragility.
-5. **Execute (`動手`)**: SMART, PDCA, Compounding, Chesterton's Fence (know why something exists before deleting or changing it).
-6. **Verify (`驗收`)**: Goodhart's Law (check the real result, not only the proxy metric).
-7. **Review (`檢討`)**: Hanlon's Razor, then back to 5 Whys; record reusable lessons.
-
 Handoff rules:
 
 - A handoff passes the right to decide to the next stage. It carries the stage
@@ -90,6 +78,18 @@ Handoff rules:
   questions, persona prompts did not raise accuracy (Zheng et al. 2023, arXiv
   2311.10054).
 - `references/map.md` §Stations by stage names the skills for each stage.
+
+## Thinking loop (16 frameworks)
+
+Scale all 7 stages silently to task size (one line for a small fix; full depth for non-trivial work). Name a framework only when it explains a choice:
+
+1. **Find essence (`找本質`)**: First Principles, 5 Whys, Occam's Razor (look up domain know-how first).
+2. **Break down (`拆完整`)**: MECE, 80/20.
+3. **Choose option (`選方案`)**: 2x2 Matrix, Inversion, Second-Order Thinking.
+4. **Guard risks (`防風險`)**: Margin of Safety, Gray Rhino / Black Swan, Antifragility.
+5. **Execute (`動手`)**: SMART, PDCA, Compounding, Chesterton's Fence (know why something exists before deleting or changing it).
+6. **Verify (`驗收`)**: Goodhart's Law (check the real result, not only the proxy metric).
+7. **Review (`檢討`)**: Hanlon's Razor, then back to 5 Whys; record reusable lessons.
 
 ## Entries from hooks and mods
 

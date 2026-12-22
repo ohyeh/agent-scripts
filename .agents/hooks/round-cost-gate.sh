@@ -74,6 +74,6 @@ jq -cn --arg ts "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" --arg sid "$(printf '%s' "$IN
   >> "$DATA_DIR/round-cost-stats.jsonl"
 
 [ "$run" -eq "$NUDGE_AT" ] || exit 0
-jq -cn --arg ctx "round-cost-gate: this is single-read round $run in a row. Each round re-reads the whole context (cost = rounds × context size). Put every remaining read you can name into ONE call (several commands joined with &&, or ctx_batch_execute), or delegate discovery and ask for source references. Before relying on a delegated conclusion, inspect the evidence that controls the decision. If you cannot inspect it, attribute the conclusion and mark unverified parts UNCONFIRMED." \
+jq -cn --arg ctx "round-cost-gate: this is single-read round $run in a row. Each round re-reads the whole context (cost = rounds × context size). Put every remaining read you can name into ONE call (several commands joined with &&, or ctx_batch_execute), or, for a wide search that is independent of your next step, delegate it and ask for source references. Before relying on a delegated conclusion, inspect the evidence that controls the decision. If you cannot inspect it, attribute the conclusion and mark unverified parts UNCONFIRMED." \
   '{hookSpecificOutput: {hookEventName: "PreToolUse", additionalContext: $ctx}}'
 exit 0

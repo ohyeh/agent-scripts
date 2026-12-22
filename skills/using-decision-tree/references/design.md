@@ -149,7 +149,7 @@ review. Constraint loading and small scoped edits stay inline.
 
 Defaults: DESIGN.md at `{repo}/DESIGN.md` unless a docs convention exists;
 Gate 0 viewports desktop + mobile for any responsive deliverable; `cli` for
-delegated stages per `model-dispatch` §5 unless the repo's CLAUDE.md says.
+delegated stages per `model-dispatch` §4 unless the repo's CLAUDE.md says.
 
 ### Quality loop — no pipeline ends at "built"
 

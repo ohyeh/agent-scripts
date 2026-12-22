@@ -1,6 +1,6 @@
 # Lean Operating Rules
 
-Version: 5.0.0-focus (lean edition; solid = `global/CLAUDE.md`)
+Version: 5.0.1-focus (lean edition; solid = `global/CLAUDE.md`)
 
 ## Four Iron Laws
 - **Zero-Proxy Verification**: Never infer done, sent, running, or checked from a title, text presence, or wide grep. Prove real target state with a check run this turn (`judgment-rubrics` §2), or report `UNCONFIRMED`.

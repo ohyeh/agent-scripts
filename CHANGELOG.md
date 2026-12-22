@@ -1,5 +1,22 @@
 # Changelog
 
+## Kernel 5.0.1: prompt audit for Opus 5.6, by Claude and Neon consensus
+
+- Owner 2026-12-22: 「跟他共識 然後就好」, after `/claude-api prompt-audit` on this repo. Base `6a0782f`.
+- Delegation (kernel, `model-dispatch` §2, `harness-diagnosis`, `round-cost-gate.sh`): "more than three
+  file reads" no longer means delegate. Delegate large, independent work; do small work directly. The §6
+  independent verification stays, now as its own bullet. Anthropic measured about 55% more cost per ticket
+  when delegation was mandatory (support-desk benchmark, Opus 5.5); it was not measured on this repo.
+- Facts: the build recipe header and README match the code (`effort` defaults to `high`; `reviewEffort`
+  takes `high|xhigh|max`; L2 is optional); six dangling references; the lock restore pins `skills@1.7.2`;
+  Agent tool defaults; quick-say is 0.8.12 in `marketplace.json`.
+- Retired names: `defuddle` and `diagnosing-bugs` leave the live guidance and join `check-dead-refs.sh`.
+- Scope: ASD-STE100 covers procedural English only. `delegation-templates` and `session-handoff` have
+  shorter triggers, and the proactive handoff suggestion is gone.
+- Incident details leave `loops.md` and `delegation-templates`; their rules stay.
+- `using-decision-tree`: the 16 frameworks move below the handoff rules, text unchanged.
+- Not taken: an edit to the vendored `attention-kind.md`, which would need a merge at each upstream update.
+
 ## using-bot-agents 2.7.0: read first, short setup messages, wait after every send
 
 - Owner 2026-12-17, three corrections in one session: a reply went unseen because no wait ran after
