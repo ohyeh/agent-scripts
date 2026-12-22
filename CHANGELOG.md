@@ -1,5 +1,24 @@
 # Changelog
 
+## Duet retro items in the routed rules; quick-say 0.8.13
+
+- Owner 2026-12-22: 「ＤＵＥＴ上那些 ＲＥＴＲＯ片段的吸收呢？」, 「都搞定收工就幫我部署到各台啊」. Source: the Duet weekly of 12-22 07:25 (`4c722dba`
+  in agent_automation). Base `763225f`. The rule text is Codex's replacement text, word for word (`b4619a334ec7c9e0`); advisor
+  confirmed. This entry and quick-say are outside that hash. Approval path: `maintenance` §1, semantic rule row. Rollback for
+  each item: delete its bullet.
+- #6 (`judgment-rubrics` §2): prior sessions, reports and Git history come before "not done". Fails today: MBA claude 12-15.
+- #37 (`judgment-rubrics` §2): an issue closes on its body's acceptance plus changes the owner approved. Fails today: 12-22 01:12,
+  12 issues stayed open on conditions added later.
+- #21 (`operator-defaults`): one combined report after every bot's full reply. Fails today: MBPR agy 12-16 21:50.
+- #31 (`operator-defaults`): a carried design assumption names its source. Fails today: MBPR claude 12-19 20:59, a day/night rule
+  an agent had added.
+- #38 (`operator-defaults`): list the outgoing files before a product push. Fails today: MBA claude 12-21 17:45, 312 spec files.
+- #22 + #35 (`operator-defaults`, Test cost): requested scope, named device, real hardware before a simulator. Fails today:
+  12-14 18:08 and 12-21 15:03.
+- Not added: #20, #24 and #25 already have a rule. #4 and #34 change a skill and wait for the owner's approval of the exact text.
+- quick-say 0.8.13: the 收工 phrase no longer tells the agent to copy the old methods; `create_handoff.py` carries them. The owner
+  saw the exact sentence on 2026-12-22.
+
 ## Kernel 5.0.4, faster handoffs, caps that reach the model, and a skill cut that stays cut
 
 - Owner 2026-12-22: 「session-handoff 優化、加速 這需要改 最嚴重」, 「ＳＴＥＥＲ 處理 欠佳 明明同件事 已讀亂回」, 「常犯的反而是 小改動就無意義的跑 而不是大段落一次跑」,

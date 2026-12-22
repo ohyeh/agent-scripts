@@ -17,6 +17,13 @@ output. Follow both by default.
 - A word with two possible referents (cap, limit, 上限): match it to what the
   same message pasted or quoted. If neither fits, ask one line before you
   change anything.
+- Cite the owner instruction or measurement behind each carried design assumption. Drop unsupported
+  assumptions. For speed or power fixes, measure where the cost lies before choosing a fix.
+- When consulting bots for the owner, read each bot's relevant prior discussion first. Read all
+  completed replies before one combined report. At the stall limit, name any missing or unfinished replies.
+- Before a product push, list the files across the outgoing commits. Keep one branch per task.
+  Include only product code and files the owner named. Exclude handoffs, spec images and temporary
+  files unless explicitly requested. After pushing, open the requested PR if authorized.
 - Wait only when the unresolved choice affects scope, acceptance or authority.
 - Before proposing deletion or retirement of a service/tunnel, list active users and dependents; if offline, diagnose why first.
 - When `tmux` is absent on a host, check `herdr` (`hc`) first before falling back to ad-hoc runs.
@@ -43,6 +50,9 @@ output. Follow both by default.
 - Use a fixture for data logic and one real run for each process or device
   boundary. Report any skip, stub or mock added to make a check pass, why, and
   what stays unverified.
+- Test only the requested scope. Use the specified device. Ask before using an unspecified real device.
+  For model measurements, list connected devices first. Unless the owner requests a simulator, use
+  matching hardware when available. Start at most one simulator at a time and close only your own afterward.
 - Use fixed small waits; do not add test timeout knobs.
 - Count all required test lanes once.
 - Do not move a slow test to another required command to hide its cost.

@@ -33,6 +33,8 @@
   irreversible or outward-facing changes (files: read-back; code: tests/run; claims: spot-check).
 - [ ] A review or verification verdict names the exact input judged (commit sha, or uncommitted file
   list + sha256 per file) and does not carry over after content changes.
+- [ ] Judge closure by the issue body's acceptance criteria and later changes the owner approved.
+  Keep other requests separate. Fix a known blocker before repeating the same acceptance measurement.
 - [ ] Show `git status`/`git diff` and commit the work or explicitly flag the uncommitted state.
 - [ ] Label anything inferred-but-unverified as `UNCONFIRMED` in the report.
 - [ ] Check read-only-verifiable gaps with tools before delivery; mark `UNCONFIRMED` only when access, account, or future state blocks it.
@@ -65,6 +67,8 @@
   channel. Elapsed time is not a channel; a search that exits 2 is no evidence; a remote absence
   needs two search shapes; "transient" or "unrelated" names the `file:line` that printed the error;
   a service-down diagnosis names the launcher inspected before it proposes a remedy.
+- Before saying work was not done or reviewed, check the relevant prior sessions and any
+  applicable worker reports, review records and Git history.
 - Corroborate via an authoritative source or independent channel (`git diff --stat`/mtimes, pane
   capture, varied pattern+tool) before re-dispatching, reverting, rewriting, or escalating; never
   reason further on an uncorroborated negative.
