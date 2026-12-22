@@ -330,15 +330,6 @@
       "installedAt": "2026-08-08T03:30:00.000Z",
       "updatedAt": "2026-12-18T18:42:45.507Z"
     },
-    "agent-chat": {
-      "source": "ohyeh/agent-chat",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ohyeh/agent-chat.git",
-      "skillPath": "skills/agent-chat/SKILL.md",
-      "skillFolderHash": "4d63a544226eb09ce58992f88304aa61bc7c3299",
-      "installedAt": "2026-12-19T04:37:58.374Z",
-      "updatedAt": "2026-12-19T11:51:57.899Z"
-    },
     "ui-research": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
