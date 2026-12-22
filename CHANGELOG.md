@@ -1,5 +1,12 @@
 # Changelog
 
+## Kernel 5.0.3: wording fixes from Neon's review of 5.0.2
+
+- Owner 2026-12-22: 「agy 有幫看用字了嗎」. Neon had not reviewed 5.0.2; it found three gaps.
+- Bulk output is filtered before it enters context, not after.
+- The stall limit (else 10m) also covers an in-session wait.
+- The lean edition gets back "investigate doubt" and "within scope".
+
 ## Kernel 5.0.2: fit for Codex, by Claude and Codex consensus
 
 - Owner 2026-12-22: 「因為同時會和 codex 共用 kernel 所以也看他適配性」. Reviewed by GPT-6.3 Astra in a live
