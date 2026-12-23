@@ -150,6 +150,8 @@ skills_stale_pin() {
   skills_step sync bash "$repair/scripts/sync-skills-lock.sh" || return $?
   if ! git -C "$repair" diff --quiet -- skills-lock.json; then
     skills_step commit git -C "$repair" commit --only -m 'Sync skill pins after deploy upgrade' -- skills-lock.json || return $?
+    # main is semi-linear: close the pin commit with a merge commit.
+    skills_step merge git -C "$repair" reset -q --soft "$(git -C "$repair" commit-tree 'HEAD^{tree}' -p HEAD~1 -p HEAD -m 'Merge skill pin sync')" || return $?
     skills_step push git -C "$repair" push origin "HEAD:${RELEASE_REF#refs/heads/}" || return $?
   fi
   if [ "$repair" != "$SRC" ]; then
