@@ -125,9 +125,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
       "skillPath": "skills/diagram-design/SKILL.md",
-      "skillFolderHash": "0a7d62674bc6039c58fe6ab7c8f51df0d7ae6677",
+      "skillFolderHash": "b32b57aa678c3a2b081fc47b78582cf8e7211333",
       "installedAt": "2026-08-13T03:09:56.853Z",
-      "updatedAt": "2026-12-22T04:30:20.966Z"
+      "updatedAt": "2026-12-23T06:02:21.312Z"
     },
     "domain-modeling": {
       "installedAt": "2026-07-18T20:49:31.166Z",
@@ -157,13 +157,13 @@
       "updatedAt": "2026-11-22T02:17:40.000Z"
     },
     "impeccable": {
-      "installedAt": "2026-07-18T20:48:31.460Z",
-      "skillFolderHash": "7ca1e37cae01e88e2eb298743607d8a04b41b223",
-      "skillPath": ".agents/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
-      "updatedAt": "2026-12-15T22:07:20.345Z"
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "skillFolderHash": "8754e09228dcda9ea1ab1c8898fe3258f8a54ff6",
+      "installedAt": "2026-07-18T20:48:31.460Z",
+      "updatedAt": "2026-12-23T06:02:26.093Z"
     },
     "maintain-verification-skill": {
       "installedAt": "2026-10-23T10:44:31.765Z",
