@@ -1,5 +1,15 @@
 # Changelog
 
+## agent-device retired
+
+- Owner 2026-12-24: 「是不是可以棄用 agent-device 了？ 我實在受夠 ＷＤＡ」; on the project that still uses it: 「不用等」.
+- `agent-device` leaves `skills-lock.json`, so deploy removes the skill. `agent-device-target-gate.sh` is deleted; deploy and the
+  Cursor installer also remove the copies and entries that are already installed, and deploy fails if one is left.
+- `map.md`: a phone app goes to the project's own device skill, a macOS app to `codex-cu`; a TV app has no fleet tool.
+- Kept: the `idevicesyslog` guard and its `~/.config/agent-device/fragile-devices` list. They protect fragile phones and do not
+  need the tool. The `agent-device` binary on a host is not touched.
+- Rollback: revert this batch, then deploy.
+
 ## Kernel 5.0.5: the decision tree follows the golden workflow v2.3
 
 - Owner 2026-12-22: 「using-decision-tree  整體鏈路 搭配 dot 那個工作流」, 「你們有共識就套用 部署啊 問啥笨問題」. Agreed by Claude, Neon and Codex on

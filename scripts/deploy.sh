@@ -465,7 +465,6 @@ hook_install "$SRC/.agents/hooks/skill-router-table.tsv" 0644
 hook_install "$SRC/.agents/hooks/skill-chain-nudge.sh"
 hook_install "$SRC/.agents/hooks/bash-read-audit.sh"
 hook_install "$SRC/.agents/hooks/artifact-title-gate.sh"
-hook_install "$SRC/.agents/hooks/agent-device-target-gate.sh"
 # idevicesyslog guard (2026-10-28 iPhone panic): sits ahead of the real binary in PATH.
 if [ "$CHECK" = 1 ]; then
   { cmp -s "$SRC/.agents/bin/idevicesyslog" ~/.local/bin/idevicesyslog && [ -x ~/.local/bin/idevicesyslog ]; } || { echo "FAIL [bin] ~/.local/bin/idevicesyslog missing, not executable, or differs from the release" >&2; exit 1; }
@@ -511,7 +510,6 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
    --arg subledger "\"\$HOME/.agents/hooks/subagent-ledger.sh\"" \
    --arg ledger "\"\$HOME/.agents/hooks/context-ledger.sh\"" \
    --arg audit "\"\$HOME/.agents/hooks/bash-read-audit.sh\"" \
-   --arg device "\"\$HOME/.agents/hooks/agent-device-target-gate.sh\"" \
    --arg assignhost "\"\$HOME/.agents/hooks/tmux-assign-host-gate.sh\"" \
    --arg review "\"\$HOME/.agents/hooks/review-dispatch-gate.sh\"" \
    --arg wfcap "\"\$HOME/.agents/hooks/workflow-agent-cap.sh\"" \
@@ -585,7 +583,7 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
   | ensure("SubagentStop"; $subledger)
   | ensure("SessionStart"; $subledger)
   | ensureMatched("PreToolUse"; "Bash"; $audit)
-  | ensureMatched("PreToolUse"; "Bash"; $device)
+  | retireScript("agent-device-target-gate\\.sh")   # retired 2026-12-24: owner dropped agent-device
   | ensureMatched("PreToolUse"; "Bash"; $assignhost)
   | ensureMatched("PreToolUse"; "Agent"; $review)
   # W44-1: settings PreToolUse never fires for mod tools; the tmux-agent mod runs this gate
@@ -635,6 +633,7 @@ apply "$tmp_settings" "$SETTINGS" hooks
 # Only now: a failed settings rewrite above exits first, so a live entry never points at a removed script.
 w rm -f ~/.agents/hooks/compaction-cap-gate.sh  # retired 2026-11-28; the compaction cap stopped long tasks
 w rm -f ~/.agents/hooks/claim-evidence-gate.sh  # retired 2026-12-11
+w rm -f ~/.agents/hooks/agent-device-target-gate.sh  # retired 2026-12-24
 
 # Codex sends Claude-shaped hook payloads (live dump 2026-09-26), so the tool/stop gates run as-is.
 if [ -d ~/.codex ]; then
@@ -779,7 +778,7 @@ if [ -d ~/.grok ]; then
   apply "$t" ~/.grok/hooks/agent-scripts.json hooks
 fi
 
-for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit agent-device-target-gate tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
+for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
   if [ ! -x ~/.agents/hooks/$h.sh ] || ! grep -q "$h" "$SETTINGS"; then
     echo "FAIL [hooks] $h.sh not installed or not registered in settings.json" >&2
     exit 1
@@ -810,6 +809,10 @@ if [ -e ~/.agents/hooks/compaction-cap-gate.sh ] || jq -e '[.hooks // {} | .[] |
 fi
 if [ -e ~/.agents/hooks/claim-evidence-gate.sh ] || jq -e '[.hooks // {} | .[] | .[] | .hooks[]? | .command | strings | select(test("/claim-evidence-gate\\.sh"))] | length > 0' "$SETTINGS" >/dev/null; then
   echo "FAIL [hooks] retired claim-evidence-gate.sh still installed or registered" >&2
+  exit 1
+fi
+if [ -e ~/.agents/hooks/agent-device-target-gate.sh ] || jq -e '[.hooks // {} | .[] | .[] | .hooks[]? | .command | strings | select(test("/agent-device-target-gate\\.sh"))] | length > 0' "$SETTINGS" >/dev/null; then
+  echo "FAIL [hooks] retired agent-device-target-gate.sh still installed or registered" >&2
   exit 1
 fi
 jq -e . "$SETTINGS" >/dev/null || { echo "FAIL [hooks] settings.json is no longer valid JSON" >&2; exit 1; }
