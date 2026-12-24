@@ -38,7 +38,6 @@ host-load-gate|preToolUse||false
 subagent-ledger|subagentStart||false
 subagent-ledger|subagentStop||false
 bash-read-audit|preToolUse|Shell|false
-agent-device-target-gate|preToolUse|Shell|true
 tmux-assign-host-gate|preToolUse|Shell|true
 rm-home-gate|preToolUse|Shell|true
 deny-replay-gate|preToolUse||true
@@ -103,14 +102,14 @@ for event, name, cmd, entry in wanted:
         new_arr.append(entry)
     hooks[event] = new_arr
 
-# retired 2026-12-11: claim-evidence-gate
+# retired 2026-12-11: claim-evidence-gate; 2026-12-24: agent-device-target-gate
 for event in list(hooks):
     if isinstance(hooks[event], list):
-        hooks[event] = [i for i in hooks[event] if not (isinstance(i, dict) and "fleet-claim-evidence-gate.sh" in str(i.get("command", "")))]
+        hooks[event] = [i for i in hooks[event] if not (isinstance(i, dict) and any(r in str(i.get("command", "")) for r in ("fleet-claim-evidence-gate.sh", "fleet-agent-device-target-gate.sh")))]
 
 open(dest, "w").write(json.dumps(data, indent=2) + "\n")
 PY
 mv "$tmp" "$JSON"
-rm -f "${HOOK_DIR}/fleet-claim-evidence-gate.sh"
+rm -f "${HOOK_DIR}/fleet-claim-evidence-gate.sh" "${HOOK_DIR}/fleet-agent-device-target-gate.sh"
 
 echo "PASS [cursor-hooks] $JSON"

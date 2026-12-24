@@ -37,16 +37,6 @@
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "updatedAt": "2026-12-21T03:18:09.408Z"
     },
-    "agent-device": {
-      "commit": "48d8f5808f0a6571f29d8ab6119303d22c573198",
-      "installedAt": "2026-07-18T20:47:33.875Z",
-      "skillFolderHash": "862526eef491039f09f5f75b6c6ff3c12e287fb2",
-      "skillPath": "skills/agent-device/SKILL.md",
-      "source": "callstackincubator/agent-device",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/callstackincubator/agent-device.git",
-      "updatedAt": "2026-12-21T03:18:09.419Z"
-    },
     "apple-design": {
       "installedAt": "2026-07-18T20:47:41.108Z",
       "skillFolderHash": "2c7cd38f7c24b7300cd4d724ae1179e92fab72bd",
