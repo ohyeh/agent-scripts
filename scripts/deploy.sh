@@ -65,7 +65,8 @@
 #   9. codex-cu - installs codex-cu-mcp + codex-cu-proxy into ~/.local/bin and
 #                 registers "codex-cu" at USER scope (Claude/Cursor/agy), so
 #                 Codex computer use works in every project with no per-repo
-#                 .mcp.json. SKIPs where the Computer Use plugin is absent.
+#                 .mcp.json. The skill comes from agent-chat, not from this repo.
+#                 SKIPs without the skill or the Computer Use plugin.
 set -euo pipefail
 
 # macOS ships `md5 -q`; Linux (grok-bot VM) has md5sum only and a non-login ssh
@@ -959,7 +960,7 @@ deploy_method=tarball; [ "$CLONE_TRACKED" = 1 ] && deploy_method=clone-tracked
 echo "==> [codex-cu] install proxy + register at user scope"
 if [ "$CHECK" = 1 ]; then echo "SKIP [codex-cu] no read-only check"
 elif grep -Fqx codex-cu <<<"$(chat_skills)"; then bash ~/.agents/skills/codex-cu/scripts/install-codex-cu.sh
-else bash "$SRC/skills/codex-cu/scripts/install-codex-cu.sh"; fi
+else echo "SKIP [codex-cu] not on this host; agent-chat ships it: agent-chat skill get codex-cu"; fi
 
 if [ "$CHECK" = 0 ]; then
 mkdir -p ~/.local/state/agent-scripts
