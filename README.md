@@ -49,7 +49,8 @@ The skills-only restore below is Layer 4 of that script, kept for the skill-set-
 
 `skills-lock.json` at the repo root is the fleet's canonical skill set (entry count lives in the file, never here): a byte-identical COPY of the reference machine's
 `~/.agents/.skill-lock.json`, not a union merged from several machines. Every machine
-converges to this same set, so `cmp` between the two files is the check — a repo lock that
+converges to this same set, so `cmp` between the two files is the check (on a host with skills from
+agent-chat, `deploy.sh` leaves those out of its copy) — a repo lock that
 differs from the reference machine's is a defect, whichever side is newer. Two manual-only
 items are deliberately excluded: `commit-commands` (a Claude Code plugin, not a skill) and
 `note` (hand-copied, no tool-resolvable source).

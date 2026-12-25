@@ -4,7 +4,7 @@
 # the owner's Arc, which also reports name "Chrome", after the owner said many times
 # to use Chrome only).
 #
-# Text match on the JS: a browser call (getTab, createBrowserTab, getBrowser) must
+# Text match on the JS: a browser call (openManaged, getTab, createBrowserTab, getBrowser) must
 # carry the extensionInstanceId that the probe recorded, and no other literal browser
 # ("iab"/"mcpapps" are in-app, allowed). Numeric ids differ per cua runtime, so they
 # prove nothing. getApp on Arc or another Chromium browser is denied too. The proof
@@ -26,10 +26,10 @@ def deny(msg):
 app = re.search(r"getApp\(\s*[\x27\"`]([^\x27\"`]+)", code)
 if app and re.search(r"\b(arc|brave|edge|chromium|vivaldi|opera|dia)\b|company\.thebrowser", app.group(1), re.I):
     deny("getApp(" + app.group(1) + ") drives the owner\x27s own browser. Use only Google Chrome, through the browser surface.")
-if not re.search(r"\b(getTab|createBrowserTab|getBrowser|nameSession)\b", code):
+if not re.search(r"\b(openManaged|getTab|createBrowserTab|getBrowser|nameSession)\b", code):
     sys.exit(0)
 lit = r"\s*[\x27\"`]([^\x27\"`]+)[\x27\"`]"
-named = re.findall(r"browser\s*:" + lit, code) + re.findall(r"createBrowserTab\(" + lit, code) \
+named = re.findall(r"browser(?:Id)?\s*:" + lit, code) + re.findall(r"createBrowserTab\(" + lit, code) \
       + re.findall(r"extensionInstanceId\s*:" + lit, code) + re.findall(r"getBrowser\(\s*\{\s*id\s*:" + lit, code)
 if re.search(r"getTab\(\s*\{\s*mention", code) and not named:
     sys.exit(0)  # an @-mention the owner supplied names its own tab
