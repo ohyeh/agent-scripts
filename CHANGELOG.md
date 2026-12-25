@@ -1,5 +1,14 @@
 # Changelog
 
+## The Chrome gate knows openManaged, and an upgrade no longer brings an old codex-cu back
+
+- `codex-cu-chrome-gate.sh` also checks `openManaged` and a literal `browserId:`. Before, the way that the skill teaches went past it.
+- `~/.agents/.skill-lock.json` no longer lists the skills that agent-chat put on this host: `npx skills upgrade -g` read it and would
+  have put the old copy back.
+- Deploy finds those skills by the folder itself (`AGENT_CHAT_STATE`, `XDG_STATE_HOME`, a link, a `/` at the end of `HOME`), and
+  one whose folder is gone is no longer protected.
+- Rollback: revert this batch, then deploy.
+
 ## Deploy leaves the skills of agent-chat alone
 
 - A skill that `agent-chat skill get` put on a host belongs to agent-chat: deploy does not install, check or remove it, nor the

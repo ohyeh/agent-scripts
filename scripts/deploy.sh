@@ -322,8 +322,14 @@ layer layer_workflows
 # this deploy neither installs, checks nor removes them. A host moves one skill by one `skill get`.
 chat_skills() {
   echo agent-chat
-  local note="$HOME/.local/state/agent-chat/skills.json"
-  [ ! -f "$note" ] || jq -r --arg d "$HOME/.agents/skills/" 'keys[] | select(startswith($d)) | ltrimstr($d) | select(contains("/") | not)' "$note"
+  local note="${AGENT_CHAT_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/agent-chat}/skills.json" path
+  [ -f "$note" ] || return 0
+  # The note holds full paths; compare the folder itself, so a link or a "/" at the end of HOME does not matter.
+  # A skill whose folder is gone is not there to protect: it is installed again.
+  jq -r 'keys[]' "$note" | while IFS= read -r path; do
+    [ -f "$path/SKILL.md" ] && [ "$path/SKILL.md" -ef "$HOME/.agents/skills/$(basename "$path")/SKILL.md" ] || continue
+    basename "$path"
+  done
 }
 layer_skills() {
 echo "==> [skills] restoring skills-lock.json via npx skills experimental_install"
@@ -347,10 +353,16 @@ fi
 # untouched (2026-09-04: local 67 / .44 69 vs repo 70). The README contract is
 # "byte-identical copy", so converge the machine-global lock to the repo lock.
 G="${SKILLS_GLOBAL_LOCK:-$HOME/.agents/.skill-lock.json}"
-w cp "$SRC/skills-lock.json" "$G"
-if ! cmp -s "$SRC/skills-lock.json" "$G"; then
+# Without the skills of agent-chat: `npx skills upgrade -g` reads this file and would put the old copy back.
+want="$SRC/skills-lock.json"
+if jq -e --arg own "$chat" '.skills as $s | any($own | split("\n")[]; $s[.] != null)' "$want" >/dev/null; then
+  want="$WORKDIR/skills-lock.host.json"
+  jq --arg own "$chat" 'reduce ($own | split("\n")[]) as $n (.; del(.skills[$n]))' "$SRC/skills-lock.json" > "$want"
+fi
+w cp "$want" "$G"
+if ! cmp -s "$want" "$G"; then
   echo "FAIL [skills] $G is not the release lock; deploy restores it. Pins that differ: $(jq -r -n \
-    --slurpfile r "$SRC/skills-lock.json" --slurpfile g "$G" '[($r[0].skills + $g[0].skills | keys[])
+    --slurpfile r "$want" --slurpfile g "$G" '[($r[0].skills + $g[0].skills | keys[])
     | select($r[0].skills[.] != $g[0].skills[.])] | join(" ")' 2>/dev/null || echo '(unreadable)')" >&2
   exit 1
 fi
@@ -946,7 +958,7 @@ deploy_method=tarball; [ "$CLONE_TRACKED" = 1 ] && deploy_method=clone-tracked
 # SKIPs on a host with no Computer Use plugin; that is not a failure.
 echo "==> [codex-cu] install proxy + register at user scope"
 if [ "$CHECK" = 1 ]; then echo "SKIP [codex-cu] no read-only check"
-elif chat_skills | grep -Fqx codex-cu; then bash ~/.agents/skills/codex-cu/scripts/install-codex-cu.sh
+elif grep -Fqx codex-cu <<<"$(chat_skills)"; then bash ~/.agents/skills/codex-cu/scripts/install-codex-cu.sh
 else bash "$SRC/skills/codex-cu/scripts/install-codex-cu.sh"; fi
 
 if [ "$CHECK" = 0 ]; then
