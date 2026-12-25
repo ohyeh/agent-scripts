@@ -4,7 +4,7 @@
 # while cat/head/sed reads leave no trail. This appends one JSONL line per
 # read-shaped Bash command to read-audit.jsonl in the session's run dir.
 # Command text is never stored because it can contain credentials.
-# Deny rg -E (an encoding flag); warn on truncated searches, partial reads and memory reads.
+# Deny rg -E (an encoding flag); warn on partial reads and memory reads.
 set -u
 
 IN="$(cat)"
@@ -18,10 +18,8 @@ CMD="$(printf '%s' "$IN" | jq -r '.tool_input.command // ""')"
 deny_search() { echo "search evidence: $1" >&2; exit 2; }
 printf '%s' "$CMD" | grep -qE '(^|[|;&])[[:space:]]*rg[[:space:]]+([^|;&]*[[:space:]])?-E([[:space:]]|$)' \
   && deny_search 'rg -E selects encoding; use rg -e for a pattern or --encoding explicitly'
-# Truncation and memory reads are allowed but carry a warning.
+# Partial and memory reads are allowed but carry a warning.
 warn=""
-printf '%s' "$CMD" | grep -qE '(rg|grep)[[:space:]][^;]*\|[[:space:]]*(head|tail)([[:space:]]|$)' \
-  && warn="${warn}WARNING [truncated-search]: a search piped to head or tail cannot prove absence or coverage; re-run it untruncated before an absence claim. "
 printf '%s' "$CMD" | grep -qE '(^|[|;&])[[:space:]]*(head|tail)[[:space:]][^;|]*\.(py|sh|md)([[:space:]]|$)' \
   && warn="${warn}WARNING [partial-read]: a head or tail excerpt cannot establish whole-file content. "
 printf '%s' "$CMD" | grep -qE '(\.agents/shared-memory-inbox|\.codex/memories|read_memory\.py)' \

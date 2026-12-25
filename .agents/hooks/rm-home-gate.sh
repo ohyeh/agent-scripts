@@ -6,8 +6,7 @@
 #   chromium, ...) from Bash (2026-10-23: agents opened other Chromium browsers);
 # - deny: Google Chrome with --headless (2026-11-05 W45 D3: the ask prompt kept landing on the owner);
 # - deny: creating a git worktree (Bash, EnterWorktree, Agent isolation) — the ask prompt kept
-#   landing on the owner (2026-10-16, 2026-10-23, W46: three corrections);
-# - warn: a command that starts with cd to a dir other than the repo root (session cwd drift).
+#   landing on the owner (2026-10-16, 2026-10-23, W46: three corrections).
 #
 # Ask only where the CLI shows a prompt: AGENT_HOOK_ASK_OK=1 (set by claude-only.sh and
 # agy-adapt.sh). Elsewhere ask is a deny: Codex runs an ask reply as a hook failure and
@@ -21,7 +20,7 @@
 # Headless Google Chrome from such a child is refused by Chrome itself: deploy layer_chrome
 # sets the HeadlessMode=2 policy (2026-11-06, grok_bot/pub test/lib/cdp.mjs went around this gate).
 #
-# MODE: DENY exit 2 / ASK / WARN (additionalContext).
+# MODE: DENY exit 2.
 set -u
 
 IN="$(cat)"
@@ -100,22 +99,4 @@ fi
 while IFS= read -r seg; do
   [[ "$seg" =~ (^|[^[:alnum:]_-])git($S.*)?$S+worktree$S+add($S|$) ]] && wt_deny
 done < <(printf '%s\n' "$flat" | tr ';&|()`' '\n\n\n\n\n\n')
-
-# cd warn: only a command whose first word is cd; `(cd x && make)` keeps the session cwd.
-c="${CMD#"${CMD%%[![:space:]]*}"}"
-[[ "$c" =~ ^cd($S+--)?($S+(\"([^\"]*)\"|\'([^\']*)\'|([^[:space:];\&|]*)))?($S|$|[;\&|]) ]] || exit 0
-arg="${BASH_REMATCH[4]}${BASH_REMATCH[5]}${BASH_REMATCH[6]}"
-cwd="$(printf '%s' "$IN" | jq -r '.cwd // .tool_input.working_directory // .tool_input.Cwd // empty')"
-[ -d "$cwd" ] || exit 0
-root="$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null)" || exit 0
-case "$arg" in
-  "") arg="$HOME" ;;
-  "~"|"~/"*) arg="$HOME${arg#\~}" ;;
-esac
-# shortcut: no CDPATH, no $var expansion; symlinks resolve physically (pwd -P).
-dest=""
-case "$arg" in *'$'*|*'`'*|-) ;; *) dest="$(cd "$cwd" 2>/dev/null && cd -- "$arg" 2>/dev/null && pwd -P)" ;; esac
-[ -n "$dest" ] && [ "$dest" = "$(cd "$root" && pwd -P)" ] && exit 0
-jq -cn --arg m "WARNING: cd ${arg} may leave the shell outside the repo root $root. If the shell stays there, later relative paths use that directory. Use absolute paths, git -C, or a subshell." \
-  '{hookSpecificOutput:{hookEventName:"PreToolUse",additionalContext:$m}}'
 exit 0

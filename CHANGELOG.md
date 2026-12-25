@@ -1,5 +1,18 @@
 # Changelog
 
+## Kernel 5.0.6: a question gets an answer, "do X" gets all of X
+
+- Owner 2026-12-25: 「搞好我先確認 了解你們才動手啊」, then 「先改啊 agent script」 on the list that Claude, Duet, dot and Grok Bot agreed.
+- Kernel lines 22, 45 and 46 (and the same lines of the lean edition): answer a question and stop; take a question about running work as a
+  correction; finish an approved X without asking again; show the list once when X is several changes that the owner has not seen.
+  "Unrecorded preference" is no longer a reason to ask. Fails today: 「先執行 kernel」 started work whose content the owner had not seen.
+- `maintenance` §2 and `retro-agenda` step 3: no new rule, hook or skill until 2027-01-25 unless the owner asks for it.
+- `simplified-english`: a decision also says what waits until the owner decides.
+- `bash-read-audit.sh` and `rm-home-gate.sh` lose the `truncated-search` and `cd` warnings: 15,963 and 3,673 times in 30 days on one host.
+  Every deny stays.
+- Not measured: whether the owner has to stop or push agents less often.
+- Rollback: revert this batch, then deploy.
+
 ## The Chrome gate knows openManaged, and an upgrade no longer brings an old codex-cu back
 
 - `codex-cu-chrome-gate.sh` also checks `openManaged` and a literal `browserId:`. Before, the way that the skill teaches went past it.
@@ -40,7 +53,7 @@
 - New `references/engineering-contracts.md`: pass conditions for a speed target, a large deletion, property tests from past bugs
   and hidden invariants.
 - Duet retro #4 and #34 (`design.md`): compare the build with the chosen design element by element; accept mobile web by native
-  feel on a phone. Fail today: MBA claude 12-14 「我需要比稿啊」; MBPR claude 12-21 00:36 「不是這種半吊子」. Rollback: delete the two bullets.
+  feel on a phone. Fail today: MBA claude 12-14 「我需要比稿啊」; main Mac claude 12-21 00:36 「不是這種半吊子」. Rollback: delete the two bullets.
   「比稿」 now means only this comparison; the older line on several styles says "design variant" (found by Duet).
 - Not measured yet: old against new on six real tasks. The change adds 36 lines.
 
@@ -53,8 +66,8 @@
 - #6 (`judgment-rubrics` §2): prior sessions, reports and Git history come before "not done". Fails today: MBA claude 12-15.
 - #37 (`judgment-rubrics` §2): an issue closes on its body's acceptance plus changes the owner approved. Fails today: 12-22 01:12,
   12 issues stayed open on conditions added later.
-- #21 (`operator-defaults`): one combined report after every bot's full reply. Fails today: MBPR agy 12-16 21:50.
-- #31 (`operator-defaults`): a carried design assumption names its source. Fails today: MBPR claude 12-19 20:59, a day/night rule
+- #21 (`operator-defaults`): one combined report after every bot's full reply. Fails today: main Mac agy 12-16 21:50.
+- #31 (`operator-defaults`): a carried design assumption names its source. Fails today: main Mac claude 12-19 20:59, a day/night rule
   an agent had added.
 - #38 (`operator-defaults`): list the outgoing files before a product push. Fails today: MBA claude 12-21 17:45, 312 spec files.
 - #22 + #35 (`operator-defaults`, Test cost): requested scope, named device, real hardware before a simulator. Fails today:

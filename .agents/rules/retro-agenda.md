@@ -25,6 +25,7 @@ Rule edits follow `maintenance.md` §1.
 
 ### 3. Surgical Kernel/Tool Output (≤5 Diffs)
 - Select the top recurring root causes from Step 1–2 (prioritize owner corrections and `ineffective` items).
+- Until 2027-01-25 the default is 0 diffs (`maintenance.md` §2). In the first retro after that date, compare owner corrections and rework before and after with `judged.jsonl`.
 - Produce **≤5 exact diffs** (plus any urgent product-repo tickets). Prefer deleting/simplifying bloated rules, sharpening action points, or fixing tool seams over adding new rules or hooks.
 - Every proposed diff states 4 items: (1) observable difference for owner, (2) today's failing negative case, (3) rollback condition, (4) approval path (`maintenance.md` §1: owner for global/skill/new-gate, consensus for routed rule semantics).
 - Report opens with plain-language TL;DR「共識後預計這樣做」and「需要你決定」(batched once), with evidence tables below.

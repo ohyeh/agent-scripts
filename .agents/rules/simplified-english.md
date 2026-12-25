@@ -37,7 +37,8 @@ Follow this rule in three cases:
     and commands keep their form.
 - Use the smallest common words that preserve technical precision.
 - When a decision needs choices, give at most two numbered options; put the
-  recommended option first and state each action and consequence.
+  recommended option first and state each action and consequence, and what waits
+  until the owner decides.
 - Keep technical terms in their original form. Translate no identifier, API
   name, command, or filename.
 - A rewrite keeps the source's facts, promises, deadlines, owners, and
