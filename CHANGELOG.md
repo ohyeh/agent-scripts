@@ -1,5 +1,12 @@
 # Changelog
 
+## Deploy leaves the skills of agent-chat alone
+
+- A skill that `agent-chat skill get` put on a host belongs to agent-chat: deploy does not install, check or remove it, nor the
+  `agent-chat` skill itself. Before, the next deploy brought the old `codex-cu` back and deleted `mobihover` and `agent-chat`.
+- `codex-cu` stays in this repo until every host has moved.
+- Rollback: revert this batch, then deploy.
+
 ## agent-device retired
 
 - Owner 2026-12-24: 「是不是可以棄用 agent-device 了？ 我實在受夠 ＷＤＡ」; on the project that still uses it: 「不用等」.
