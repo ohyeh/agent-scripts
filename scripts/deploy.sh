@@ -318,6 +318,13 @@ echo "PASS [workflows] $(wc -l <<<"$shipped" | tr -d ' ') managed files match th
 layer layer_workflows
 
 # --- Layer 4: skills -----------------------------------------------------------
+# Skills that agent-chat put on this host (its own, and each `agent-chat skill get`). It updates them, so
+# this deploy neither installs, checks nor removes them. A host moves one skill by one `skill get`.
+chat_skills() {
+  echo agent-chat
+  local note="$HOME/.local/state/agent-chat/skills.json"
+  [ ! -f "$note" ] || jq -r --arg d "$HOME/.agents/skills/" 'keys[] | select(startswith($d)) | ltrimstr($d) | select(contains("/") | not)' "$note"
+}
 layer_skills() {
 echo "==> [skills] restoring skills-lock.json via npx skills experimental_install"
 if [ ! -f "$SRC/skills-lock.json" ]; then
@@ -330,8 +337,9 @@ if ! drift="$(bash "$SRC/scripts/sync-skills-lock.sh" --check)"; then
   skills_stale_pin "$drift"
   return
 fi
+chat="$(chat_skills)"
 if [ "$CHECK" = 0 ]; then
-cp "$SRC/skills-lock.json" ~/skills-lock.json
+jq --arg own "$chat" 'reduce ($own | split("\n")[]) as $n (.; del(.skills[$n]))' "$SRC/skills-lock.json" > ~/skills-lock.json
 ( cd ~ && npx -y skills@1.7.2 experimental_install )   # pinned CLI (AGENTS.md); bump on purpose
 rm -f ~/skills-lock.json
 fi
@@ -361,6 +369,7 @@ folder_tree() { local g; g="$(mktemp -d)"; git init -q "$g"; printf '__pycache__
   git --git-dir="$g/.git" --work-tree="$1" -c core.excludesFile="$g/ex" -c core.autocrlf="${2:-false}" add -A . 2>/dev/null && git --git-dir="$g/.git" write-tree; rm -rf "$g"; }
 skills_missing="" skills_differ=""
 while IFS=$'\t' read -r k sp h; do
+  ! grep -Fqx "$k" <<<"$chat" || continue
   d="$HOME/.agents/skills/$k"
   if [ ! -f "$d/SKILL.md" ]; then skills_missing="$skills_missing $k"; continue; fi
   case "$sp" in */*) [ "$(folder_tree "$d")" = "$h" ] || [ "$(folder_tree "$d" input)" = "$h" ] || skills_differ="$skills_differ $k";; esac
@@ -372,7 +381,7 @@ fi
 
 # `experimental_install` adds/updates the lock roster but retains removed
 # skills. Reconcile the managed directory so every deployment converges.
-allowed_skills="$(jq -r '.skills | keys[]' "$SRC/skills-lock.json")"
+allowed_skills="$(jq -r '.skills | keys[]' "$SRC/skills-lock.json"; echo "$chat")"
 removed_skills=0
 [ "$CHECK" = 1 ] || while IFS= read -r installed_skill; do
   [ "$installed_skill" = synced ] && continue  # owned by Claude Code account-skill sync, not the lock
@@ -385,7 +394,7 @@ done < <(find "$HOME/.agents/skills" -mindepth 1 -maxdepth 1 -type d -exec basen
 
 unexpected_skills="$(comm -23 \
   <(find "$HOME/.agents/skills" -mindepth 1 -maxdepth 1 -type d ! -name synced -exec basename {} \; | sort) \
-  <(printf '%s\n' "$allowed_skills" | sort))"
+  <(printf '%s\n' "$allowed_skills" | sort -u))"
 if [ -n "$unexpected_skills" ]; then
   echo "FAIL [skills] stale managed skills remain: $unexpected_skills" >&2
   exit 1
@@ -937,6 +946,7 @@ deploy_method=tarball; [ "$CLONE_TRACKED" = 1 ] && deploy_method=clone-tracked
 # SKIPs on a host with no Computer Use plugin; that is not a failure.
 echo "==> [codex-cu] install proxy + register at user scope"
 if [ "$CHECK" = 1 ]; then echo "SKIP [codex-cu] no read-only check"
+elif chat_skills | grep -Fqx codex-cu; then bash ~/.agents/skills/codex-cu/scripts/install-codex-cu.sh
 else bash "$SRC/skills/codex-cu/scripts/install-codex-cu.sh"; fi
 
 if [ "$CHECK" = 0 ]; then
