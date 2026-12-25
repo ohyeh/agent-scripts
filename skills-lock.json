@@ -46,15 +46,6 @@
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "updatedAt": "2026-12-13T22:03:16.791Z"
     },
-    "codex-cu": {
-      "installedAt": "2026-10-08T17:59:00.705Z",
-      "skillFolderHash": "0d6dcbbfc01705d3e8b45763f7263a116328eb7f",
-      "skillPath": "skills/codex-cu/SKILL.md",
-      "source": "ohyeh/agent-scripts",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ohyeh/agent-scripts.git",
-      "updatedAt": "2026-10-31T09:40:00.000Z"
-    },
     "codex-dynamic-workflows": {
       "source": "dannymac180/skills",
       "sourceType": "github",
