@@ -48,6 +48,8 @@
 ## §2 Friction → a gate, a fix, a taste principle, a backlog row, or nothing
 
 - Do not keep a free-text lesson list.
+- Until 2027-01-25, add no new rule, hook, or skill unless the owner asks for that addition. Fix a proven
+  break in place, delete, add a backlog row, or do nothing. This line ends on that date.
 - Act in the same turn after one user correction, two repeats, a fact that contradicts rules,
   a delegation failure a check could catch, or a change in model or tool availability.
 - Find the lesson first: read this session's user messages, newest first; for each correction,
