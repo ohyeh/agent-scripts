@@ -17,6 +17,12 @@ if [ ! -d "${HOME}/.grok" ]; then
   exit 0
 fi
 
+# A host can switch grok off on purpose: a stub on PATH that holds this word. A broken grok without it still fails.
+if grep -qs GROK_DISABLED_STUB "$(command -v grok)"; then
+  echo "SKIP [grok-own] grok is a disabled stub on this host"
+  exit 0
+fi
+
 find_src() {
   local root ver dir candidate
   for root in \
