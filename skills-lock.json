@@ -38,13 +38,13 @@
       "updatedAt": "2026-12-21T03:18:09.408Z"
     },
     "apple-design": {
-      "installedAt": "2026-07-18T20:47:41.108Z",
-      "skillFolderHash": "2c7cd38f7c24b7300cd4d724ae1179e92fab72bd",
-      "skillPath": "skills/apple-design/SKILL.md",
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-13T22:03:16.791Z"
+      "skillPath": "skills/apple-design/SKILL.md",
+      "skillFolderHash": "1827ebcbc388c42c40c532af39907bf4cfa70b34",
+      "installedAt": "2026-07-18T20:47:41.108Z",
+      "updatedAt": "2026-12-26T23:50:38.824Z"
     },
     "codex-dynamic-workflows": {
       "source": "dannymac180/skills",
@@ -107,9 +107,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
       "skillPath": "skills/diagram-design/SKILL.md",
-      "skillFolderHash": "b32b57aa678c3a2b081fc47b78582cf8e7211333",
+      "skillFolderHash": "08eeed3b5ff19229e2ab84f19648b9323dd00b2f",
       "installedAt": "2026-08-13T03:09:56.853Z",
-      "updatedAt": "2026-12-23T06:02:21.312Z"
+      "updatedAt": "2026-12-26T23:50:46.749Z"
     },
     "domain-modeling": {
       "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
