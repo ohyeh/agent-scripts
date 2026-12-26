@@ -13,6 +13,12 @@ if ! command -v grok >/dev/null 2>&1; then
   exit 0
 fi
 
+# A host can switch grok off on purpose: a stub on PATH that holds this word. A broken grok without it still fails.
+if grep -qs GROK_DISABLED_STUB "$(command -v grok)"; then
+  echo "SKIP [grok-runtime] grok is a disabled stub on this host"
+  exit 0
+fi
+
 fail=0
 say_fail() { echo "FAIL [grok-runtime] $*" >&2; fail=1; }
 say_pass() { echo "PASS [grok-runtime] $*"; }
