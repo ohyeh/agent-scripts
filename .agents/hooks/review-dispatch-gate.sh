@@ -18,7 +18,7 @@
 # Every deny is a question the agent answers; the answer line is what lets the call through.
 #   Agent, previous Agent reviewer (same cwd, this transcript) BLOCK / no verdict -> deny, same answers (W43-22)
 #   either dispatch: the previous reviewer is the newer of the two sources (W44-13)
-#   either dispatch, previous reviewer ran in hc and reported BLOCK or PASS -> as above
+#   either dispatch, an hc reviewer's BLOCK that still stands -> as above; an hc PASS lifts only an hc BLOCK
 # An hc worker leaves no .v3 record and hc drops its status when it ends, so the receipt and the verdict come from
 # this session's transcript. Not seen, only the rule text covers them: an hc reviewer without a VERDICT in its
 # `hc send` report (17 of 24 in 30 days: most were read on screen, so no verdict is not a stop here), a reviewer
@@ -115,13 +115,13 @@ agent_prev() {
     | grep -oE 'VERDICT:[[:space:]]*`?(PASS|BLOCK)' | tail -1 | grep -oE 'PASS|BLOCK')"
   echo "$row ${v:-NONE}"
 }
-# prints "<epoch ms> <hc address> <PASS|BLOCK>" for the review briefs that assign sent to hc with dir $2, or nothing when
-# none reported a verdict. Every seat counts, parallel ones too: a BLOCK stands until that reviewer, or one launched
-# after the BLOCK, reports PASS. hc types a report into this session as a line that starts with
-# `<hc from="<address> <name>">`: a user row, or a queued one while the session works.
+# prints "<epoch ms of the BLOCK> <hc address>" for the latest hc BLOCK that still stands in dir $2, or nothing.
+# Every seat counts, parallel ones too: a BLOCK stands until that reviewer, or one launched after the BLOCK, reports
+# PASS; a later BLOCK by the same reviewer stands again. hc types a report into this session as a line that starts
+# with `<hc from="<address> <name>">`: a user row, or a queued one while the session works.
 hc_prev() {
   [ -f "$1" ] || return 0
-  grep -F -e mcp__tmux-agent__assign -e ' as hc ' -e '<hc from=' "$1" | jq -Rnr --arg dir "$2" '
+  grep -aF -e mcp__tmux-agent__assign -e ' as hc ' -e '<hc from=' "$1" | jq -Rnr --arg dir "$2" '
     def ms: (.timestamp // "") as $t | (($t | sub("\\.[0-9]+"; "") | try fromdate catch 0) * 1000
       + ($t | (capture("\\.(?<f>[0-9]+)").f // "0") | . + "00" | .[0:3] | tonumber));
     def txt: if type == "string" then . else ([.[]? | .text? // empty] | join("\n")) end;
@@ -138,12 +138,12 @@ hc_prev() {
           | txt | "\n" + . | split("\n<hc from=\"")[1:][] | split("</hc>")[0]
           | {a: split(" ")[0], v: ([scan("VERDICT:\\s*`?(PASS|BLOCK)")[0]] | last)}) as $m (.;
           if $m.v and .r[$m.a] then
-            .n += 1 | .r[$m.a] += {v: $m.v, at: .n} | .r[$m.a].n as $n
-            | if $m.v == "PASS" then .r |= map_values(select(.v != "BLOCK" or .at > $n)) else . end
+            .n += 1 | .r[$m.a] += {v: $m.v, at: .n, vms: ($r | ms)} | .r[$m.a].n as $n
+            | if $m.v == "PASS" then .r |= map_values(if .v == "BLOCK" and .at <= $n then .v = null else . end) else . end
           else . end)
       else . end)
-    | [.r // {} | to_entries[] | select(.value.v)] | sort_by(.value.v != "PASS", .value.ms) | last
-    | select(.) | "\(.value.ms) \(.key) \(.value.v)"' 2>/dev/null
+    | [.r // {} | to_entries[] | select(.value.v == "BLOCK")] | sort_by(.value.vms) | last
+    | select(.) | "\(.value.vms) \(.key)"' 2>/dev/null
 }
 # prints "<last dispatch ms> <worker dir>" for the latest review worker this session sent into dir $1, or nothing
 tmux_prev() {
@@ -179,8 +179,8 @@ if [ "$TOOL" = "mcp__tmux-agent__tell" ]; then
   exit 0
 fi
 
-# Dispatch of a new reviewer (assign or Agent). W44-13: the previous reviewer is the newest of the
-# Agent and hc reviewers in this session's transcript and the tmux review worker, so a BLOCK on one side
+# Dispatch of a new reviewer (assign or Agent). W44-13: the previous reviewer is a standing
+# hc BLOCK, else the newer of the Agent reviewer in this transcript and the tmux review worker, so a BLOCK on one side
 # also stops shopping on the other. The mod's gate payload has no transcript_path: find it by session id.
 if [ "$TOOL" = Agent ]; then
   BRIEF="$(printf '%s' "$IN" | jq -r '.tool_input.prompt // empty')"
@@ -195,9 +195,10 @@ TR="$(printf '%s' "$IN" | jq -r '.transcript_path // empty')"
 [ -n "$TR" ] || TR="$(ls "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/projects/*/"$SESSION_ID".jsonl 2>/dev/null | head -1)"
 read -r ATS AID AV <<< "$(agent_prev "$TR" "$DIR")"
 read -r PSINCE PREV <<< "$(tmux_prev "$DIR")"
-read -r HTS HID HV <<< "$(hc_prev "$TR" "$DIR")"
+read -r HTS HID <<< "$(hc_prev "$TR" "$DIR")"
+# An hc BLOCK gives way only to an Agent or tmux reviewer launched after it, which is then judged below.
 if [ -n "${HID:-}" ] && [ "$HTS" -ge "${ATS:-0}" ] && [ "$HTS" -ge "${PSINCE:-0}" ]; then
-  PN="hc $HID"; PV="$HV"; PR=1
+  PN="hc $HID"; PV=BLOCK; PR=1
   RECHECK="\`hc send $HID\`"
 elif [ -n "${PREV:-}" ] && [ "$PSINCE" -ge "${ATS:-0}" ]; then
   PN="${PREV##*/}"; PV="$(verdict "$PREV")"; PR="$(rounds "$PREV")"
