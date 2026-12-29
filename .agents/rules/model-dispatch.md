@@ -8,15 +8,16 @@
 - Resolve tier aliases for the target runtime; verify its model meets the same-line version floor.
 - Accept later versions of that model line without a table edit; never dispatch an older version.
 - For an unavailable qualifying version, choose another runtime or a same-tier model family.
-- `opus` floor: `claude-opus-5-5`; Claude Code alias `opus`.
+- `opus` floor: `claude-opus-5-6`; Claude Code alias `opus`. Cursor and agy floor: 5.5.
   Cursor ID: `claude-opus-5-5-<effort>`; agy ID: `claude-opus-5-5-<low|medium|high>`.
-- `sonnet` floor: `claude-sonnet-5-5`; Claude Code alias `sonnet`.
+- `sonnet` floor: `claude-sonnet-5-6`; Claude Code alias `sonnet`. agy floor: 5.5.
   agy ID: `claude-sonnet-5-5-<low|medium|high>`; Cursor's `claude-sonnet-5` does not qualify.
-- `fable` floor: `claude-fable-5-1`; Claude Code alias `fable`; no qualifying agy version.
+- `fable` floor: `claude-fable-5-2`; Claude Code alias `fable`; no qualifying agy version.
   Cursor's `claude-fable-5` does not qualify and has no ZDR.
 - `haiku` floor: `claude-haiku-5-5`; Claude Code alias `haiku`; no Cursor or agy version.
 - Use agy only as backup quota for opus and sonnet.
-- Default Claude worker: opus high for implementation, refactor, research, and first review.
+- Default Claude worker: opus medium for implementation, refactor, and research; use high when the
+  task needs it, and for first review.
 - Start architecture, hard debugging, and adversarial review at opus high; use xhigh only under §5
   (effort and retry ladder).
 - Sonnet 5.5+ and haiku 5.5+: commander may choose implementation, gathering, search, read-back,
@@ -28,9 +29,8 @@
 - Claude Agent calls accept `model` and `effort` from CC 2.1.292; omitted effort inherits session.
   Agent frontmatter and Workflow `agent(prompt, {effort})` also support effort.
 - For phone or device UI work, the commander relays only secrets and hard-stop steps.
-- Codex commander: `gpt-6.2-sol` medium; xhigh only for materially large or hard work.
-- Codex plan: `gpt-6.2-sol` medium, ceiling high; xhigh only for major architecture,
-  security, or ambiguity.
+- Codex commander and plan: `gpt-6.3-astra` low or medium; that is enough, do not go higher
+  unless the owner asks.
 - Codex review: §4 ladder; Luna xhigh/max at L1 on request, Sol medium+ at L2.
   Keep reviewer separate from author; use the seat's tier effort without step-up.
 - Codex execution: Luna xhigh/max or external. Sol is the L2 seat; a Claude commander does not
@@ -38,7 +38,7 @@
 - Creative, design, and aesthetic review: do not dispatch Sol (owner 2026-11-27); prefer
   `agy-flash` or another owner-approved seat for taste and creative work.
 - Dispatch only `gpt-6.2-sol`, `gpt-6.3-astra`, or `gpt-6-luna` from the Codex catalog.
-  Use `gpt-6.3-astra` only when the owner names it.
+  As a worker or reviewer, use `gpt-6.3-astra` only when the owner names it.
 - Do not dispatch `gpt-6.1-terra`, other catalog models, or `ultra` effort.
 - Keep `service_tier=default`; use `priority` only for an explicit latency need.
 - Require concrete evidence for Sol max; never run Sol below medium.
@@ -62,11 +62,11 @@
 - A model may occupy several tiers at different efforts; `medium+` means medium or above.
 - Best, preferred for plan, verdict and review: fable low/medium, then `gemini-4-neon-medium`/
   `-high` or `gemini-4-carbon-medium`/`-high` (on par), or later. A routine agy worker uses
-  exec-tier Hydrogen (`agy-flash`), not Neon or Carbon. Neon, Hydrogen and, per the docs, Carbon
+  exec-tier Helium (`agy-flash`), not Neon or Carbon. Neon, Hydrogen and, per the docs, Carbon
   share one Gemini quota (Carbon not yet verified live).
 - Better, plan/verdict: opus high+ or `gpt-6.2-sol` medium+.
-- Exec: opus high, sonnet high+, Luna xhigh/max,
-  `gemini-4-hydrogen-high` or later, or Cursor `grok-4.7-high` or later.
+- Exec: opus medium+, sonnet high+, Luna xhigh/max,
+  `gemini-helium-high` (else `gemini-4-hydrogen-high`) or later, or Cursor `grok-4.7-high` or later.
 - Basic gathering/mechanical: sonnet medium, haiku high+, Sol medium, or Luna xhigh/max.
 - Cheap gathering/mechanical: haiku medium.
 - Keep opus high/xhigh for best and sonnet xhigh/max for better inactive until a §8 sweep passes.
@@ -119,7 +119,7 @@
 - Locate/inventory: sonnet medium gathers, opus/fable synthesizes; Codex uses Luna xhigh.
 - Read-only search: use `general-purpose`; the brief names the paths, the question and that it
   writes nothing. Never use bare `Explore`.
-- Implement/refactor/research: opus high; sonnet/haiku 5.5+ at commander's choice (§1);
+- Implement/refactor/research: opus medium, high when needed; sonnet/haiku 5.5+ at commander's choice (§1);
   Codex uses Luna xhigh.
   Pass `model` only to change tier.
 - Review/verification: use the review ladder below, then stop and ask at its cap.
@@ -140,7 +140,8 @@
   `agent-tmux <cli> start-ssh`; fanout, dialogue, dag, monitor, and commander use their own
   scripts (`using-tmux-agent-tools` SELECT).
 - Workflow recipes in `~/.claude/workflows/*.workflow.js` override these role choices.
-- Except workers, L1/TK, and mechanical seats below, recipe agents use at least opus high.
+- Except workers, L1/TK, and mechanical seats below, recipe agents use at least opus
+  medium; reviewers and verdicts use opus high.
 - Mechanical L0 runners and CLI conduits use sonnet medium; L1/TK uses sonnet high.
 - Do not use sonnet/haiku for planning, synthesis, revision, or verdicts.
   Sonnet 5.5+ may run the L1 pre-filter.
@@ -292,7 +293,7 @@
 
 ## §5 Effort and retry ladder
 
-- Start opus at high, floor high, ceiling high without evidence.
+- Start opus at medium, floor medium, ceiling high without evidence.
 - Start fable at low, floor low, ceiling high without evidence.
 - Start sonnet and haiku at medium, floor medium, ceiling high without evidence.
 - Adjust effort per task one step at a time; record why under §7 (dispatch records).
