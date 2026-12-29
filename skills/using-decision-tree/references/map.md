@@ -90,9 +90,9 @@ output feeds.
 
 | I need to… | Skill | Mode |
 |---|---|---|
-| read, fill, merge, or produce a PDF | `pdf` | Skill() |
+| read, fill, merge, or produce a PDF | `anthropic-skills:pdf` in Claude; elsewhere local PDF tools, no skill | Skill() |
 | investigate a question against primary sources, write it up | `deep-research` (parallel subagents, no Workflow opt-in); `haiku-research-round` only when the user opted into a workflow and wants commander-picked rounds (loops branch) | Skill() |
-| drive a browser: navigate, fill forms, read a logged-in page, screenshot | `codex-cu` where it is installed: the user's own Chrome, background tab first. A host without it (no ChatGPT Computer Use plugin) goes straight to `agent-browser`, no setup unless the user asks; so does a step codex-cu cannot do. `agent-browser` runs one named session, reused and closed at the end, never several at once. Do not start headless Chrome for Testing when the task needs a page or session the owner already has open. | Skill() |
+| drive a browser: navigate, fill forms, read a logged-in page, screenshot | `codex-cu` where it is installed: the user's own Chrome, background tab first. A host without it (no ChatGPT Computer Use plugin) uses `claude-in-chrome` in Claude, no setup unless the user asks; so does a step codex-cu cannot do. With neither, report it. Do not start headless Chrome for Testing when the task needs a page or session the owner already has open. | Skill() |
 | drive an iOS, Android, macOS, or TV app | macOS app: `codex-cu`; iOS, Android: the project's own device skill (`mobihover`, or `device-hub-pro`); without one, or for a TV app: no fleet tool, ask the owner | Skill() |
 | talk with bots or other agents (Duet, DOT, Muse, Grok bot, CLI sessions): read, send, @, route work, watch for mentions | `agent-chat` MCP server: read `skill://agent-chat/SKILL.md`, or call its `skill_read` tool, before the first use | MCP |
 | drive Gemini web through `codex-cu`: send approved text, pick a model or thinking level, or start Deep Research the user asked for | `gemini-web` | Skill() |
@@ -124,7 +124,6 @@ read-only, never written back, and stop at a brief or a list.
 
 | I need to… | Skill | Mode |
 |---|---|---|
-| brief the owner before one meeting: background, open actions, risky topics, 30-second card | `prep-for-meetings` | Skill() |
 | pick the owner's next task by current energy and free time; recommend agent-run work for delegation | `focus-my-energy` | Skill() |
 
 ## Visual and HTML output
