@@ -1,5 +1,17 @@
 # Changelog
 
+## model-dispatch §1: Claude 5.6 floors, Fable 5.2, Helium for the agy exec seat
+
+- Owner 2026-12-29: 「codex | claude | agy model 都更新了 很多設定沒更新」.
+- Live check on Claude Code 2.1.358: the aliases resolve to `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`, `claude-fable-5-2`.
+- `agy models` (1.6.4) lists Opus and Sonnet 5.5 only, so the agy floor stays 5.5. The Cursor IDs were not checked: no Cursor CLI here.
+- `gemini-helium-high` answered a live call and becomes the agy exec model; Hydrogen is the fallback. The Antigravity docs use the same order.
+- Codex catalog (0.180.0): `gpt-6.2-sol`, `gpt-6-luna` and `gpt-6.3-astra` are still the newest of their lines.
+- Codex commander and plan move from Sol medium to Astra low or medium. Owner 2026-12-29: 「目前 gpt-6.3-astra low or medium 就夠了」.
+  This replaces the 2026-11-19 ruling for the commander only: Sol stays the L2 seat, Luna the exec seat, and an Astra worker still needs the owner to name it.
+- Not measured: Helium against Hydrogen on our own work. The `agy-flash` profile on each host must change with this.
+- Rollback: revert this commit, then deploy.
+
 ## agent-browser, pdf and prep-for-meetings leave the lock; using-grok-bot-app is deleted
 
 - Owner 2026-12-29: `agent-browser`, `pdf` and `prep-for-meetings` are not needed; 「codex-cu 可以 平替 agent-browser」;
