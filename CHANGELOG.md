@@ -9,9 +9,10 @@
 - Codex catalog (0.180.0): `gpt-6.2-sol`, `gpt-6-luna` and `gpt-6.3-astra` are still the newest of their lines.
 - Codex commander and plan move from Sol medium to Astra low or medium. Owner 2026-12-29: 「目前 gpt-6.3-astra low or medium 就夠了」.
   This replaces the 2026-11-19 ruling for the commander only: Sol stays the L2 seat, Luna the exec seat, and an Astra worker still needs the owner to name it.
-- Opus workers start at medium, the built-in default of 5.6; high when the task needs it (owner 2026-12-29: 「看需求才 opus 5.6 high」).
+- Opus workers start at low; high when the task needs it (owner 2026-12-29: 「看需求才 opus 5.6 high」, 「Opus 5.6 派工預設 low」).
+  The built-in default of 5.6 is medium. The owner rates Opus 5.6 low about equal to Sonnet 5.6 high.
   Reviews, verdicts, architecture and hard debugging stay at high. Same change in `loops.md` and the implementer of `spec-implement-dual-review-verify`.
-- Not measured: Opus 5.6 medium against high, and Helium against Hydrogen, on our own work. The `agy-flash` profile on each host must change with this.
+- Not measured: Opus 5.6 low against medium or high, and Helium against Hydrogen, on our own work. The `agy-flash` profile on each host must change with this.
 - Rollback: revert this commit, then deploy.
 
 ## agent-browser, pdf and prep-for-meetings leave the lock; using-grok-bot-app is deleted

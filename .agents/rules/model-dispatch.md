@@ -16,7 +16,7 @@
   Cursor's `claude-fable-5` does not qualify and has no ZDR.
 - `haiku` floor: `claude-haiku-5-5`; Claude Code alias `haiku`; no Cursor or agy version.
 - Use agy only as backup quota for opus and sonnet.
-- Default Claude worker: opus medium for implementation, refactor, and research; use high when the
+- Default Claude worker: opus low for implementation, refactor, and research; use high when the
   task needs it, and for first review.
 - Start architecture, hard debugging, and adversarial review at opus high; use xhigh only under §5
   (effort and retry ladder).
@@ -65,7 +65,7 @@
   exec-tier Helium (`agy-flash`), not Neon or Carbon. Neon, Hydrogen and, per the docs, Carbon
   share one Gemini quota (Carbon not yet verified live).
 - Better, plan/verdict: opus high+ or `gpt-6.2-sol` medium+.
-- Exec: opus medium+, sonnet high+, Luna xhigh/max,
+- Exec: opus low+ (about equal to sonnet high), sonnet high+, Luna xhigh/max,
   `gemini-helium-high` (else `gemini-4-hydrogen-high`) or later, or Cursor `grok-4.7-high` or later.
 - Basic gathering/mechanical: sonnet medium, haiku high+, Sol medium, or Luna xhigh/max.
 - Cheap gathering/mechanical: haiku medium.
@@ -119,7 +119,7 @@
 - Locate/inventory: sonnet medium gathers, opus/fable synthesizes; Codex uses Luna xhigh.
 - Read-only search: use `general-purpose`; the brief names the paths, the question and that it
   writes nothing. Never use bare `Explore`.
-- Implement/refactor/research: opus medium, high when needed; sonnet/haiku 5.5+ at commander's choice (§1);
+- Implement/refactor/research: opus low, high when needed; sonnet/haiku 5.5+ at commander's choice (§1);
   Codex uses Luna xhigh.
   Pass `model` only to change tier.
 - Review/verification: use the review ladder below, then stop and ask at its cap.
@@ -141,7 +141,7 @@
   scripts (`using-tmux-agent-tools` SELECT).
 - Workflow recipes in `~/.claude/workflows/*.workflow.js` override these role choices.
 - Except workers, L1/TK, and mechanical seats below, recipe agents use at least opus
-  medium; reviewers and verdicts use opus high.
+  low; reviewers and verdicts use opus high.
 - Mechanical L0 runners and CLI conduits use sonnet medium; L1/TK uses sonnet high.
 - Do not use sonnet/haiku for planning, synthesis, revision, or verdicts.
   Sonnet 5.5+ may run the L1 pre-filter.
@@ -293,7 +293,7 @@
 
 ## §5 Effort and retry ladder
 
-- Start opus at medium, floor medium, ceiling high without evidence.
+- Start opus at low, floor low, ceiling high without evidence.
 - Start fable at low, floor low, ceiling high without evidence.
 - Start sonnet and haiku at medium, floor medium, ceiling high without evidence.
 - Adjust effort per task one step at a time; record why under §7 (dispatch records).
