@@ -18,7 +18,7 @@
 //       "./scripts/foo/bar.sh --help"
 //     ],
 //     model: "opus",                               // optional, implementer/fixer model (default opus; 'sonnet' allowed HERE only — implementation)
-//     effort: "medium",                            // optional, implementer effort (default medium; high when the task needs it)
+//     effort: "low",                               // optional, implementer effort (default low; high when the task needs it)
 //     l2: true,                                    // optional: run L2 after L1 converges (default off; owner 2026-11-06 「他是選填 不是必須」)
 //     reviewEffort: "high",                        // optional, L2 effort: high|xhigh|max (default high)
 //     maxReviewRounds: 3,                          // optional, L2 rounds, integer 1–3 (L1 2 is fixed)
@@ -90,7 +90,7 @@ if (!Array.isArray(toolkit) || toolkit.some(l => !TK_OK.includes(l))) return { a
 
 const repo = a.repoPath
 const model = a.model || 'opus'     // IMPLEMENTER / FIXER model only ('sonnet' permitted here)
-const effort = a.effort || 'medium'  // implementer effort (default and floor: opus medium)
+const effort = a.effort || 'low'     // implementer effort (default and floor: opus low)
 const reviewEffort = a.reviewEffort || 'high'
 const maxRounds = a.maxReviewRounds || 3
 const v = (a.verification && typeof a.verification === 'object') ? a.verification : {}
