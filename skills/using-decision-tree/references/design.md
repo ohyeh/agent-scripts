@@ -163,9 +163,8 @@ evidence → UNCONFIRMED → overall BLOCK; never PASS on code-only review. A
 DESIGN.md-only deliverable records file hash or commit instead; the moment a
 render exists, the full contract applies. Scroll the page before a full-page
 capture so lazy images load. The design task that produced the render is the request for
-this capture; no render, no browser. Choose the screenshot tool by host capability:
-`codex-cu` where it runs, else `agent-browser` (`references/map.md` §drive a
-browser). A headless screenshot is denied. A worker that cannot take a
+this capture; no render, no browser. Take the screenshot with
+`codex-cu` first, else `claude-in-chrome` (`references/map.md` §drive a browser). A headless screenshot is denied. A worker that cannot take a
 screenshot hands Gate 0 back to the main session.
 
 **Quality bar:** award level — work that could win at Awwwards, the Webby

@@ -1,5 +1,15 @@
 # Changelog
 
+## agent-browser, pdf and prep-for-meetings leave the lock; using-grok-bot-app is deleted
+
+- Owner 2026-12-29: `agent-browser`, `pdf` and `prep-for-meetings` are not needed; 「codex-cu 可以 平替 agent-browser」;
+  「using-grok-bot-app 也應該拿掉 有 agent-chat」.
+- `using-decision-tree`: `codex-cu` comes first for the browser, then `claude-in-chrome` in Claude. With neither, report it.
+  PDF work goes to `anthropic-skills:pdf` in Claude and to local PDF tools elsewhere.
+- The skill-router row for `pdf` is gone. `check-dead-refs.sh` lists the three retired names and no longer skips `using-grok-bot-app`.
+- `skills/prep-for-meetings/` stays in the repo; deploy does not install it. The `agent-browser` CLI is not touched.
+- Rollback: revert this batch, then deploy.
+
 ## Kernel 5.0.6: a question gets an answer, "do X" gets all of X
 
 - Owner 2026-12-25: 「搞好我先確認 了解你們才動手啊」, then 「先改啊 agent script」 on the list that Claude, Duet, dot and Grok Bot agreed.

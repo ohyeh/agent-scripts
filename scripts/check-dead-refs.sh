@@ -16,10 +16,10 @@ refactor release-plannotator resolving-merge-conflicts review-renovate simplify
 update-deps wait-what edit-article tmux-delegate diagnose bro
 design-consensus qa-test-planner verification-before-completion html-diagram html-plan
 gemini-deep-research grok-bot-watch defuddle diagnosing-bugs
-archify wizard documentation-writing improve-codebase-architecture codebase-design'
-# using-grok-bot-app is the owner's frozen legacy fallback, kept byte-identical to 51f75b8 (1.1.0).
+archify wizard documentation-writing improve-codebase-architecture codebase-design
+agent-browser pdf using-grok-bot-app'
 files=$(ls "$ROOT"/global/*.md "$ROOT"/.agents/rules/*.md "$ROOT"/skills/*/SKILL.md \
-  "$ROOT"/skills/*/references/*.md 2>/dev/null | grep -v '/skills/using-grok-bot-app/')
+  "$ROOT"/skills/*/references/*.md 2>/dev/null)
 fail=0
 for n in $RETIRED; do
   case "$n" in
