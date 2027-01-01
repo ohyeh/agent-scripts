@@ -1,5 +1,20 @@
 # Changelog
 
+## A standing team, one worker model, and long output kept out: denied, not advised
+
+- Owner 2026-12-31 and 2027-01-01: 「固定隊友都比你濫開好」, 「Opus low 1h 有啥障礙」, 「Cobtext mode 假的？ 為啥不照˙規範」, 「我要的啥強制力 必定遵守」.
+- What had changed (one host, `~/.claude/projects`): Agent calls went from 2-5 a day (12-27 to 12-29) to 72 on 12-31. The text was not missing:
+  the context-mode block was in the brief of 45 Opus helpers that day, and they made 2,516 Bash calls and 25 `ctx_*` calls.
+- `subagent-concurrency-gate.sh`: a session has three worker seats (opus low) and one reviewer seat (sonnet high). A seat stays taken, because
+  `SendMessage` wakes a finished or stopped teammate with its history. Another model or effort needs a quote of the owner that is in the transcript.
+  A refused call holds the count for 20 s, not 120 s. `subagent-ledger.sh` keeps the seat; a teammate that wakes up no longer takes the pending of another call.
+- `bash-read-audit.sh` also runs on `Read` and denies a raw read of a saved `tool-results/` file; the text gives the `ctx_execute` call.
+- `deploy.sh` sets `bashOutputMaxChars` 10000 (longer output goes to a file, in subagents too) and `subagentPromptCacheTtl` 1h.
+- `worker-followup-gate.sh` is deleted, with the `model-dispatch` §3 lines that asked for a new Agent each round.
+- Evidence: 39 fixed cases; a replay of 63 Agent and 3,960 Bash/Read calls of two 12-31 sessions; two live runs on 2.1.358.
+- Not forced: `Read` of a source file, up to 10,000 characters per Bash call, how much a `ctx_execute` prints, a hand-started `hc` worker, Workflow agents.
+- Rollback: revert this batch, deploy, then delete `bashOutputMaxChars` from `~/.claude/settings.json`.
+
 ## model-dispatch §1: Claude 5.6 floors, Fable 5.2, Helium for the agy exec seat
 
 - Owner 2026-12-29: 「codex | claude | agy model 都更新了 很多設定沒更新」.
