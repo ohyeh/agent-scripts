@@ -56,6 +56,8 @@ case "$EVENT" in
     # atomic rename out of pending/: the count is briefly one high, never one low.
     mkdir -p "$LEDGER" "$STATE/pending"
     printf '%s %s\n' "$AGENT_TYPE" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$LEDGER/$AGENT_ID"
+    # A teammate that wakes up keeps its own seat and takes no pending of another call.
+    [ -e "$STATE/tool-agents/$AGENT_ID" ] && exit 0
     # Prefer the oldest pending of this agent_type: it carries the W42-12 `nested`
     # flag, kept in nested/<agent_id>. That file outlives SubagentStop, because a
     # subagent woken by a background child stops and starts again under the same id.
@@ -69,7 +71,7 @@ case "$EVENT" in
       [ -n "$oldest" ] || break
       mv "$STATE/pending/$oldest" "$claim" 2>/dev/null || continue   # another start took it
       claimed=1
-      mkdir -p "$STATE/tool-agents" && : > "$STATE/tool-agents/$AGENT_ID"   # a later wake-up keeps this identity
+      mkdir -p "$STATE/tool-agents" && cp "$claim" "$STATE/tool-agents/$AGENT_ID"   # a later wake-up keeps this identity; its last word is the seat
       grep -qE "^[0-9]+ $AGENT_TYPE nested" "$claim" && mkdir -p "$STATE/nested" && : > "$STATE/nested/$AGENT_ID"
       rm -f "$claim"
       break
@@ -83,7 +85,6 @@ case "$EVENT" in
     # run, even a stale one; clear the key when a Workflow end event exists. Two runs live at
     # once share the newer key. A claim race can swap one workflow agent with one Agent subagent.
     [ -z "$claimed" ] || exit 0
-    [ -e "$STATE/tool-agents/$AGENT_ID" ] && exit 0
     case "$AGENT_TYPE" in *tmux-waiter) exit 0 ;; esac
     CAP="${WORKFLOW_AGENT_CAP:-25}"
     DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/agent-hooks"

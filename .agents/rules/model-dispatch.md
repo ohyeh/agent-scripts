@@ -105,13 +105,10 @@
   and key output for changed work; put longer material in the declared artifact.
 - Report unmet acceptance; never conceal it.
 - Subagents may delegate only with explicit task authorization.
-- For Agent-tool workers, use one worker per round; commit at round end and start a new Agent
-  with only the prior REPORT and commit sha.
-- Use `SendMessage` only for same-round corrections; stop and replace after a third follow-up.
-  `worker-followup-gate.sh` nudges at that threshold.
-  Fix rechecks return to the same reviewer under the review ladder.
-- Do not continue a worker above 200K context after its current round.
-- Use a new visual or end-to-end verifier each round.
+- Agent-tool workers are a standing team: three opus low workers and one sonnet high reviewer per
+  session. Give the next job to a teammate by `SendMessage`; a finished or stopped one wakes up with
+  its history. `subagent-concurrency-gate.sh` denies a fourth worker, and any other model or effort
+  without the owner's words. Fix rechecks return to the same reviewer under the review ladder.
 - Keep the separate §4 persistent-worker contract (hc or tmux).
 
 ## §4 Role-first selection
@@ -119,7 +116,7 @@
 - Locate/inventory: sonnet medium gathers, opus/fable synthesizes; Codex uses Luna xhigh.
 - Read-only search: use `general-purpose`; the brief names the paths, the question and that it
   writes nothing. Never use bare `Explore`.
-- Implement/refactor/research: opus low, high when needed; sonnet/haiku 5.5+ at commander's choice (§1);
+- Implement/refactor/research: opus low; another model or effort only when the owner names it;
   Codex uses Luna xhigh.
   Pass `model` only to change tier.
 - Review/verification: use the review ladder below, then stop and ask at its cap.
@@ -293,7 +290,7 @@
 
 ## §5 Effort and retry ladder
 
-- Start opus at low, floor low, ceiling high without evidence.
+- Start opus at low. An Agent-tool worker stays there unless the owner names another level.
 - Start fable at low, floor low, ceiling high without evidence.
 - Start sonnet and haiku at medium, floor medium, ceiling high without evidence.
 - Adjust effort per task one step at a time; record why under §7 (dispatch records).

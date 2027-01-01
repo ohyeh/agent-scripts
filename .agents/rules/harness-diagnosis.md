@@ -77,8 +77,8 @@
 
 ### Probed (undocumented, version-pinned)
 - Detect subagents in tool hooks via a non-empty stdin `agent_id` (`agent_type` also appears on a
-  `--agent` main thread per `BaseHookInput`, so `.agents/hooks/tmux-assign-host-gate.sh`,
-  `round-cost-gate.sh`, and `worker-followup-gate.sh` key on `agent_id`).
+  `--agent` main thread per `BaseHookInput`, so `.agents/hooks/tmux-assign-host-gate.sh`
+  and `round-cost-gate.sh` key on `agent_id`).
 - In subagent compaction hooks (`PreCompact`, `PostCompact`, `SessionStart:compact`), stdin omits
   `agent_id`/`agent_type`, points `transcript_path`/`session_id` at the parent, and runs before the
   new `compact_boundary` hits disk; read the worker transcript at

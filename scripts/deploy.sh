@@ -516,7 +516,6 @@ hook_install "$SRC/.agents/hooks/host-load-gate.sh"
 hook_install "$SRC/.agents/hooks/deny-replay-gate.sh"
 hook_install "$SRC/.agents/hooks/wakeup-idle-gate.sh"
 hook_install "$SRC/.agents/hooks/round-cost-gate.sh"
-hook_install "$SRC/.agents/hooks/worker-followup-gate.sh"
 
 SETTINGS=~/.claude/settings.json
 seed "$SETTINGS" '{}' hooks
@@ -549,7 +548,6 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
    --arg chain "\"\$HOME/.agents/hooks/skill-chain-nudge.sh\"" \
    --arg idle "\"\$HOME/.agents/hooks/wakeup-idle-gate.sh\"" \
    --arg roundcost "\"\$HOME/.agents/hooks/round-cost-gate.sh\"" \
-   --arg followup "\"\$HOME/.agents/hooks/worker-followup-gate.sh\"" \
    --arg dispatchgate "$HOME/.agents/hooks/review-dispatch-gate.sh" '
   def ensure(ev; bare): ($only + " " + bare) as $cmd |
     .hooks[ev] = ((.hooks[ev] // [])
@@ -604,7 +602,13 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
   | ensure("SubagentStart"; $subledger)
   | ensure("SubagentStop"; $subledger)
   | ensure("SessionStart"; $subledger)
-  | ensureMatched("PreToolUse"; "Bash"; $audit)
+  # 2026-12-31: the audit hook also stops a raw Read of a saved tool result; widen an existing entry in place
+  | ensureMatched("PreToolUse"; "Bash|Read"; $audit)
+  | .hooks.PreToolUse |= map(if any(.hooks[]?; .command == ($only + " " + $audit)) then .matcher = "Bash|Read" else . end)
+  # Output past this many characters goes to a file, in subagents too. 10000 = the smallest value that
+  # keeps an 8 KB resume_pack.py page whole. Teammates keep their prompt cache for an hour (owner 2026-12-31).
+  | .bashOutputMaxChars = 10000
+  | .subagentPromptCacheTtl = "1h"
   | retireScript("agent-device-target-gate\\.sh")   # retired 2026-12-24: owner dropped agent-device
   | ensureMatched("PreToolUse"; "Bash"; $assignhost)
   | ensureMatched("PreToolUse"; "Agent"; $review)
@@ -649,13 +653,14 @@ jq --arg only "bash \"\$HOME/.agents/hooks/claude-only.sh\"" \
   | retireScript("compaction-cap-gate\\.sh")   # retired 2026-11-28: no compaction cap
   | ensureMatched("PreToolUse"; "ScheduleWakeup"; $idle)
   | ensureMatched("PreToolUse"; "Bash|Read|Grep|Glob|mcp__plugin_context-mode_context-mode__ctx_execute|mcp__plugin_context-mode_context-mode__ctx_execute_file"; $roundcost)
-  | ensureMatched("PreToolUse"; "SendMessage"; $followup)
+  | retireScript("worker-followup-gate\\.sh")   # retired 2026-12-31: it told sessions to replace a teammate
 ' "$SETTINGS" > "$tmp_settings" || { echo "FAIL [hooks] settings.json rewrite (jq) failed" >&2; exit 1; }
 apply "$tmp_settings" "$SETTINGS" hooks
 # Only now: a failed settings rewrite above exits first, so a live entry never points at a removed script.
 w rm -f ~/.agents/hooks/compaction-cap-gate.sh  # retired 2026-11-28; the compaction cap stopped long tasks
 w rm -f ~/.agents/hooks/claim-evidence-gate.sh  # retired 2026-12-11
 w rm -f ~/.agents/hooks/agent-device-target-gate.sh  # retired 2026-12-24
+w rm -f ~/.agents/hooks/worker-followup-gate.sh      # retired 2026-12-31
 
 # Codex sends Claude-shaped hook payloads (live dump 2026-09-26), so the tool/stop gates run as-is.
 if [ -d ~/.codex ]; then
@@ -800,7 +805,7 @@ if [ -d ~/.grok ]; then
   apply "$t" ~/.grok/hooks/agent-scripts.json hooks
 fi
 
-for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate worker-followup-gate; do
+for h in claude-version-sentinel duet-mirrors-pointer session-title-sentinel bol-prompt-gate subagent-concurrency-gate host-load-gate artifact-title-gate subagent-ledger context-ledger bash-read-audit tmux-assign-host-gate review-dispatch-gate workflow-agent-cap rm-home-gate codex-cu-chrome-gate running-script-edit-gate pr-create-gate compaction-recall precompact-instructions skill-router-nudge skill-chain-nudge wakeup-idle-gate round-cost-gate; do
   if [ ! -x ~/.agents/hooks/$h.sh ] || ! grep -q "$h" "$SETTINGS"; then
     echo "FAIL [hooks] $h.sh not installed or not registered in settings.json" >&2
     exit 1
